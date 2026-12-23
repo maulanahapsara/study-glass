@@ -8,21 +8,21 @@
   <style>
     :root,
     [data-theme="dark"] {
-      --bg-base: #09090b;
-      --bg-grad-1: #18181b;
+      --bg-base: #0b0b0e;
+      --bg-grad-1: #1c1917;
       --bg-grad-2: #09090b;
-      --blob-1: rgba(249, 115, 22, 0.42);
-      --blob-2: rgba(234, 88, 12, 0.28);
-      --blob-3: rgba(251, 146, 60, 0.22);
+      --blob-1: rgba(249, 115, 22, 0.36);
+      --blob-2: rgba(234, 88, 12, 0.26);
+      --blob-3: rgba(251, 146, 60, 0.20);
 
-      --glass-bg: rgba(24, 24, 27, 0.56);
-      --glass-bg-elevated: rgba(39, 39, 42, 0.62);
+      --glass-bg: rgba(24, 24, 27, 0.58);
+      --glass-bg-elevated: rgba(39, 39, 42, 0.66);
       --glass-bg-hover: rgba(255, 255, 255, 0.09);
       --glass-border: rgba(255, 255, 255, 0.14);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-      --glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.52);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 24px rgba(255, 255, 255, 0.03);
+      --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
 
-      --input-bg: rgba(9, 9, 11, 0.68);
+      --input-bg: rgba(12, 12, 14, 0.72);
       --breakdown-bg: rgba(0, 0, 0, 0.32);
       --backdrop-bg: rgba(0, 0, 0, 0.68);
 
@@ -46,21 +46,21 @@
     }
 
     [data-theme="light"] {
-      --bg-base: #f8f7f5;
-      --bg-grad-1: #fff7ed;
-      --bg-grad-2: #f4f4f5;
-      --blob-1: rgba(249, 115, 22, 0.24);
-      --blob-2: rgba(251, 146, 60, 0.22);
-      --blob-3: rgba(255, 237, 213, 0.85);
+      --bg-base: #fff6ee;
+      --bg-grad-1: #ffe8d6;
+      --bg-grad-2: #fffaf5;
+      --blob-1: rgba(251, 146, 60, 0.34);
+      --blob-2: rgba(249, 115, 22, 0.26);
+      --blob-3: rgba(255, 224, 198, 0.78);
 
-      --glass-bg: rgba(255, 255, 255, 0.68);
-      --glass-bg-elevated: rgba(255, 255, 255, 0.82);
-      --glass-bg-hover: rgba(249, 115, 22, 0.08);
-      --glass-border: rgba(24, 24, 27, 0.1);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      --glass-shadow: 0 12px 32px rgba(24, 24, 27, 0.08);
+      --glass-bg: rgba(255, 255, 255, 0.66);
+      --glass-bg-elevated: rgba(255, 255, 255, 0.80);
+      --glass-bg-hover: rgba(249, 115, 22, 0.09);
+      --glass-border: rgba(255, 255, 255, 0.82);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 0 28px rgba(255, 255, 255, 0.45);
+      --glass-shadow: 0 24px 60px rgba(234, 88, 12, 0.12), 0 8px 24px rgba(24, 24, 27, 0.06);
 
-      --input-bg: rgba(255, 255, 255, 0.85);
+      --input-bg: rgba(255, 255, 255, 0.90);
       --breakdown-bg: rgba(24, 24, 27, 0.04);
       --backdrop-bg: rgba(24, 24, 27, 0.36);
 
@@ -147,22 +147,90 @@
     }
 
     /* Auth Screen */
-    .auth-screen { min-height: 100vh; display: grid; place-items: center; padding: 20px; position: relative; z-index: 1; }
-    .auth-card { width: 100%; max-width: 440px; padding: 28px; display: flex; flex-direction: column; gap: 16px; animation: modalPop 0.45s var(--ease-spring) both; }
-    .auth-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .auth-screen { min-height: 100vh; display: grid; place-items: center; padding: 24px; position: relative; z-index: 1; overflow: hidden; }
+    .auth-orbs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .auth-orb {
+      position: absolute; border-radius: 50%;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+    .auth-orb-1 {
+      width: 240px; height: 240px; top: -48px; right: 6%;
+      background: radial-gradient(circle at 30% 30%, #ffd8b5 0%, #fb923c 52%, rgba(234, 88, 12, 0.22) 100%);
+      box-shadow: inset -18px -22px 44px rgba(234, 88, 12, 0.30), inset 14px 16px 32px rgba(255, 255, 255, 0.62), 0 26px 60px rgba(249, 115, 22, 0.24);
+      animation: orbFloat 10s ease-in-out infinite alternate;
+    }
+    .auth-orb-2 {
+      width: 170px; height: 170px; bottom: 5%; left: 6%;
+      background: radial-gradient(circle at 35% 30%, #ffe4c9 0%, #fdba74 55%, rgba(249, 115, 22, 0.18) 100%);
+      box-shadow: inset -12px -16px 30px rgba(234, 88, 12, 0.26), inset 10px 12px 24px rgba(255, 255, 255, 0.58), 0 20px 44px rgba(249, 115, 22, 0.20);
+      animation: orbFloat 12s ease-in-out infinite alternate-reverse;
+    }
+    .auth-orb-3 {
+      width: 78px; height: 78px; top: 54%; right: 14%;
+      background: radial-gradient(circle at 30% 30%, #ffedd5 0%, #fb923c 65%, rgba(234, 88, 12, 0.22) 100%);
+      box-shadow: inset -6px -8px 14px rgba(234, 88, 12, 0.24), inset 6px 6px 12px rgba(255, 255, 255, 0.65), 0 12px 28px rgba(249, 115, 22, 0.18);
+      animation: orbFloat 8s ease-in-out infinite alternate;
+    }
+    [data-theme="dark"] .auth-orb-1 {
+      background: radial-gradient(circle at 30% 30%, rgba(251, 146, 60, 0.42) 0%, rgba(234, 88, 12, 0.22) 55%, rgba(24, 24, 27, 0.1) 100%);
+      box-shadow: inset -16px -20px 40px rgba(0, 0, 0, 0.5), inset 10px 12px 24px rgba(251, 146, 60, 0.25), 0 24px 60px rgba(249, 115, 22, 0.18);
+    }
+    [data-theme="dark"] .auth-orb-2 {
+      background: radial-gradient(circle at 35% 30%, rgba(249, 115, 22, 0.36) 0%, rgba(194, 65, 12, 0.20) 58%, rgba(24, 24, 27, 0.08) 100%);
+      box-shadow: inset -12px -14px 28px rgba(0, 0, 0, 0.48), inset 8px 10px 20px rgba(253, 186, 116, 0.2), 0 18px 44px rgba(234, 88, 12, 0.16);
+    }
+    [data-theme="dark"] .auth-orb-3 {
+      background: radial-gradient(circle at 30% 30%, rgba(253, 186, 116, 0.38) 0%, rgba(249, 115, 22, 0.22) 65%, rgba(24, 24, 27, 0.06) 100%);
+      box-shadow: inset -6px -8px 14px rgba(0, 0, 0, 0.42), inset 5px 5px 10px rgba(255, 237, 213, 0.22), 0 10px 24px rgba(249, 115, 22, 0.14);
+    }
+    @keyframes orbFloat {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(16px, -22px, 0) scale(1.06); }
+    }
+
+    .auth-card {
+      width: 100%; max-width: 452px; padding: 34px 32px;
+      display: flex; flex-direction: column; gap: 20px;
+      position: relative; z-index: 2; border-radius: 28px;
+      animation: modalPop 0.45s var(--ease-spring) both;
+    }
+    .auth-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .auth-controls { display: flex; align-items: center; gap: 6px; padding-top: 2px; }
+    .auth-controls .pill-toggle {
+      padding: 2px 3px; border-radius: 999px;
+      background: var(--breakdown-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: none;
+    }
+    .auth-controls .pill-btn {
+      padding: 4px 8px; font-size: 11px; font-weight: 700;
+      color: var(--text-muted); border-radius: 999px;
+    }
+    .auth-controls .pill-btn.active {
+      background: var(--glass-bg-elevated);
+      color: var(--text-main);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    [data-theme="dark"] .auth-controls .pill-btn.active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
+    }
+
     .auth-tabs {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: var(--glass-bg-elevated); padding: 4px; border-radius: 12px;
+      background: var(--breakdown-bg); padding: 5px; border-radius: 15px;
       border: 1px solid var(--glass-border);
     }
     .auth-tab {
       border: none; background: transparent; color: var(--text-muted);
-      font-size: 13px; font-weight: 700; padding: 8px; border-radius: 9px; cursor: pointer;
-      transition: all 0.22s var(--ease-spring);
+      font-size: 13.5px; font-weight: 700; padding: 10px 12px; border-radius: 11px; cursor: pointer;
+      transition: all 0.24s var(--ease-spring);
     }
     .auth-tab.active {
-      background: linear-gradient(135deg, var(--accent-2), var(--accent-deep));
-      color: #fff; box-shadow: 0 2px 10px var(--accent-glow);
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      color: #fff;
+      box-shadow: 0 6px 18px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.32);
     }
     .name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .pw-wrap { position: relative; display: flex; align-items: center; }
@@ -221,11 +289,20 @@
     .avatar-lg svg { width: 56px; height: 56px; margin-top: 12px; }
 
     .brand-icon {
-      width: 40px; height: 40px; border-radius: 13px;
-      background: linear-gradient(135deg, var(--accent-2), var(--accent-deep));
-      color: #fff; display: grid; place-items: center;
-      font-weight: 800; font-size: 18px; box-shadow: 0 6px 18px var(--accent-glow);
+      width: 54px; height: 54px; min-width: 54px; border-radius: 16px;
+      background: linear-gradient(145deg, #fff5eb, #ffedd5);
+      border: 1px solid rgba(251, 146, 60, 0.38);
+      color: var(--accent); display: grid; place-items: center;
+      box-shadow: 0 10px 24px rgba(249, 115, 22, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
     }
+    .brand-icon:hover { transform: translateY(-2px) scale(1.03); }
+    [data-theme="dark"] .brand-icon {
+      background: linear-gradient(145deg, rgba(249, 115, 22, 0.26), rgba(24, 24, 27, 0.72));
+      border: 1px solid rgba(251, 146, 60, 0.44);
+      box-shadow: 0 10px 28px rgba(249, 115, 22, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    .brand-icon svg { width: 42px; height: 42px; display: block; }
 
     .brand-text { min-width: 0; }
     .brand-text h1 { font-size: 15px; font-weight: 700; letter-spacing: -0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -619,19 +696,55 @@
 
   <!-- Auth Screen -->
   <section class="auth-screen" id="authScreen">
+    <div class="auth-orbs" aria-hidden="true">
+      <div class="auth-orb auth-orb-1"></div>
+      <div class="auth-orb auth-orb-2"></div>
+      <div class="auth-orb auth-orb-3"></div>
+    </div>
     <div class="auth-card glass">
       <div class="auth-top">
-        <div class="brand" style="display:flex; align-items:center; gap:12px;">
-          <div class="brand-icon">S</div>
+        <div class="brand" style="display:flex; align-items:center; gap:14px;">
+          <div class="brand-icon" aria-label="StudyGlass Logo">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="sgBookOrange" x1="10" y1="24" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fdba74"/>
+                  <stop offset="50%" stop-color="#f97316"/>
+                  <stop offset="100%" stop-color="#ea580c"/>
+                </linearGradient>
+                <linearGradient id="sgPageGlass" x1="32" y1="22" x2="32" y2="52" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+                  <stop offset="100%" stop-color="#ffedd5" stop-opacity="0.88"/>
+                </linearGradient>
+                <linearGradient id="sgCapTop" x1="16" y1="8" x2="48" y2="26" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fed7aa"/>
+                  <stop offset="100%" stop-color="#f97316"/>
+                </linearGradient>
+              </defs>
+              <!-- Open Book Cover -->
+              <path d="M9 28C9 25.5 11.2 23.8 13.7 24.4L32 29L50.3 24.4C52.8 23.8 55 25.5 55 28V49.5C55 51.3 53.6 52.8 51.8 53L32 55.5L12.2 53C10.4 52.8 9 51.3 9 49.5V28Z" fill="url(#sgBookOrange)"/>
+              <!-- Open Book Pages -->
+              <path d="M13 28.5C13 27.1 14.3 26.1 15.6 26.5L32 30.8V51.2L14.8 48.8C13.8 48.6 13 47.7 13 46.6V28.5Z" fill="url(#sgPageGlass)"/>
+              <path d="M51 28.5C51 27.1 49.7 26.1 48.4 26.5L32 30.8V51.2L49.2 48.8C50.2 48.6 51 47.7 51 46.6V28.5Z" fill="url(#sgPageGlass)" fill-opacity="0.92"/>
+              <path d="M32 30.8V51.2" stroke="#fb923c" stroke-width="1.6" stroke-linecap="round"/>
+              <!-- Glass Sparkle on Book -->
+              <path d="M23.5 34.5L24.7 37.8L28 39L24.7 40.2L23.5 43.5L22.3 40.2L19 39L22.3 37.8L23.5 34.5Z" fill="#f97316" fill-opacity="0.85"/>
+              <!-- Floating Graduation Cap -->
+              <path d="M32 9L50 17.5L32 26L14 17.5L32 9Z" fill="url(#sgCapTop)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1"/>
+              <path d="M22 21.5V26.2C22 28.5 26.5 30.5 32 30.5C37.5 30.5 42 28.5 42 26.2V21.5L32 26.2L22 21.5Z" fill="#ea580c" fill-opacity="0.9"/>
+              <path d="M46.5 19.2V27.5" stroke="#fb923c" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="46.5" cy="28.6" r="1.9" fill="#f97316"/>
+            </svg>
+          </div>
           <div class="brand-text">
-            <h1>StudyGlass</h1>
-            <span data-i18n="tagline">Hub Pelajar Liquid Glass</span>
+            <h1 style="font-size:21px; font-weight:800; letter-spacing:-0.45px;">StudyGlass</h1>
+            <span data-i18n="tagline" style="font-size:12.5px;">Hub Pelajar Liquid Glass</span>
           </div>
         </div>
-        <div style="display:flex; gap:6px;">
+        <div class="auth-controls">
           <div class="pill-toggle">
-            <button type="button" class="pill-btn active" data-theme-btn="dark">🌙</button>
-            <button type="button" class="pill-btn" data-theme-btn="light">☀️</button>
+            <button type="button" class="pill-btn active" data-theme-btn="dark" title="Dark Mode">🌙</button>
+            <button type="button" class="pill-btn" data-theme-btn="light" title="Light Mode">☀️</button>
           </div>
           <div class="pill-toggle">
             <button type="button" class="pill-btn active" data-lang="id">ID</button>
