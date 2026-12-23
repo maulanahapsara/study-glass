@@ -1048,9 +1048,17 @@
         <div><strong>FREE:</strong> 7 mapel • 2 catatan/mapel • 10 flashcards • 5 event manual • profil terkunci</div>
         <div><strong>PRO:</strong> Unlimited mapel, catatan, flashcards & event • bebas ubah nama, username & foto profil</div>
       </div>
+      <div class="form-group" style="margin-top:4px;">
+        <label data-i18n="label_redeem_code">Sudah punya kode voucher? Tukarkan di sini:</label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="redeemCodeInput" class="input" placeholder="SG-PRO-XXXXXXXX" autocomplete="off" style="text-transform:uppercase;" />
+          <button type="button" class="btn btn-primary" id="submitRedeemBtn" data-i18n="btn_redeem_code" style="white-space:nowrap;">Tukarkan</button>
+        </div>
+        <div class="auth-msg" id="redeemMsg"></div>
+      </div>
       <div class="modal-actions">
         <button type="button" class="btn" onclick="closeModal('upgradeModal')" data-i18n="btn_cancel">Batal</button>
-        <button type="button" class="btn btn-pro" id="confirmCheckoutBtn" data-i18n="btn_checkout_pro">Bayar Pro (Rp19.000 / 30 hari)</button>
+        <button type="button" class="btn btn-pro" id="confirmCheckoutBtn" data-i18n="btn_checkout_pro">Klik di sini untuk melakukan pembelian Plan Pro</button>
       </div>
     </div>
   </div>
@@ -1315,7 +1323,13 @@
         pw_hint: "Minimal 8 karakter, ada huruf besar, huruf kecil, dan angka.", verify_title: "Cek Email Kamu",
         btn_back_login: "Kembali ke Masuk", btn_logout: "Keluar", btn_edit_profile: "Edit Profil",
         btn_upgrade_pro: "Upgrade ke Pro", upgrade_modal_title: "Upgrade ke StudyGlass Pro",
-        btn_checkout_pro: "Bayar Pro (Rp19.000 / 30 hari)",
+        btn_checkout_pro: "Klik di sini untuk melakukan pembelian Plan Pro",
+        label_redeem_code: "Sudah punya kode voucher? Tukarkan di sini:",
+        btn_redeem_code: "Tukarkan",
+        redeem_empty: "Masukkan kode voucher terlebih dahulu.",
+        redeem_checking: "Memverifikasi kode...",
+        redeem_success: "Berhasil! Plan Pro kamu sudah aktif.",
+        redeem_failed: "Kode tidak valid atau sudah pernah dipakai.",
         profile_page_title: "Edit Profil", btn_upload_photo: "Upload Foto Profil", btn_remove_photo: "Hapus Foto",
         avatar_hint: "Format JPG/PNG. Otomatis dikompres agar cepat tersimpan.",
         profile_locked_hint: "Plan FREE mengunci edit profil & foto. Upgrade ke Pro untuk membuka.",
@@ -1376,7 +1390,13 @@
         pw_hint: "At least 8 chars, including uppercase, lowercase, and a number.", verify_title: "Check Your Email",
         btn_back_login: "Back to Sign In", btn_logout: "Log Out", btn_edit_profile: "Edit Profile",
         btn_upgrade_pro: "Upgrade to Pro", upgrade_modal_title: "Upgrade to StudyGlass Pro",
-        btn_checkout_pro: "Pay Pro (Rp19,000 / 30 days)",
+        btn_checkout_pro: "Click here to purchase the Pro Plan",
+        label_redeem_code: "Already have a voucher code? Redeem it here:",
+        btn_redeem_code: "Redeem",
+        redeem_empty: "Please enter a voucher code first.",
+        redeem_checking: "Verifying code...",
+        redeem_success: "Success! Your Pro Plan is now active.",
+        redeem_failed: "Invalid or already used code.",
         profile_page_title: "Edit Profile", btn_upload_photo: "Upload Profile Photo", btn_remove_photo: "Remove Photo",
         avatar_hint: "JPG/PNG format. Automatically compressed.",
         profile_locked_hint: "FREE plan locks profile & avatar edits. Upgrade to Pro to unlock.",
@@ -2766,9 +2786,72 @@
     document.getElementById("sidebarUpgradeBtn").onclick = () => openUpgradeModal();
     document.getElementById("profileUpgradeBtn").onclick = () => openUpgradeModal();
 
-    document.getElementById("confirmCheckoutBtn").onclick = async () => {
-      showToast(t("checkout_pending_msg"));
-      // Sambungkan ke Supabase Edge Function: create-checkout (Midtrans / Xendit)
+    document.getElementById("confirmCheckoutBtn").onclick = () => {
+      const userEmail = state.user?.email || "-";
+      const userName = (state.profile?.username || state.user?.user_metadata?.username || "Student").trim();
+      const waNumber = "6281295705905";
+      const waText =
+        `Halo kak, saya mau order StudyGlass Pro (30 hari - Rp25.000).\n\n` +
+        `Username: ${userName}\n` +
+        `Email akun: ${userEmail}\n\n` +
+        `Mohon info pembayaran & kode vouchernya ya, terima kasih!`;
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    };
+
+    document.getElementById("submitRedeemBtn").onclick = async () => {
+      if (!sb || !state.user) return;
+      const input = document.getElementById("redeemCodeInput");
+      const btn = document.getElementById("submitRedeemBtn");
+      const msg = document.getElementById("redeemMsg");
+      const code = (input?.value || "").trim().toUpperCase();
+
+      msg.className = "auth-msg";
+      if (!code) {
+        msg.textContent = t("redeem_empty");
+        msg.className = "auth-msg error";
+        shakeEl(msg);
+        return;
+      }
+
+      btn.disabled = true;
+      btn.classList.add("btn-shimmer");
+      msg.textContent = t("redeem_checking");
+      msg.className = "auth-msg success";
+
+      try {
+        const { data, error } = await sb.functions.invoke("redeem-code", {
+          body: { code }
+        });
+
+        if (error || data?.error) {
+          let detail = data?.error || error?.message || t("redeem_failed");
+          try {
+            if (error?.context && typeof error.context.json === "function") {
+              const body = await error.context.json();
+              if (body?.error) detail = body.error;
+            }
+          } catch {}
+          msg.textContent = detail;
+          msg.className = "auth-msg error";
+          shakeEl(msg);
+          return;
+        }
+
+        msg.textContent = data?.message || t("redeem_success");
+        msg.className = "auth-msg success";
+        showToast("🎉 " + (data?.message || t("redeem_success")));
+        input.value = "";
+        await loadUserData();
+        setTimeout(() => closeModal("upgradeModal"), 1000);
+      } catch (err) {
+        msg.textContent = err?.message || t("redeem_failed");
+        msg.className = "auth-msg error";
+        shakeEl(msg);
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove("btn-shimmer");
+      }
     };
 
     document.getElementById("chooseAvatarBtn").onclick = () => document.getElementById("avatarFileInput").click();
