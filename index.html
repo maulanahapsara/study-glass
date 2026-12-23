@@ -129,6 +129,23 @@
       transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.3s var(--ease-spring), transform 0.22s var(--ease-snap);
     }
 
+    /* Plan Badges */
+    .plan-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px; font-size: 10px;
+      font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .plan-badge.free {
+      background: rgba(148, 163, 184, 0.16);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: var(--text-muted);
+    }
+    .plan-badge.pro {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.28), rgba(168, 85, 247, 0.28));
+      border: 1px solid var(--accent-border);
+      color: var(--accent-text);
+    }
+
     /* Auth Screen */
     .auth-screen { min-height: 100vh; display: grid; place-items: center; padding: 20px; position: relative; z-index: 1; }
     .auth-card { width: 100%; max-width: 440px; padding: 28px; display: flex; flex-direction: column; gap: 16px; animation: modalPop 0.45s var(--ease-spring) both; }
@@ -178,7 +195,7 @@
     .app.visible { display: grid; }
 
     .sidebar {
-      padding: 22px 16px; display: flex; flex-direction: column; gap: 22px;
+      padding: 22px 16px; display: flex; flex-direction: column; gap: 18px;
       height: calc(100vh - 40px); position: sticky; top: 20px;
     }
 
@@ -211,11 +228,11 @@
     }
 
     .brand-text { min-width: 0; }
-    .brand-text h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-text h1 { font-size: 15px; font-weight: 700; letter-spacing: -0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-text span { font-size: 11px; color: var(--text-muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .profile-popover {
-      position: absolute; top: calc(100% + 10px); left: 0; width: 250px;
+      position: absolute; top: calc(100% + 10px); left: 0; width: 256px;
       padding: 18px; z-index: 60; display: none; flex-direction: column; gap: 10px;
       background: var(--glass-bg-elevated);
       backdrop-filter: blur(26px) saturate(180%);
@@ -229,14 +246,14 @@
       from { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.96); }
       to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
-    .popover-username { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.2; }
+    .popover-username { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.2; }
     .popover-fullname { font-size: 13px; font-weight: 600; color: var(--text-main); opacity: 0.9; }
     .popover-email { font-size: 12px; color: var(--text-muted); word-break: break-all; }
     .popover-divider { height: 1px; background: var(--glass-border); margin: 4px 0; }
 
-    .nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .nav { display: flex; flex-direction: column; gap: 5px; flex: 1; overflow-y: auto; }
     .nav-btn {
-      width: 100%; padding: 11px 14px; border-radius: var(--radius-sm);
+      width: 100%; padding: 10px 14px; border-radius: var(--radius-sm);
       border: 1px solid transparent; background: transparent;
       color: var(--text-muted); font-size: 14px; font-weight: 500;
       display: flex; align-items: center; gap: 10px; cursor: pointer;
@@ -249,7 +266,7 @@
     }
 
     .sidebar-footer {
-      padding: 14px; border-radius: var(--radius-sm);
+      padding: 12px; border-radius: var(--radius-sm);
       background: var(--glass-bg-elevated); border: 1px solid var(--glass-border);
       font-size: 12px; color: var(--text-muted); line-height: 1.5;
       display: flex; flex-direction: column; gap: 8px;
@@ -297,6 +314,11 @@
       background: linear-gradient(135deg, var(--accent-2), var(--accent-deep));
       border: 1px solid rgba(255, 255, 255, 0.24); color: #fff;
       box-shadow: 0 6px 18px var(--accent-glow);
+    }
+    .btn-pro {
+      background: linear-gradient(135deg, #f59e0b, #9333ea);
+      border: 1px solid rgba(255, 255, 255, 0.25); color: #fff;
+      box-shadow: 0 6px 18px rgba(147, 51, 234, 0.28);
     }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 10px; }
     .btn-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
@@ -549,6 +571,11 @@
     .form-group label { font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
     .empty { text-align: center; padding: 28px; color: var(--text-muted); font-size: 13px; }
+    .compare-box {
+      padding: 14px; border-radius: 14px;
+      background: var(--glass-bg-elevated); border: 1px solid var(--glass-border);
+      font-size: 12.5px; line-height: 1.75; display: flex; flex-direction: column; gap: 6px;
+    }
 
     /* Toast */
     .sg-toast {
@@ -625,6 +652,7 @@
           <div class="form-group">
             <label data-i18n="label_username">Username</label>
             <input type="text" id="authUsername" class="input" placeholder="Vincen" />
+            <span class="hint-text" id="usernameAvailHint"></span>
           </div>
           <div class="name-row">
             <div class="form-group">
@@ -673,17 +701,25 @@
         <div class="profile-trigger" id="profileTrigger" title="Profil">
           <div class="avatar-circle" id="sidebarAvatar"></div>
           <div class="brand-text">
-            <h1 id="sidebarTitle">Dashboard</h1>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <h1 id="sidebarTitle">Dashboard</h1>
+              <span class="plan-badge free" id="sidebarPlanBadge">FREE</span>
+            </div>
             <span id="sidebarEmail">-</span>
           </div>
         </div>
 
         <div class="profile-popover" id="profilePopover">
-          <div class="popover-username" id="popoverUsername">-</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div class="popover-username" id="popoverUsername">-</div>
+            <span class="plan-badge free" id="popoverPlanBadge">FREE</span>
+          </div>
           <div class="popover-fullname" id="popoverFullName">-</div>
           <div class="popover-email" id="popoverEmail">-</div>
+          <div class="hint-text" id="popoverPlanExpiry"></div>
           <div class="popover-divider"></div>
           <button type="button" class="btn btn-primary btn-sm" id="openEditProfileBtn" style="width:100%;" data-i18n="btn_edit_profile">Edit Profil</button>
+          <button type="button" class="btn btn-pro btn-sm" id="popoverUpgradeBtn" style="width:100%;" data-i18n="btn_upgrade_pro">Upgrade ke Pro</button>
         </div>
       </div>
 
@@ -699,6 +735,7 @@
       </nav>
 
       <div class="sidebar-footer">
+        <button type="button" class="btn btn-sm btn-pro" id="sidebarUpgradeBtn" style="width:100%;" data-i18n="btn_upgrade_pro">Upgrade ke Pro</button>
         <button type="button" class="btn btn-sm btn-danger" id="logoutBtn" style="width:100%;" data-i18n="btn_logout">Keluar</button>
       </div>
     </aside>
@@ -706,7 +743,11 @@
     <main class="main">
       <header class="topbar glass">
         <div class="topbar-left">
-          <h2 id="pageTitle">Dashboard</h2>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <h2 id="pageTitle">Dashboard</h2>
+            <span class="plan-badge free" id="topbarPlanBadge">FREE</span>
+            <span class="hint-text" id="topbarQuotaText"></span>
+          </div>
           <p id="pageSubtitle">Ringkasan tugas, ulangan, catatan, jadwal, dan fokus hari ini</p>
         </div>
         <div class="topbar-right">
@@ -767,7 +808,10 @@
       <section class="view" id="view-profile">
         <div class="card glass">
           <div class="section-header">
-            <h3 data-i18n="profile_page_title">Edit Profil</h3>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <h3 data-i18n="profile_page_title">Edit Profil</h3>
+              <span class="plan-badge free" id="profilePagePlanBadge">FREE</span>
+            </div>
             <button type="button" class="btn btn-sm" onclick="switchView('dashboard')">← <span data-i18n="btn_back">Kembali</span></button>
           </div>
           <div class="profile-edit-layout">
@@ -779,7 +823,7 @@
                   <button type="button" class="btn btn-sm" id="chooseAvatarBtn" data-i18n="btn_upload_photo">Upload Foto Profil</button>
                   <button type="button" class="btn btn-sm btn-danger" id="removeAvatarBtn" data-i18n="btn_remove_photo">Hapus Foto</button>
                 </div>
-                <span class="hint-text" data-i18n="avatar_hint">Format JPG/PNG. Otomatis dikompres agar cepat tersimpan.</span>
+                <span class="hint-text" id="profilePlanLockHint" data-i18n="avatar_hint">Format JPG/PNG. Otomatis dikompres agar cepat tersimpan.</span>
               </div>
             </div>
             <div class="form-group">
@@ -801,7 +845,8 @@
               <input type="email" id="editEmail" class="input" disabled style="opacity:0.65;" />
             </div>
             <div class="auth-msg" id="profileMsg"></div>
-            <div style="display:flex; gap:10px; justify-content:flex-end;">
+            <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+              <button type="button" class="btn btn-pro" id="profileUpgradeBtn" data-i18n="btn_upgrade_pro">Upgrade ke Pro</button>
               <button type="button" class="btn" onclick="switchView('dashboard')" data-i18n="btn_cancel">Batal</button>
               <button type="button" class="btn btn-primary" id="saveProfileBtn" data-i18n="btn_save">Simpan</button>
             </div>
@@ -825,7 +870,10 @@
       <section class="view" id="view-notes">
         <div class="card glass" id="notesListPanel">
           <div class="section-header">
-            <h3 data-i18n="notes_title">Catatan</h3>
+            <div>
+              <h3 data-i18n="notes_title">Catatan</h3>
+              <span class="hint-text" id="notesQuotaHint"></span>
+            </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="btn btn-sm" onclick="openSubjectModal()">+ <span data-i18n="btn_add_subject">Tambah Mata Pelajaran</span></button>
               <button type="button" class="btn btn-primary btn-sm" id="addNoteBtn">+ <span data-i18n="btn_add_note">Tambah Catatan</span></button>
@@ -860,9 +908,13 @@
       <section class="view" id="view-flashcards">
         <div class="card glass" id="deckListPanel">
           <div class="section-header">
-            <h3 data-i18n="nav_flashcards">Flashcards</h3>
+            <div>
+              <h3 data-i18n="nav_flashcards">Flashcards</h3>
+              <span class="hint-text" id="fcQuotaHint"></span>
+            </div>
             <button type="button" class="btn btn-primary btn-sm" id="openAiGenModalBtn">✨ AI Generate (Teks / PDF / Gambar)</button>
           </div>
+          <div class="filter-bar" id="fcFilterBar"></div>
           <div class="grid-2" id="deckList"></div>
         </div>
 
@@ -922,7 +974,10 @@
       <section class="view" id="view-subjects">
         <div class="card glass">
           <div class="section-header">
-            <h3 data-i18n="subjects_title">Kelola Mata Pelajaran</h3>
+            <div>
+              <h3 data-i18n="subjects_title">Kelola Mata Pelajaran</h3>
+              <span class="hint-text" id="subjectsQuotaHint"></span>
+            </div>
             <button type="button" class="btn btn-primary btn-sm" onclick="openSubjectModal()">+ <span data-i18n="btn_add_subject">Tambah Mata Pelajaran</span></button>
           </div>
           <div class="grid-2" id="subjectList"></div>
@@ -981,6 +1036,25 @@
     </main>
   </div>
 
+  <!-- Upgrade Pro Modal -->
+  <div class="modal-backdrop" id="upgradeModal">
+    <div class="modal glass" style="max-width:500px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 data-i18n="upgrade_modal_title">Upgrade ke StudyGlass Pro</h3>
+        <span class="plan-badge pro">30 DAYS</span>
+      </div>
+      <p class="hint-text" id="upgradeReasonText" style="font-size:13px;"></p>
+      <div class="compare-box">
+        <div><strong>FREE:</strong> 7 mapel • 2 catatan/mapel • 10 flashcards • 5 event manual • profil terkunci</div>
+        <div><strong>PRO:</strong> Unlimited mapel, catatan, flashcards & event • bebas ubah nama, username & foto profil</div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeModal('upgradeModal')" data-i18n="btn_cancel">Batal</button>
+        <button type="button" class="btn btn-pro" id="confirmCheckoutBtn" data-i18n="btn_checkout_pro">Bayar Pro (Rp19.000 / 30 hari)</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Shared Calendar Template Node -->
   <div id="calendarCardTemplate" style="display:none;">
     <div id="calendarCardInner">
@@ -1007,6 +1081,11 @@
   <div class="modal-backdrop" id="aiGenModal">
     <div class="modal glass" style="max-width:540px;">
       <h3>✨ AI Catatan & Flashcards</h3>
+
+      <div class="form-group">
+        <label data-i18n="label_subject">Mata Pelajaran</label>
+        <select id="aiSubjectSelect" class="select"></select>
+      </div>
 
       <div class="form-group">
         <label>Sumber Materi</label>
@@ -1063,6 +1142,11 @@
       <div class="form-group">
         <label>Judul Deck</label>
         <input type="text" id="editDeckTitle" class="input" />
+      </div>
+
+      <div class="form-group">
+        <label data-i18n="label_subject">Mata Pelajaran</label>
+        <select id="editDeckSubject" class="select"></select>
       </div>
 
       <div class="form-group">
@@ -1219,14 +1303,23 @@
     const RING_CIRCUMFERENCE = 2 * Math.PI * 104;
     const SCHEDULE_DAYS = ["mon", "tue", "wed", "thu", "fri"];
 
+    const PLAN_LIMITS = {
+      free: { maxSubjects: 7, maxNotesPerSubject: 2, maxFlashcards: 10, maxEvents: 5, canEditProfile: false },
+      pro:  { maxSubjects: Infinity, maxNotesPerSubject: Infinity, maxFlashcards: Infinity, maxEvents: Infinity, canEditProfile: true }
+    };
+
     const I18N = {
       id: {
         tagline: "Hub Pelajar Liquid Glass", auth_tab_login: "Masuk", auth_tab_register: "Daftar",
         label_username: "Username", label_first_name: "Nama Depan", label_last_name: "Nama Belakang",
         pw_hint: "Minimal 8 karakter, ada huruf besar, huruf kecil, dan angka.", verify_title: "Cek Email Kamu",
         btn_back_login: "Kembali ke Masuk", btn_logout: "Keluar", btn_edit_profile: "Edit Profil",
+        btn_upgrade_pro: "Upgrade ke Pro", upgrade_modal_title: "Upgrade ke StudyGlass Pro",
+        btn_checkout_pro: "Bayar Pro (Rp19.000 / 30 hari)",
         profile_page_title: "Edit Profil", btn_upload_photo: "Upload Foto Profil", btn_remove_photo: "Hapus Foto",
-        avatar_hint: "Format JPG/PNG. Otomatis dikompres agar cepat tersimpan.", profile_saved: "Profil berhasil diperbarui!",
+        avatar_hint: "Format JPG/PNG. Otomatis dikompres agar cepat tersimpan.",
+        profile_locked_hint: "Plan FREE mengunci edit profil & foto. Upgrade ke Pro untuk membuka.",
+        profile_saved: "Profil berhasil diperbarui!",
         nav_dashboard: "Dashboard", nav_tasks: "Tugas & Ulangan", nav_notes: "Catatan", nav_flashcards: "Flashcards",
         nav_schedule: "Jadwal Pelajaran", nav_subjects: "Kelola Mapel",
         nav_focus: "Timer & Fokus", nav_calendar: "Kalender",
@@ -1268,15 +1361,26 @@
         sched_pick_subject: "Pilih mata pelajaran dulu.",
         auth_email_exists: "Email sudah terdaftar, silakan ke halaman Log in.",
         auth_email_not_found: "Email belum terdaftar atau password salah, silakan ke halaman Sign up.",
-        auth_cta_login: "Ke Halaman Log in", auth_cta_signup: "Ke Halaman Sign up"
+        auth_username_taken: "Username sudah dipakai pengguna lain.",
+        auth_username_ok: "Username tersedia.",
+        auth_cta_login: "Ke Halaman Log in", auth_cta_signup: "Ke Halaman Sign up",
+        limit_subjects_msg: "Plan FREE maksimal 7 mata pelajaran. Upgrade ke Pro untuk unlimited.",
+        limit_notes_msg: "Plan FREE maksimal 2 catatan per mata pelajaran. Upgrade ke Pro untuk unlimited.",
+        limit_cards_msg: "Plan FREE maksimal 10 flashcards. Upgrade ke Pro untuk unlimited.",
+        limit_events_msg: "Plan FREE maksimal 5 event manual. Upgrade ke Pro untuk unlimited.",
+        checkout_pending_msg: "Menghubungkan ke Edge Function checkout (Midtrans/Xendit)..."
       },
       en: {
         tagline: "Liquid Glass Student Hub", auth_tab_login: "Sign In", auth_tab_register: "Sign Up",
         label_username: "Username", label_first_name: "First Name", label_last_name: "Last Name",
         pw_hint: "At least 8 chars, including uppercase, lowercase, and a number.", verify_title: "Check Your Email",
         btn_back_login: "Back to Sign In", btn_logout: "Log Out", btn_edit_profile: "Edit Profile",
+        btn_upgrade_pro: "Upgrade to Pro", upgrade_modal_title: "Upgrade to StudyGlass Pro",
+        btn_checkout_pro: "Pay Pro (Rp19,000 / 30 days)",
         profile_page_title: "Edit Profile", btn_upload_photo: "Upload Profile Photo", btn_remove_photo: "Remove Photo",
-        avatar_hint: "JPG/PNG format. Automatically compressed.", profile_saved: "Profile updated!",
+        avatar_hint: "JPG/PNG format. Automatically compressed.",
+        profile_locked_hint: "FREE plan locks profile & avatar edits. Upgrade to Pro to unlock.",
+        profile_saved: "Profile updated!",
         nav_dashboard: "Dashboard", nav_tasks: "Assignments & Exams", nav_notes: "Notes", nav_flashcards: "Flashcards",
         nav_schedule: "Class Schedule", nav_subjects: "Manage Subjects",
         nav_focus: "Timer & Focus", nav_calendar: "Calendar",
@@ -1318,7 +1422,14 @@
         sched_pick_subject: "Please select a subject.",
         auth_email_exists: "This email is already registered, please go to the Log in page.",
         auth_email_not_found: "This email is not registered or password is incorrect, please go to the Sign up page.",
-        auth_cta_login: "Go to Log in", auth_cta_signup: "Go to Sign up"
+        auth_username_taken: "Username is already taken.",
+        auth_username_ok: "Username is available.",
+        auth_cta_login: "Go to Log in", auth_cta_signup: "Go to Sign up",
+        limit_subjects_msg: "FREE plan allows up to 7 subjects. Upgrade to Pro for unlimited.",
+        limit_notes_msg: "FREE plan allows up to 2 notes per subject. Upgrade to Pro for unlimited.",
+        limit_cards_msg: "FREE plan allows up to 10 flashcards. Upgrade to Pro for unlimited.",
+        limit_events_msg: "FREE plan allows up to 5 manual events. Upgrade to Pro for unlimited.",
+        checkout_pending_msg: "Connecting to Edge Function checkout (Midtrans/Xendit)..."
       }
     };
 
@@ -1381,7 +1492,7 @@
       subjects: [], tasks: [], notes: [], events: [], schedules: [],
       decks: [], activeDeckId: null, reviewCards: [], reviewIndex: 0, cardFlipped: false,
       activeView: "dashboard", activeNoteId: null,
-      taskFilter: "all", noteFilter: "all", scheduleDay: "mon", selectedColor: COLORS[0],
+      taskFilter: "all", noteFilter: "all", fcFilter: "all", scheduleDay: "mon", selectedColor: COLORS[0],
       calMonth: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
       selectedDate: toDateKey(new Date())
     };
@@ -1394,6 +1505,22 @@
 
     function t(key) { return I18N[state.lang][key] || key; }
     function dayLabel(dayKey) { return t(`day_${dayKey}`); }
+
+    function getActivePlan() {
+      const p = state.profile;
+      if (!p || p.plan !== "pro") return "free";
+      if (p.plan_expires_at && new Date(p.plan_expires_at) <= new Date()) return "free";
+      return "pro";
+    }
+
+    function getTotalFlashcardCount() {
+      return state.decks.reduce((acc, d) => acc + ((d.flashcards || []).length), 0);
+    }
+
+    function openUpgradeModal(reason) {
+      document.getElementById("upgradeReasonText").textContent = reason || t("upgrade_modal_title");
+      openModal("upgradeModal");
+    }
 
     function applyTheme() {
       document.documentElement.setAttribute("data-theme", state.theme);
@@ -1414,6 +1541,44 @@
       el.innerHTML = avatarUrl ? `<img src="${avatarUrl}" alt="Profile" />` : DEFAULT_AVATAR_SVG;
     }
 
+    function renderPlanUI() {
+      const plan = getActivePlan();
+      const lim = PLAN_LIMITS[plan];
+      const badgeClass = plan === "pro" ? "plan-badge pro" : "plan-badge free";
+      const badgeText = plan === "pro" ? "PRO" : "FREE";
+
+      ["sidebarPlanBadge", "popoverPlanBadge", "topbarPlanBadge", "profilePagePlanBadge"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = badgeClass;
+        el.textContent = badgeText;
+      });
+
+      const exp = state.profile?.plan_expires_at;
+      const expText = plan === "pro" && exp
+        ? (state.lang === "id" ? `Aktif s/d ${new Date(exp).toLocaleDateString("id-ID")}` : `Active until ${new Date(exp).toLocaleDateString("en-US")}`)
+        : "";
+      document.getElementById("popoverPlanExpiry").textContent = expText;
+
+      const totalCards = getTotalFlashcardCount();
+      const fmt = (cur, max) => Number.isFinite(max) ? `${cur}/${max}` : `${cur}/∞`;
+      document.getElementById("topbarQuotaText").textContent =
+        `${t("nav_subjects")}: ${fmt(state.subjects.length, lim.maxSubjects)} • ${t("nav_flashcards")}: ${fmt(totalCards, lim.maxFlashcards)}`;
+      document.getElementById("subjectsQuotaHint").textContent =
+        `${t("nav_subjects")}: ${fmt(state.subjects.length, lim.maxSubjects)}`;
+      document.getElementById("notesQuotaHint").textContent =
+        plan === "pro" ? "Catatan: Unlimited" : "Plan FREE: maks. 2 catatan per mapel";
+      document.getElementById("fcQuotaHint").textContent =
+        `${t("nav_flashcards")}: ${fmt(totalCards, lim.maxFlashcards)}`;
+
+      const canEdit = lim.canEditProfile;
+      ["editUsername", "editFirstName", "editLastName", "chooseAvatarBtn", "removeAvatarBtn", "saveProfileBtn"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = !canEdit;
+      });
+      document.getElementById("profilePlanLockHint").textContent = canEdit ? t("avatar_hint") : t("profile_locked_hint");
+    }
+
     function renderProfileUI() {
       const email = state.user?.email || "-";
       const first = state.profile?.first_name || state.user?.user_metadata?.first_name || "";
@@ -1427,6 +1592,7 @@
       document.getElementById("popoverUsername").textContent = username;
       document.getElementById("popoverFullName").textContent = fullName;
       document.getElementById("popoverEmail").textContent = email;
+      renderPlanUI();
     }
 
     function populateEditProfileForm() {
@@ -1440,6 +1606,7 @@
       document.getElementById("editEmail").value = state.user?.email || "";
       document.getElementById("profileMsg").className = "auth-msg";
       renderAvatarInto(document.getElementById("editAvatarPreview"), state.draftAvatar);
+      renderPlanUI();
     }
 
     function showAuthMsg(text, type = "error", switchTarget = null) {
@@ -1464,6 +1631,7 @@
     function setAuthMode(mode) {
       state.authMode = mode;
       clearAuthMsg();
+      document.getElementById("usernameAvailHint").textContent = "";
       document.getElementById("verifyBox").style.display = "none";
       document.getElementById("authForm").style.display = "flex";
       document.getElementById("tabLogin").classList.toggle("active", mode === "login");
@@ -1474,6 +1642,15 @@
     }
 
     function isStrongPassword(pw) { return pw.length >= 8 && /[a-z]/.test(pw) && /[A-Z]/.test(pw) && /\d/.test(pw); }
+
+    async function checkUsernameUnique(rawUsername) {
+      const clean = String(rawUsername || "").trim().toLowerCase();
+      if (!clean || !sb) return true;
+      const { data } = await sb.from("profiles").select("id").ilike("username", clean).maybeSingle();
+      if (!data) return true;
+      if (state.user && data.id === state.user.id) return true;
+      return false;
+    }
 
     function noteImgKey(noteId, uid = state.user?.id || "anon") { return `sg_note_imgs_${uid}_${noteId}`; }
     function parseNoteImages(note, uid) {
@@ -1512,6 +1689,7 @@
       if (!error) {
         state.decks = data || [];
         renderDecks();
+        renderPlanUI();
       }
     }
 
@@ -1526,7 +1704,7 @@
         sb.from("calendar_events").select("*").eq("user_id", uid).order("event_date", { ascending: true }),
         sb.from("class_schedules").select("*").eq("user_id", uid).order("sort_order", { ascending: true })
       ]);
-      state.profile = profRes.data || null;
+      state.profile = profRes.data || { id: uid, plan: "free" };
       state.subjects = subRes.data || [];
       state.tasks = taskRes.data || [];
       state.notes = (noteRes.data || []).map(n => ({ ...n, images: parseNoteImages(n, uid) }));
@@ -1547,6 +1725,7 @@
         state.activeNoteId = null;
         state.taskFilter = "all";
         state.noteFilter = "all";
+        state.fcFilter = "all";
         authScreen.style.display = "none";
         mainApp.classList.add("visible");
         loadUserData();
@@ -1554,7 +1733,7 @@
         clearTimeout(noteSaveTimer);
         state.user = null; state.profile = null; state.draftAvatar = "";
         state.subjects = []; state.tasks = []; state.notes = []; state.events = []; state.schedules = []; state.decks = [];
-        state.activeNoteId = null; state.taskFilter = "all"; state.noteFilter = "all";
+        state.activeNoteId = null; state.taskFilter = "all"; state.noteFilter = "all"; state.fcFilter = "all";
         document.getElementById("editorTitle").value = "";
         document.getElementById("editorBody").value = "";
         document.getElementById("editorAttachments").innerHTML = "";
@@ -1624,7 +1803,8 @@
     }
 
     function populateSubjectSelects() {
-      [document.getElementById("taskSubject"), document.getElementById("noteSubject")].forEach(sel => {
+      [document.getElementById("taskSubject"), document.getElementById("noteSubject"), document.getElementById("aiSubjectSelect"), document.getElementById("editDeckSubject")].forEach(sel => {
+        if (!sel) return;
         const cur = sel.value;
         sel.innerHTML = `<option value="">-- Umum --</option>` + state.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
         if (state.subjects.some(s => s.id === cur)) sel.value = cur;
@@ -1642,6 +1822,7 @@
     function renderFilterBars() {
       const build = (id, active, fn) => {
         const el = document.getElementById(id);
+        if (!el) return;
         let html = `<button type="button" class="chip ${active === "all" ? "active" : ""}" onclick="${fn}('all')">${t("filter_all")}</button>`;
         state.subjects.forEach(s => {
           html += `<button type="button" class="chip ${active === s.id ? "active" : ""}" onclick="${fn}('${s.id}')"><span class="dot" style="background:${s.color}"></span> ${s.name}</button>`;
@@ -1650,9 +1831,11 @@
       };
       build("taskFilterBar", state.taskFilter, "setTaskFilter");
       build("noteFilterBar", state.noteFilter, "setNoteFilter");
+      build("fcFilterBar", state.fcFilter, "setFcFilter");
     }
     window.setTaskFilter = (v) => { state.taskFilter = v; renderTasks(); renderFilterBars(); };
     window.setNoteFilter = (v) => { state.noteFilter = v; renderNotes(); renderFilterBars(); };
+    window.setFcFilter = (v) => { state.fcFilter = v; renderDecks(); renderFilterBars(); };
 
     function renderScheduleDayBar() {
       document.getElementById("scheduleDayBar").innerHTML = SCHEDULE_DAYS.map(d =>
@@ -1688,17 +1871,22 @@
     function renderDecks() {
       const el = document.getElementById("deckList");
       if (!el) return;
-      if (!state.decks.length) {
+      const decks = state.decks.filter(d => state.fcFilter === "all" || d.subject_id === state.fcFilter);
+      if (!decks.length) {
         el.innerHTML = `<div class="empty" style="grid-column:1/-1;">Belum ada deck flashcards. Klik AI Generate untuk mulai.</div>`;
         return;
       }
-      el.innerHTML = state.decks.map((d, i) => {
+      el.innerHTML = decks.map((d, i) => {
         const count = (d.flashcards || []).length;
+        const sub = getSubject(d.subject_id);
         return `
           <div class="item-card note-card stagger-item" style="--stagger-delay:${Math.min(i * 65, 380)}ms" onclick="startReviewDeck('${d.id}')">
             <div style="flex:1; min-width:0;">
               <div class="item-title">${escapeHtml(d.title || "Deck")}</div>
-              <div class="meta"><span class="badge">${count} kartu</span></div>
+              <div class="meta">
+                <span class="badge"><span class="dot" style="background:${sub.color}"></span> ${sub.name}</span>
+                <span class="badge">${count} kartu</span>
+              </div>
             </div>
             <div style="display:flex; gap:6px; flex-shrink:0;" onclick="event.stopPropagation();">
               <button type="button" class="btn btn-sm" onclick="openEditDeckModal('${d.id}')">${t("btn_edit")}</button>
@@ -1737,6 +1925,10 @@
     };
 
     document.getElementById("addDeckCardRowBtn").onclick = () => {
+      const lim = PLAN_LIMITS[getActivePlan()];
+      if (getTotalFlashcardCount() + draftDeckCards.filter(c => c._isNew).length >= lim.maxFlashcards) {
+        return openUpgradeModal(t("limit_cards_msg"));
+      }
       draftDeckCards.push({ id: crypto.randomUUID(), front: "", back: "", mastery: 0, _isNew: true });
       renderDraftDeckCards();
     };
@@ -1744,8 +1936,10 @@
     window.openEditDeckModal = (deckId) => {
       const deck = state.decks.find(d => d.id === deckId);
       if (!deck) return;
+      populateSubjectSelects();
       document.getElementById("editDeckId").value = deck.id;
       document.getElementById("editDeckTitle").value = deck.title || "";
+      document.getElementById("editDeckSubject").value = deck.subject_id || "";
       document.getElementById("editDeckSummary").value = deck.summary || "";
       draftDeckCards = (deck.flashcards || []).map(c => ({ ...c, _isNew: false }));
       draftDeckCards._deletedIds = [];
@@ -1758,11 +1952,12 @@
       const uid = state.user.id;
       const deckId = document.getElementById("editDeckId").value;
       const title = document.getElementById("editDeckTitle").value.trim() || "Deck";
+      const subject_id = document.getElementById("editDeckSubject").value || null;
       const summary = document.getElementById("editDeckSummary").value.trim();
 
       const { error: deckErr } = await sb
         .from("flashcard_decks")
-        .update({ title, summary })
+        .update({ title, subject_id, summary })
         .eq("id", deckId)
         .eq("user_id", uid);
       if (deckErr) return showToast("⚠️ Gagal update deck");
@@ -1918,6 +2113,11 @@
     };
 
     document.getElementById("openAiGenModalBtn").onclick = () => {
+      const lim = PLAN_LIMITS[getActivePlan()];
+      if (getTotalFlashcardCount() >= lim.maxFlashcards) {
+        return openUpgradeModal(t("limit_cards_msg"));
+      }
+      populateSubjectSelects();
       document.getElementById("aiGenMsg").className = "auth-msg";
       document.getElementById("aiSourceMode").dispatchEvent(new Event("change"));
       openModal("aiGenModal");
@@ -1925,12 +2125,18 @@
 
     document.getElementById("runAiGenBtn").onclick = async () => {
       if (!sb || !state.user) return;
+      const lim = PLAN_LIMITS[getActivePlan()];
+      const remainingCards = lim.maxFlashcards - getTotalFlashcardCount();
+      if (remainingCards <= 0) return openUpgradeModal(t("limit_cards_msg"));
+
       const btn = document.getElementById("runAiGenBtn");
       const msg = document.getElementById("aiGenMsg");
       msg.className = "auth-msg";
 
+      const subject_id = document.getElementById("aiSubjectSelect").value || null;
       const mode = document.getElementById("aiSourceMode").value;
-      const cardCount = parseInt(document.getElementById("aiCardCount").value, 10) || 10;
+      const requestedCount = parseInt(document.getElementById("aiCardCount").value, 10) || 10;
+      const cardCount = Number.isFinite(remainingCards) ? Math.min(requestedCount, remainingCards) : requestedCount;
       const saveAsNote = document.getElementById("aiSaveAsNote").checked;
 
       let text = document.getElementById("aiTextInput").value.trim();
@@ -1978,24 +2184,29 @@
         const uid = state.user.id;
         const deckTitle = aiData?.note_title || "AI Flashcards";
         const summary = aiData?.note_markdown || "";
-        const cards = Array.isArray(aiData?.cards) ? aiData.cards : [];
+        const cards = Array.isArray(aiData?.cards) ? aiData.cards.slice(0, cardCount) : [];
 
         let sourceNoteId = null;
         if (saveAsNote && summary) {
-          const { data: noteRow } = await sb.from("notes").insert([{
-            user_id: uid,
-            title: deckTitle,
-            content: summary,
-            updated_at: new Date().toISOString()
-          }]).select().single();
-          if (noteRow) {
-            sourceNoteId = noteRow.id;
-            state.notes.unshift({ ...noteRow, images: [] });
+          const notesInSub = state.notes.filter(n => (n.subject_id || null) === subject_id).length;
+          if (notesInSub < lim.maxNotesPerSubject) {
+            const { data: noteRow } = await sb.from("notes").insert([{
+              user_id: uid,
+              subject_id,
+              title: deckTitle,
+              content: summary,
+              updated_at: new Date().toISOString()
+            }]).select().single();
+            if (noteRow) {
+              sourceNoteId = noteRow.id;
+              state.notes.unshift({ ...noteRow, images: [] });
+            }
           }
         }
 
         const { data: deckRow, error: deckErr } = await sb.from("flashcard_decks").insert([{
           user_id: uid,
+          subject_id,
           source_note_id: sourceNoteId,
           title: deckTitle,
           summary
@@ -2207,6 +2418,7 @@
     window.selectCalendarDate = (key) => { state.selectedDate = key; renderCalendar(); };
 
     function renderAll() {
+      renderPlanUI();
       populateSubjectSelects();
       renderFilterBars();
       renderScheduleDayBar();
@@ -2331,6 +2543,9 @@
     }
     window.selectColor = (c) => { state.selectedColor = c; renderSwatches(); };
     window.openSubjectModal = (id = "") => {
+      if (!id && state.subjects.length >= PLAN_LIMITS[getActivePlan()].maxSubjects) {
+        return openUpgradeModal(t("limit_subjects_msg"));
+      }
       document.getElementById("editSubjectId").value = id;
       if (id) {
         const s = state.subjects.find(x => x.id === id);
@@ -2386,12 +2601,18 @@
     };
 
     document.getElementById("openEventModalBtn").onclick = () => {
+      if (state.events.length >= PLAN_LIMITS[getActivePlan()].maxEvents) {
+        return openUpgradeModal(t("limit_events_msg"));
+      }
       document.getElementById("eventDate").value = state.selectedDate || offsetDate(0);
       openModal("eventModal");
     };
 
     document.getElementById("saveEventBtn").onclick = async () => {
       if (!state.user) return;
+      if (state.events.length >= PLAN_LIMITS[getActivePlan()].maxEvents) {
+        return openUpgradeModal(t("limit_events_msg"));
+      }
       const uid = state.user.id;
       const title = document.getElementById("eventTitle").value.trim();
       const event_date = document.getElementById("eventDate").value || state.selectedDate;
@@ -2454,6 +2675,7 @@
         state.subjects = state.subjects.filter(s => s.id !== id);
         if (state.taskFilter === id) state.taskFilter = "all";
         if (state.noteFilter === id) state.noteFilter = "all";
+        if (state.fcFilter === id) state.fcFilter = "all";
         renderAll();
       }
     };
@@ -2478,6 +2700,15 @@
     document.getElementById("backToLoginBtn").onclick = () => setAuthMode("login");
     document.getElementById("togglePwBtn").onclick = () => { const inp = document.getElementById("authPassword"); inp.type = inp.type === "password" ? "text" : "password"; };
 
+    document.getElementById("authUsername").onblur = async (e) => {
+      const clean = e.target.value.trim().toLowerCase();
+      const hint = document.getElementById("usernameAvailHint");
+      if (!clean) { hint.textContent = ""; return; }
+      const ok = await checkUsernameUnique(clean);
+      hint.textContent = ok ? t("auth_username_ok") : t("auth_username_taken");
+      hint.style.color = ok ? "var(--success)" : "var(--danger-text)";
+    };
+
     document.getElementById("authForm").onsubmit = async (e) => {
       e.preventDefault(); clearAuthMsg();
       if (!sb) return showAuthMsg(t("sb_missing"));
@@ -2485,11 +2716,13 @@
       const password = document.getElementById("authPassword").value;
       const btn = document.getElementById("authSubmitBtn");
       if (state.authMode === "register") {
-        const username = document.getElementById("authUsername").value.trim();
+        const username = document.getElementById("authUsername").value.trim().toLowerCase();
         const firstName = document.getElementById("authFirstName").value.trim();
         const lastName = document.getElementById("authLastName").value.trim();
         if (!username || !firstName || !lastName) return showAuthMsg("Username, First Name, and Last Name are required.");
         if (!isStrongPassword(password)) return showAuthMsg(t("pw_hint"));
+        const isUnique = await checkUsernameUnique(username);
+        if (!isUnique) return showAuthMsg(t("auth_username_taken"));
         btn.disabled = true; btn.classList.add("btn-shimmer");
         const { data, error } = await sb.auth.signUp({
           email, password,
@@ -2529,6 +2762,14 @@
     document.getElementById("profileTrigger").onclick = (e) => { e.stopPropagation(); document.getElementById("profilePopover").classList.toggle("open"); };
     document.addEventListener("click", (e) => { if (!document.getElementById("profileWrap").contains(e.target)) document.getElementById("profilePopover").classList.remove("open"); });
     document.getElementById("openEditProfileBtn").onclick = () => { document.getElementById("profilePopover").classList.remove("open"); populateEditProfileForm(); switchView("profile"); };
+    document.getElementById("popoverUpgradeBtn").onclick = () => { document.getElementById("profilePopover").classList.remove("open"); openUpgradeModal(); };
+    document.getElementById("sidebarUpgradeBtn").onclick = () => openUpgradeModal();
+    document.getElementById("profileUpgradeBtn").onclick = () => openUpgradeModal();
+
+    document.getElementById("confirmCheckoutBtn").onclick = async () => {
+      showToast(t("checkout_pending_msg"));
+      // Sambungkan ke Supabase Edge Function: create-checkout (Midtrans / Xendit)
+    };
 
     document.getElementById("chooseAvatarBtn").onclick = () => document.getElementById("avatarFileInput").click();
     document.getElementById("removeAvatarBtn").onclick = () => { state.draftAvatar = ""; renderAvatarInto(document.getElementById("editAvatarPreview"), ""); };
@@ -2550,12 +2791,22 @@
     };
 
     document.getElementById("saveProfileBtn").onclick = async () => {
+      if (!PLAN_LIMITS[getActivePlan()].canEditProfile) {
+        return openUpgradeModal(t("profile_locked_hint"));
+      }
       if (!sb || !state.user) return;
-      const username = document.getElementById("editUsername").value.trim();
+      const username = document.getElementById("editUsername").value.trim().toLowerCase();
       const first_name = document.getElementById("editFirstName").value.trim();
       const last_name = document.getElementById("editLastName").value.trim();
-      const { data, error } = await sb.from("profiles").update({ username, first_name, last_name, avatar_url: state.draftAvatar }).eq("id", state.user.id).select().single();
       const msg = document.getElementById("profileMsg");
+      const isUnique = await checkUsernameUnique(username);
+      if (!isUnique) {
+        msg.textContent = t("auth_username_taken");
+        msg.className = "auth-msg error";
+        shakeEl(msg);
+        return;
+      }
+      const { data, error } = await sb.from("profiles").update({ username, first_name, last_name, avatar_url: state.draftAvatar }).eq("id", state.user.id).select().single();
       if (error) { msg.textContent = error.message; msg.className = "auth-msg error"; shakeEl(msg); return; }
       state.profile = data; renderProfileUI(); msg.textContent = t("profile_saved"); msg.className = "auth-msg success";
       showToast("✅ Profil tersimpan");
@@ -2572,7 +2823,7 @@
 
     document.getElementById("quickAddTaskBtn").onclick = () => { document.getElementById("taskDue").value = offsetDate(1); openModal("taskModal"); };
     document.getElementById("addTaskBtn").onclick = () => { document.getElementById("taskDue").value = offsetDate(1); openModal("taskModal"); };
-    document.getElementById("addNoteBtn").onclick = () => openModal("noteModal");
+    document.getElementById("addNoteBtn").onclick = () => { populateSubjectSelects(); openModal("noteModal"); };
     document.getElementById("noteSearch").oninput = renderNotes;
     document.getElementById("backToNotesBtn").onclick = () => { state.activeNoteId = null; renderAll(); };
     document.getElementById("deleteActiveNoteBtn").onclick = () => { if (state.activeNoteId) deleteNote(state.activeNoteId); };
@@ -2594,6 +2845,11 @@
       if (!sb || !state.user) return;
       const title = document.getElementById("noteTitle").value.trim();
       const subject_id = document.getElementById("noteSubject").value || null;
+      const countInSub = state.notes.filter(n => (n.subject_id || null) === subject_id).length;
+      if (countInSub >= PLAN_LIMITS[getActivePlan()].maxNotesPerSubject) {
+        closeModal("noteModal");
+        return openUpgradeModal(t("limit_notes_msg"));
+      }
       if (!title) return;
       const { data, error } = await sb.from("notes").insert([{ user_id: state.user.id, subject_id, title, content: "", updated_at: new Date().toISOString() }]).select().single();
       if (!error && data) { state.notes.unshift({ ...data, images: [] }); document.getElementById("noteTitle").value = ""; closeModal("noteModal"); state.activeNoteId = data.id; renderAll(); showToast("📚 Catatan dibuat"); }
@@ -2604,6 +2860,10 @@
       const name = document.getElementById("subjectName").value.trim();
       const editId = document.getElementById("editSubjectId").value;
       if (!name) return;
+      if (!editId && state.subjects.length >= PLAN_LIMITS[getActivePlan()].maxSubjects) {
+        closeModal("subjectModal");
+        return openUpgradeModal(t("limit_subjects_msg"));
+      }
       if (editId) {
         const { data, error } = await sb.from("subjects").update({ name, color: state.selectedColor }).eq("id", editId).eq("user_id", state.user.id).select().single();
         if (!error && data) { const i = state.subjects.findIndex(s => s.id === editId); if (i !== -1) state.subjects[i] = data; }
