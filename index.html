@@ -1,0 +1,2642 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyGlass — Liquid Glass Student Hub</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg-base: #09090b;
+      --bg-grad-1: #18181b;
+      --bg-grad-2: #09090b;
+      --blob-1: rgba(249, 115, 22, 0.42);
+      --blob-2: rgba(234, 88, 12, 0.28);
+      --blob-3: rgba(251, 146, 60, 0.22);
+
+      --glass-bg: rgba(24, 24, 27, 0.56);
+      --glass-bg-elevated: rgba(39, 39, 42, 0.62);
+      --glass-bg-hover: rgba(255, 255, 255, 0.09);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      --glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.52);
+
+      --input-bg: rgba(9, 9, 11, 0.68);
+      --breakdown-bg: rgba(0, 0, 0, 0.32);
+      --backdrop-bg: rgba(0, 0, 0, 0.68);
+
+      --text-main: #fafafa;
+      --text-muted: rgba(250, 250, 250, 0.66);
+      --text-placeholder: rgba(250, 250, 250, 0.34);
+
+      --accent: #f97316;
+      --accent-2: #fb923c;
+      --accent-deep: #ea580c;
+      --accent-glow: rgba(249, 115, 22, 0.38);
+      --accent-soft: rgba(249, 115, 22, 0.18);
+      --accent-border: rgba(251, 146, 60, 0.42);
+      --accent-text: #fdba74;
+
+      --danger-bg: rgba(244, 63, 94, 0.16);
+      --danger-border: rgba(251, 113, 133, 0.36);
+      --danger-text: #fda4af;
+      --success: #4ade80;
+      --info: #38bdf8;
+    }
+
+    [data-theme="light"] {
+      --bg-base: #f8f7f5;
+      --bg-grad-1: #fff7ed;
+      --bg-grad-2: #f4f4f5;
+      --blob-1: rgba(249, 115, 22, 0.24);
+      --blob-2: rgba(251, 146, 60, 0.22);
+      --blob-3: rgba(255, 237, 213, 0.85);
+
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-bg-elevated: rgba(255, 255, 255, 0.82);
+      --glass-bg-hover: rgba(249, 115, 22, 0.08);
+      --glass-border: rgba(24, 24, 27, 0.1);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --glass-shadow: 0 12px 32px rgba(24, 24, 27, 0.08);
+
+      --input-bg: rgba(255, 255, 255, 0.85);
+      --breakdown-bg: rgba(24, 24, 27, 0.04);
+      --backdrop-bg: rgba(24, 24, 27, 0.36);
+
+      --text-main: #09090b;
+      --text-muted: rgba(9, 9, 11, 0.64);
+      --text-placeholder: rgba(9, 9, 11, 0.36);
+
+      --accent: #ea580c;
+      --accent-2: #f97316;
+      --accent-deep: #c2410c;
+      --accent-glow: rgba(234, 88, 12, 0.28);
+      --accent-soft: rgba(249, 115, 22, 0.14);
+      --accent-border: rgba(234, 88, 12, 0.34);
+      --accent-text: #c2410c;
+
+      --danger-bg: rgba(225, 29, 72, 0.1);
+      --danger-border: rgba(225, 29, 72, 0.28);
+      --danger-text: #be123c;
+      --success: #16a34a;
+      --info: #0284c7;
+    }
+
+    :root {
+      --radius: 22px;
+      --radius-sm: 13px;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-snap: cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-base);
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .aurora {
+      position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+      background: radial-gradient(circle at 15% 15%, var(--bg-grad-1) 0%, var(--bg-grad-2) 100%);
+    }
+    .blob { position: absolute; border-radius: 50%; filter: blur(90px); animation: float 16s var(--ease-spring) infinite alternate; }
+    .blob-1 { width: 500px; height: 500px; background: var(--blob-1); top: -130px; left: -110px; }
+    .blob-2 { width: 440px; height: 440px; background: var(--blob-2); bottom: -120px; right: -90px; animation-delay: -5s; }
+    .blob-3 { width: 360px; height: 360px; background: var(--blob-3); top: 38%; left: 44%; animation-delay: -10s; }
+    @keyframes float {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(42px, -32px, 0) scale(1.12); }
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(175%);
+      -webkit-backdrop-filter: blur(24px) saturate(175%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      border-radius: var(--radius);
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.3s var(--ease-spring), transform 0.22s var(--ease-snap);
+    }
+
+    /* Auth Screen */
+    .auth-screen { min-height: 100vh; display: grid; place-items: center; padding: 20px; position: relative; z-index: 1; }
+    .auth-card { width: 100%; max-width: 440px; padding: 28px; display: flex; flex-direction: column; gap: 16px; animation: modalPop 0.45s var(--ease-spring) both; }
+    .auth-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--glass-bg-elevated); padding: 4px; border-radius: 12px;
+      border: 1px solid var(--glass-border);
+    }
+    .auth-tab {
+      border: none; background: transparent; color: var(--text-muted);
+      font-size: 13px; font-weight: 700; padding: 8px; border-radius: 9px; cursor: pointer;
+      transition: all 0.22s var(--ease-spring);
+    }
+    .auth-tab.active {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent-deep));
+      color: #fff; box-shadow: 0 2px 10px var(--accent-glow);
+    }
+    .name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pw-wrap { position: relative; display: flex; align-items: center; }
+    .pw-wrap .input { padding-right: 44px; }
+    .pw-toggle { position: absolute; right: 8px; border: none; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 14px; padding: 4px; }
+    .auth-msg { padding: 10px 12px; border-radius: 10px; font-size: 12px; line-height: 1.5; display: none; }
+    .auth-msg.error { display: block; background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger-text); }
+    .auth-msg.success { display: block; background: rgba(74, 222, 128, 0.14); border: 1px solid rgba(74, 222, 128, 0.36); color: var(--success); }
+    .auth-msg.shake { animation: shakeX 0.38s var(--ease-snap); }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(4px); }
+    }
+    .auth-switch-btn {
+      margin-top: 8px; display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--accent-border);
+      background: var(--accent-soft); color: var(--text-main); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .hint-text { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+
+    /* App Layout */
+    .app {
+      display: none; grid-template-columns: 270px 1fr; min-height: 100vh;
+      gap: 20px; padding: 20px; max-width: 1440px; margin: 0 auto;
+      position: relative; z-index: 1;
+    }
+    .app.visible { display: grid; }
+
+    .sidebar {
+      padding: 22px 16px; display: flex; flex-direction: column; gap: 22px;
+      height: calc(100vh - 40px); position: sticky; top: 20px;
+    }
+
+    /* Profile Header & Popover */
+    .profile-wrap { position: relative; }
+    .profile-trigger {
+      display: flex; align-items: center; gap: 12px; padding: 8px;
+      border-radius: 16px; cursor: pointer; transition: background 0.2s ease, transform 0.2s var(--ease-snap);
+    }
+    .profile-trigger:hover { background: var(--glass-bg-hover); }
+    .profile-trigger:active { transform: scale(0.98); }
+
+    .avatar-circle {
+      width: 44px; height: 44px; min-width: 44px; border-radius: 50%;
+      background: #e5e7eb; color: #ffffff;
+      display: grid; place-items: center; overflow: hidden;
+      border: 2px solid var(--glass-border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    }
+    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .avatar-circle svg { width: 28px; height: 28px; fill: #ffffff; margin-top: 6px; }
+    .avatar-lg { width: 88px; height: 88px; min-width: 88px; }
+    .avatar-lg svg { width: 56px; height: 56px; margin-top: 12px; }
+
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent-deep));
+      color: #fff; display: grid; place-items: center;
+      font-weight: 800; font-size: 18px; box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    .brand-text { min-width: 0; }
+    .brand-text h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-text span { font-size: 11px; color: var(--text-muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .profile-popover {
+      position: absolute; top: calc(100% + 10px); left: 0; width: 250px;
+      padding: 18px; z-index: 60; display: none; flex-direction: column; gap: 10px;
+      background: var(--glass-bg-elevated);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), var(--glass-highlight);
+      border-radius: 18px;
+    }
+    .profile-popover.open { display: flex; animation: popoverIn 0.24s var(--ease-spring) both; }
+    @keyframes popoverIn {
+      from { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.96); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    .popover-username { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.2; }
+    .popover-fullname { font-size: 13px; font-weight: 600; color: var(--text-main); opacity: 0.9; }
+    .popover-email { font-size: 12px; color: var(--text-muted); word-break: break-all; }
+    .popover-divider { height: 1px; background: var(--glass-border); margin: 4px 0; }
+
+    .nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .nav-btn {
+      width: 100%; padding: 11px 14px; border-radius: var(--radius-sm);
+      border: 1px solid transparent; background: transparent;
+      color: var(--text-muted); font-size: 14px; font-weight: 500;
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+      transition: all 0.22s var(--ease-spring); text-align: left;
+    }
+    .nav-btn:hover { background: var(--glass-bg-hover); color: var(--text-main); transform: translateX(3px); }
+    .nav-btn.active {
+      background: var(--accent-soft); border-color: var(--accent-border);
+      color: var(--text-main); box-shadow: var(--glass-highlight);
+    }
+
+    .sidebar-footer {
+      padding: 14px; border-radius: var(--radius-sm);
+      background: var(--glass-bg-elevated); border: 1px solid var(--glass-border);
+      font-size: 12px; color: var(--text-muted); line-height: 1.5;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+
+    .main { display: flex; flex-direction: column; gap: 20px; }
+
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 20px; gap: 12px; flex-wrap: wrap;
+    }
+    .topbar-left h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+    .topbar-left p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .pill-toggle {
+      display: flex; align-items: center; background: var(--glass-bg-elevated);
+      border: 1px solid var(--glass-border); border-radius: 999px;
+      padding: 3px; gap: 2px; box-shadow: var(--glass-highlight);
+    }
+    .pill-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      font-size: 11px; font-weight: 700; padding: 4px 9px;
+      border-radius: 999px; cursor: pointer; transition: all 0.2s var(--ease-spring);
+      display: inline-flex; align-items: center; gap: 3px;
+    }
+    .pill-btn.active {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent-deep));
+      color: #fff; box-shadow: 0 2px 10px var(--accent-glow);
+    }
+
+    .btn {
+      position: relative; overflow: hidden;
+      padding: 9px 15px; border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border); background: var(--glass-bg-elevated);
+      color: var(--text-main); font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.22s var(--ease-spring);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      box-shadow: var(--glass-highlight);
+    }
+    .btn:hover { background: var(--glass-bg-hover); border-color: var(--accent-border); transform: translateY(-2px); }
+    .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent-deep));
+      border: 1px solid rgba(255, 255, 255, 0.24); color: #fff;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 10px; }
+    .btn-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+
+    .btn-shimmer {
+      background-image: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.34) 50%, transparent 75%);
+      background-size: 220% 100%;
+      animation: shimmerSweep 1.2s linear infinite;
+    }
+    @keyframes shimmerSweep {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .ripple {
+      position: absolute; border-radius: 50%; transform: scale(0);
+      background: rgba(255, 255, 255, 0.42); pointer-events: none;
+      animation: rippleOut 0.55s var(--ease-spring) forwards;
+    }
+    @keyframes rippleOut {
+      to { transform: scale(3.2); opacity: 0; }
+    }
+
+    .view { display: none; flex-direction: column; gap: 20px; }
+    .view.active { display: flex; animation: viewIn 0.34s var(--ease-spring) both; }
+    @keyframes viewIn {
+      from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.992); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card { padding: 20px; }
+    .card.glass:hover { transform: translateY(-2px); }
+    .stat-label { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+    .stat-value { font-size: 32px; font-weight: 800; letter-spacing: -0.6px; }
+    .stat-sub { font-size: 12px; color: var(--accent-text); margin-top: 6px; font-weight: 500; }
+
+    .section-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; flex-wrap: wrap; gap: 10px;
+    }
+    .section-header h3 { font-size: 16px; font-weight: 700; }
+    .list { display: flex; flex-direction: column; gap: 10px; }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      animation: staggerIn 0.36s var(--ease-spring) forwards;
+      animation-delay: var(--stagger-delay, 0ms);
+    }
+    @keyframes staggerIn {
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    .item-card {
+      padding: 14px 16px; border-radius: var(--radius-sm);
+      background: var(--glass-bg-elevated); border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight); display: flex;
+      justify-content: space-between; align-items: flex-start; gap: 12px;
+      transition: background 0.2s ease, transform 0.22s var(--ease-spring), border-color 0.2s ease, box-shadow 0.25s var(--ease-spring);
+    }
+    .item-card:hover { border-color: var(--accent-border); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22); }
+    .note-card { cursor: pointer; }
+    .note-card:hover { transform: translateY(-3px); }
+    .item-card.done { opacity: 0.56; }
+    .item-card.done .item-title { text-decoration: line-through; }
+    .item-left { display: flex; gap: 12px; align-items: flex-start; flex: 1; }
+    .checkbox { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; }
+    .item-title { font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11px; color: var(--text-muted); }
+
+    .badge {
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      border: 1px solid var(--glass-border); background: var(--glass-bg);
+      color: var(--text-main); display: inline-flex; align-items: center; gap: 5px;
+    }
+    .badge-type-tugas { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent-border); }
+    .badge-type-exam { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
+    .badge-type-event { background: rgba(56, 189, 248, 0.16); color: var(--info); border-color: rgba(56, 189, 248, 0.35); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    .breakdown {
+      margin-top: 10px; padding: 10px 12px; border-radius: 11px;
+      background: var(--breakdown-bg); border: 1px solid var(--glass-border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .breakdown label { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); cursor: pointer; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+    .chip {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--glass-border);
+      background: var(--glass-bg); color: var(--text-muted); font-size: 12px;
+      font-weight: 500; cursor: pointer; transition: all 0.2s var(--ease-spring);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .chip:hover { transform: translateY(-1px); }
+    .chip.active, .chip:hover { background: var(--accent-soft); color: var(--text-main); border-color: var(--accent-border); }
+
+    .input, .select, .textarea {
+      width: 100%; padding: 10px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border); background: var(--input-bg);
+      color: var(--text-main); font-size: 13px; outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+    /* Flashcard 3D Stage */
+    .fc-perspective { perspective: 1200px; }
+    .fc-card {
+      position: relative; min-height: 230px; width: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.52s var(--ease-spring), opacity 0.28s ease;
+      cursor: pointer;
+    }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-card.leave-left { transform: translate3d(-56px, 0, 0) rotate(-4deg); opacity: 0; transition: transform 0.26s var(--ease-snap), opacity 0.24s ease; }
+    .fc-card.leave-right { transform: translate3d(56px, 0, 0) rotate(4deg); opacity: 0; transition: transform 0.26s var(--ease-snap), opacity 0.24s ease; }
+    .fc-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      padding: 28px; border-radius: var(--radius-sm);
+      background: var(--glass-bg-elevated); border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight);
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    }
+    .fc-face.back { transform: rotateY(180deg); border-color: var(--accent-border); }
+
+    /* Schedule Slot Row */
+    .sched-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 14px 16px; border-radius: var(--radius-sm);
+      background: var(--glass-bg-elevated); border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight); transition: transform 0.2s var(--ease-spring), border-color 0.2s ease;
+    }
+    .sched-row:hover { transform: translateY(-2px); border-color: var(--accent-border); }
+    .sched-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .sched-slot {
+      padding: 5px 11px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent-text);
+      min-width: 96px; text-align: center;
+    }
+    .sched-subj { font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+    .sched-time { font-size: 12px; color: var(--text-muted); }
+
+    /* Profile Edit Page */
+    .profile-edit-layout { display: flex; flex-direction: column; gap: 20px; max-width: 620px; }
+    .avatar-upload-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+
+    /* MacBook Notes-style Editor + Paste Images */
+    .note-editor-container { display: flex; flex-direction: column; min-height: 62vh; padding: 28px 32px; gap: 16px; }
+    .note-editor-toolbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 14px; border-bottom: 1px solid var(--glass-border); flex-wrap: wrap; gap: 10px;
+    }
+    .note-editor-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .note-saved-status { font-size: 12px; color: var(--success); font-weight: 600; }
+    .note-editor-title {
+      width: 100%; background: transparent; border: none; outline: none;
+      color: var(--text-main); font-size: 30px; font-weight: 700; letter-spacing: -0.5px; padding: 4px 0;
+    }
+    .note-editor-title::placeholder, .note-editor-body::placeholder { color: var(--text-placeholder); }
+    .note-editor-body {
+      width: 100%; flex: 1; min-height: 36vh; background: transparent; border: none;
+      outline: none; resize: none; color: var(--text-main); font-size: 16px; line-height: 1.75; padding: 4px 0;
+    }
+    .note-attachments { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 6px; }
+    .note-img-card {
+      position: relative; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--glass-border); background: var(--glass-bg-elevated);
+      animation: staggerIn 0.3s var(--ease-spring) both;
+    }
+    .note-img-card img { width: 100%; height: 150px; object-fit: cover; display: block; }
+    .note-img-remove {
+      position: absolute; top: 6px; right: 6px; width: 26px; height: 26px;
+      border-radius: 999px; border: none; background: rgba(0,0,0,0.72); color: #fff;
+      cursor: pointer; font-size: 12px; font-weight: 700;
+    }
+
+    /* Real Countdown Timer with Ring Pulse */
+    .timer-box { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 34px 20px; gap: 20px; }
+    .timer-inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-width: 390px; }
+    .timer-ring-wrap {
+      position: relative; width: 250px; height: 250px;
+      display: grid; place-items: center;
+    }
+    .timer-svg { width: 250px; height: 250px; transform: rotate(-90deg); overflow: visible; }
+    .timer-track { fill: none; stroke: var(--glass-border); stroke-width: 10; }
+    .timer-progress {
+      fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round;
+      transition: stroke-dashoffset 0.25s linear;
+      filter: drop-shadow(0 0 12px var(--accent-glow));
+    }
+    .timer-ring-wrap.running .timer-progress {
+      animation: ringPulse 1.2s ease-in-out infinite;
+    }
+    @keyframes ringPulse {
+      0%, 100% { stroke: var(--accent); stroke-width: 10; filter: drop-shadow(0 0 10px var(--accent-glow)); }
+      50% { stroke: #fde047; stroke-width: 13; filter: drop-shadow(0 0 24px rgba(253, 224, 71, 0.85)); }
+    }
+    .timer-center {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      pointer-events: none;
+    }
+    .timer-total-label { font-size: 12px; color: var(--text-muted); font-weight: 600; letter-spacing: 0.3px; }
+    .timer-display { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+    .timer-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+    /* Calendar */
+    .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+    .cal-dow { text-align: center; font-size: 11px; font-weight: 700; color: var(--text-muted); padding: 6px 0; }
+    .cal-day {
+      min-height: 82px; padding: 8px; border-radius: 14px;
+      background: var(--glass-bg-elevated); border: 1px solid var(--glass-border);
+      display: flex; flex-direction: column; gap: 4px; cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.2s var(--ease-spring);
+    }
+    .cal-day:hover { border-color: var(--accent-border); transform: translateY(-2px); }
+    .cal-day.muted { opacity: 0.38; }
+    .cal-day.today { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .cal-day.selected { background: var(--accent-soft); border-color: var(--accent); }
+    .cal-num { font-size: 12px; font-weight: 700; }
+    .cal-pill {
+      font-size: 10px; padding: 2px 6px; border-radius: 6px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600;
+    }
+    .cal-pill-task { background: var(--accent-soft); color: var(--accent-text); }
+    .cal-pill-exam { background: var(--danger-bg); color: var(--danger-text); }
+    .cal-pill-event { background: rgba(56, 189, 248, 0.2); color: var(--info); }
+
+    /* Swatches & Modal */
+    .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+    .swatch { width: 26px; height: 26px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: transform 0.2s var(--ease-spring); }
+    .swatch.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--glass-bg-elevated); transform: scale(1.18); }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: var(--backdrop-bg); backdrop-filter: blur(10px);
+      display: none; place-items: center; z-index: 100; padding: 16px; overflow-y: auto;
+    }
+    .modal-backdrop.open { display: grid; animation: fadeBackdrop 0.2s ease both; }
+    .modal-backdrop.open .modal { animation: modalPop 0.32s var(--ease-spring) both; }
+    @keyframes fadeBackdrop { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes modalPop {
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.95); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    .modal { width: 100%; max-width: 460px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+    .empty { text-align: center; padding: 28px; color: var(--text-muted); font-size: 13px; }
+
+    /* Toast */
+    .sg-toast {
+      position: fixed; right: 22px; bottom: 22px; z-index: 200;
+      padding: 12px 16px; border-radius: 14px;
+      background: var(--glass-bg-elevated); backdrop-filter: blur(20px);
+      border: 1px solid var(--accent-border); color: var(--text-main);
+      font-size: 13px; font-weight: 600; box-shadow: var(--glass-shadow);
+      opacity: 0; transform: translate3d(0, 16px, 0); pointer-events: none;
+      transition: all 0.32s var(--ease-spring);
+    }
+    .sg-toast.show { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; padding: 12px; }
+      .sidebar { position: static; height: auto; }
+      .nav { flex-direction: row; flex-wrap: wrap; }
+      .nav-btn { width: auto; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .note-editor-container { padding: 20px; }
+      .cal-day { min-height: 64px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="sg-toast" id="sgToast" role="status" aria-live="polite"></div>
+
+  <!-- Auth Screen -->
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-card glass">
+      <div class="auth-top">
+        <div class="brand" style="display:flex; align-items:center; gap:12px;">
+          <div class="brand-icon">S</div>
+          <div class="brand-text">
+            <h1>StudyGlass</h1>
+            <span data-i18n="tagline">Hub Pelajar Liquid Glass</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <div class="pill-toggle">
+            <button type="button" class="pill-btn active" data-theme-btn="dark">🌙</button>
+            <button type="button" class="pill-btn" data-theme-btn="light">☀️</button>
+          </div>
+          <div class="pill-toggle">
+            <button type="button" class="pill-btn active" data-lang="id">ID</button>
+            <button type="button" class="pill-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLogin" data-i18n="auth_tab_login">Masuk</button>
+        <button type="button" class="auth-tab" id="tabRegister" data-i18n="auth_tab_register">Daftar</button>
+      </div>
+
+      <div class="auth-msg" id="authMsg"></div>
+
+      <form id="authForm" style="display:flex; flex-direction:column; gap:12px;">
+        <div id="registerFields" style="display:none; flex-direction:column; gap:12px;">
+          <div class="form-group">
+            <label data-i18n="label_username">Username</label>
+            <input type="text" id="authUsername" class="input" placeholder="Vincen" />
+          </div>
+          <div class="name-row">
+            <div class="form-group">
+              <label data-i18n="label_first_name">Nama Depan</label>
+              <input type="text" id="authFirstName" class="input" placeholder="Vincen" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="label_last_name">Nama Belakang</label>
+              <input type="text" id="authLastName" class="input" placeholder="Pratama" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="authEmail" class="input" required placeholder="nama@email.com" />
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="authPassword" class="input" required placeholder="••••••••" />
+            <button type="button" class="pw-toggle" id="togglePwBtn">👁️</button>
+          </div>
+          <span class="hint-text" id="pwHint" style="display:none;" data-i18n="pw_hint">
+            Minimal 8 karakter, ada huruf besar, huruf kecil, dan angka.
+          </span>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="authSubmitBtn" data-i18n="auth_tab_login">Masuk</button>
+      </form>
+
+      <div id="verifyBox" style="display:none; flex-direction:column; gap:12px; text-align:center; padding:8px 0;">
+        <div style="font-size:38px;">📩</div>
+        <h3 data-i18n="verify_title">Cek Email Kamu</h3>
+        <p class="hint-text" style="font-size:13px;" id="verifyDesc"></p>
+        <button type="button" class="btn btn-primary" id="backToLoginBtn" data-i18n="btn_back_login">Kembali ke Masuk</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main App -->
+  <div class="app" id="mainApp">
+    <aside class="sidebar glass">
+      <div class="profile-wrap" id="profileWrap">
+        <div class="profile-trigger" id="profileTrigger" title="Profil">
+          <div class="avatar-circle" id="sidebarAvatar"></div>
+          <div class="brand-text">
+            <h1 id="sidebarTitle">Dashboard</h1>
+            <span id="sidebarEmail">-</span>
+          </div>
+        </div>
+
+        <div class="profile-popover" id="profilePopover">
+          <div class="popover-username" id="popoverUsername">-</div>
+          <div class="popover-fullname" id="popoverFullName">-</div>
+          <div class="popover-email" id="popoverEmail">-</div>
+          <div class="popover-divider"></div>
+          <button type="button" class="btn btn-primary btn-sm" id="openEditProfileBtn" style="width:100%;" data-i18n="btn_edit_profile">Edit Profil</button>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button type="button" class="nav-btn active" data-view="dashboard"><span>🏠</span> <span data-i18n="nav_dashboard">Dashboard</span></button>
+        <button type="button" class="nav-btn" data-view="tasks"><span>📝</span> <span data-i18n="nav_tasks">Tugas & Ulangan</span></button>
+        <button type="button" class="nav-btn" data-view="notes"><span>📚</span> <span data-i18n="nav_notes">Catatan</span></button>
+        <button type="button" class="nav-btn" data-view="flashcards"><span>🃏</span> <span data-i18n="nav_flashcards">Flashcards</span></button>
+        <button type="button" class="nav-btn" data-view="schedule"><span>🗓️</span> <span data-i18n="nav_schedule">Jadwal Pelajaran</span></button>
+        <button type="button" class="nav-btn" data-view="subjects"><span>🏷️</span> <span data-i18n="nav_subjects">Kelola Mapel</span></button>
+        <button type="button" class="nav-btn" data-view="focus"><span>⏱️</span> <span data-i18n="nav_focus">Timer & Fokus</span></button>
+        <button type="button" class="nav-btn" data-view="calendar"><span>📅</span> <span data-i18n="nav_calendar">Kalender</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-sm btn-danger" id="logoutBtn" style="width:100%;" data-i18n="btn_logout">Keluar</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar glass">
+        <div class="topbar-left">
+          <h2 id="pageTitle">Dashboard</h2>
+          <p id="pageSubtitle">Ringkasan tugas, ulangan, catatan, jadwal, dan fokus hari ini</p>
+        </div>
+        <div class="topbar-right">
+          <div class="pill-toggle">
+            <button type="button" class="pill-btn active" data-theme-btn="dark">🌙</button>
+            <button type="button" class="pill-btn" data-theme-btn="light">☀️</button>
+          </div>
+          <div class="pill-toggle">
+            <button type="button" class="pill-btn active" data-lang="id">ID</button>
+            <button type="button" class="pill-btn" data-lang="en">EN</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="quickAddTaskBtn">+ <span data-i18n="btn_add_task">Tambah Tugas</span></button>
+        </div>
+      </header>
+
+      <!-- Dashboard -->
+      <section class="view active" id="view-dashboard">
+        <div class="grid-3">
+          <div class="card glass stagger-item" style="--stagger-delay:0ms">
+            <div class="stat-label" data-i18n="stat_pending_tasks">Tugas Belum Selesai</div>
+            <div class="stat-value" id="statPending">0</div>
+            <div class="stat-sub" id="statDoneText">0 selesai</div>
+          </div>
+          <div class="card glass stagger-item" style="--stagger-delay:70ms">
+            <div class="stat-label" data-i18n="stat_upcoming_exams">Ulangan Terdekat</div>
+            <div class="stat-value" id="statExams">0</div>
+            <div class="stat-sub" id="statNextExam">-</div>
+          </div>
+          <div class="card glass stagger-item" style="--stagger-delay:140ms">
+            <div class="stat-label" data-i18n="stat_notes">Total Catatan</div>
+            <div class="stat-value" id="statNotes">0</div>
+            <div class="stat-sub" id="statSubjectsCount">0 mata pelajaran aktif</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card glass">
+            <div class="section-header">
+              <h3 data-i18n="dash_urgent">Deadline Tugas & Ulangan Terdekat</h3>
+              <button type="button" class="btn btn-sm" onclick="switchView('tasks')" data-i18n="btn_see_all">Lihat semua</button>
+            </div>
+            <div class="list" id="dashboardTaskList"></div>
+          </div>
+
+          <div class="card glass">
+            <div class="section-header">
+              <h3 data-i18n="dash_notes_preview">Catatan Terbaru</h3>
+              <button type="button" class="btn btn-sm" onclick="switchView('notes')" data-i18n="btn_see_all">Lihat semua</button>
+            </div>
+            <div class="list" id="dashboardNotesList"></div>
+          </div>
+        </div>
+
+        <div class="card glass" id="dashboardCalendarSlot"></div>
+      </section>
+
+      <!-- Edit Profile Page -->
+      <section class="view" id="view-profile">
+        <div class="card glass">
+          <div class="section-header">
+            <h3 data-i18n="profile_page_title">Edit Profil</h3>
+            <button type="button" class="btn btn-sm" onclick="switchView('dashboard')">← <span data-i18n="btn_back">Kembali</span></button>
+          </div>
+          <div class="profile-edit-layout">
+            <div class="avatar-upload-row">
+              <div class="avatar-circle avatar-lg" id="editAvatarPreview"></div>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" />
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm" id="chooseAvatarBtn" data-i18n="btn_upload_photo">Upload Foto Profil</button>
+                  <button type="button" class="btn btn-sm btn-danger" id="removeAvatarBtn" data-i18n="btn_remove_photo">Hapus Foto</button>
+                </div>
+                <span class="hint-text" data-i18n="avatar_hint">Format JPG/PNG. Otomatis dikompres agar cepat tersimpan.</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="label_username">Username</label>
+              <input type="text" id="editUsername" class="input" />
+            </div>
+            <div class="name-row">
+              <div class="form-group">
+                <label data-i18n="label_first_name">Nama Depan</label>
+                <input type="text" id="editFirstName" class="input" />
+              </div>
+              <div class="form-group">
+                <label data-i18n="label_last_name">Nama Belakang</label>
+                <input type="text" id="editLastName" class="input" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="editEmail" class="input" disabled style="opacity:0.65;" />
+            </div>
+            <div class="auth-msg" id="profileMsg"></div>
+            <div style="display:flex; gap:10px; justify-content:flex-end;">
+              <button type="button" class="btn" onclick="switchView('dashboard')" data-i18n="btn_cancel">Batal</button>
+              <button type="button" class="btn btn-primary" id="saveProfileBtn" data-i18n="btn_save">Simpan</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tasks -->
+      <section class="view" id="view-tasks">
+        <div class="card glass">
+          <div class="section-header">
+            <h3 data-i18n="tasks_title">Daftar Tugas & Ulangan</h3>
+            <button type="button" class="btn btn-primary btn-sm" id="addTaskBtn">+ <span data-i18n="btn_add_task">Tambah Tugas</span></button>
+          </div>
+          <div class="filter-bar" id="taskFilterBar"></div>
+          <div class="list" id="taskList"></div>
+        </div>
+      </section>
+
+      <!-- Notes -->
+      <section class="view" id="view-notes">
+        <div class="card glass" id="notesListPanel">
+          <div class="section-header">
+            <h3 data-i18n="notes_title">Catatan</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" onclick="openSubjectModal()">+ <span data-i18n="btn_add_subject">Tambah Mata Pelajaran</span></button>
+              <button type="button" class="btn btn-primary btn-sm" id="addNoteBtn">+ <span data-i18n="btn_add_note">Tambah Catatan</span></button>
+            </div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <input type="text" id="noteSearch" class="input" data-i18n-placeholder="placeholder_search_notes" placeholder="Cari catatan berdasarkan judul atau isi..." />
+          </div>
+          <div class="filter-bar" id="noteFilterBar"></div>
+          <div class="grid-2" id="noteList"></div>
+        </div>
+
+        <div class="glass note-editor-container" id="noteEditorPanel" style="display:none;">
+          <div class="note-editor-toolbar">
+            <div class="note-editor-left">
+              <button type="button" class="btn btn-sm" id="backToNotesBtn">← <span data-i18n="btn_back">Kembali</span></button>
+              <span class="badge" id="editorSubjectBadge"></span>
+              <span class="hint-text" data-i18n="paste_hint">Bisa paste gambar (Ctrl/Cmd + V)</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <span class="note-saved-status" id="noteSavedStatus">✓ Tersimpan</span>
+              <button type="button" class="btn btn-sm btn-danger" id="deleteActiveNoteBtn" data-i18n="btn_delete">Hapus</button>
+            </div>
+          </div>
+          <input type="text" id="editorTitle" class="note-editor-title" placeholder="Judul" />
+          <textarea id="editorBody" class="note-editor-body" placeholder="Isi catatan (paste gambar di sini juga bisa)"></textarea>
+          <div class="note-attachments" id="editorAttachments"></div>
+        </div>
+      </section>
+
+      <!-- Flashcards & AI Review -->
+      <section class="view" id="view-flashcards">
+        <div class="card glass" id="deckListPanel">
+          <div class="section-header">
+            <h3 data-i18n="nav_flashcards">Flashcards</h3>
+            <button type="button" class="btn btn-primary btn-sm" id="openAiGenModalBtn">✨ AI Generate (Teks / PDF / Gambar)</button>
+          </div>
+          <div class="grid-2" id="deckList"></div>
+        </div>
+
+        <div class="card glass" id="reviewPanel" style="display:none;">
+          <div class="section-header">
+            <div>
+              <h3 id="reviewDeckTitle">Deck</h3>
+              <p class="hint-text" id="reviewProgressText">0 / 0</p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-sm" id="editActiveDeckBtn" onclick="state.activeDeckId && openEditDeckModal(state.activeDeckId)">✏️ Edit Deck</button>
+              <button type="button" class="btn btn-sm" id="backToDecksBtn">← <span data-i18n="btn_back">Kembali</span></button>
+            </div>
+          </div>
+
+          <div class="fc-perspective">
+            <div class="fc-card" id="flashcardStage" onclick="flipActiveCard()">
+              <div class="fc-face front">
+                <span class="badge">FRONT / PERTANYAAN</span>
+                <div id="cardFrontContent" style="font-size:20px; font-weight:700; margin-top:14px; line-height:1.5;">-</div>
+                <span class="hint-text" style="margin-top:14px;">Klik kartu untuk membalik</span>
+              </div>
+              <div class="fc-face back">
+                <span class="badge badge-type-tugas">BACK / JAWABAN</span>
+                <div id="cardBackContent" style="font-size:20px; font-weight:700; margin-top:14px; line-height:1.5;">-</div>
+                <span class="hint-text" style="margin-top:14px;">Nilai penguasaanmu di bawah</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; justify-content:center; margin-top:18px; flex-wrap:wrap;">
+            <button type="button" class="btn" onclick="stepReviewCard(-1, 'right')">⬅️ Back</button>
+            <button type="button" class="btn btn-danger" onclick="rateCard(0, 'left')">😓 Lupa</button>
+            <button type="button" class="btn" onclick="rateCard(1, 'left')">🤔 Ragu</button>
+            <button type="button" class="btn btn-primary" onclick="rateCard(2, 'right')">✅ Hafal</button>
+            <button type="button" class="btn" onclick="stepReviewCard(1, 'left')">Next ➡️</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Class Schedule (Senin - Jumat) -->
+      <section class="view" id="view-schedule">
+        <div class="card glass">
+          <div class="section-header">
+            <h3 data-i18n="nav_schedule">Jadwal Pelajaran</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" onclick="openSubjectModal()">+ <span data-i18n="btn_add_subject">Tambah Mata Pelajaran</span></button>
+              <button type="button" class="btn btn-primary btn-sm" id="openScheduleModalBtn">+ <span data-i18n="btn_add_schedule">Tambah Jadwal</span></button>
+            </div>
+          </div>
+          <div class="filter-bar" id="scheduleDayBar"></div>
+          <div class="list" id="scheduleSlotList"></div>
+        </div>
+      </section>
+
+      <!-- Subjects -->
+      <section class="view" id="view-subjects">
+        <div class="card glass">
+          <div class="section-header">
+            <h3 data-i18n="subjects_title">Kelola Mata Pelajaran</h3>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openSubjectModal()">+ <span data-i18n="btn_add_subject">Tambah Mata Pelajaran</span></button>
+          </div>
+          <div class="grid-2" id="subjectList"></div>
+        </div>
+      </section>
+
+      <!-- Focus Timer + Embedded Calendar Below -->
+      <section class="view" id="view-focus">
+        <div class="card glass timer-box">
+          <div class="timer-inputs">
+            <div class="form-group">
+              <label data-i18n="label_hours">Jam</label>
+              <input type="number" id="timerHours" class="input" min="0" max="23" value="0" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="label_minutes">Menit</label>
+              <input type="number" id="timerMinutes" class="input" min="0" max="59" value="5" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="label_seconds">Detik</label>
+              <input type="number" id="timerSeconds" class="input" min="0" max="59" value="0" />
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button type="button" class="btn btn-sm" onclick="applyTimerPreset(5)">5m</button>
+            <button type="button" class="btn btn-sm" onclick="applyTimerPreset(10)">10m</button>
+            <button type="button" class="btn btn-sm" onclick="applyTimerPreset(15)">15m</button>
+          </div>
+
+          <div class="timer-ring-wrap" id="timerRingWrap">
+            <svg class="timer-svg" viewBox="0 0 240 240">
+              <circle class="timer-track" cx="120" cy="120" r="104" />
+              <circle class="timer-progress" id="timerCircle" cx="120" cy="120" r="104" />
+            </svg>
+            <div class="timer-center">
+              <div class="timer-total-label" id="timerTotalLabel">Total: 00:05:00</div>
+              <div class="timer-display" id="timerRemaining">00:05:00</div>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button type="button" class="btn btn-primary" id="timerStartBtn" data-i18n="btn_start">Mulai</button>
+            <button type="button" class="btn" id="timerPauseBtn" data-i18n="btn_pause">Jeda</button>
+            <button type="button" class="btn" id="timerResetBtn" data-i18n="btn_reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="card glass" id="embeddedCalendarSlot"></div>
+      </section>
+
+      <!-- Dedicated Calendar View -->
+      <section class="view" id="view-calendar">
+        <div class="card glass" id="dedicatedCalendarSlot"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Shared Calendar Template Node -->
+  <div id="calendarCardTemplate" style="display:none;">
+    <div id="calendarCardInner">
+      <div class="cal-head">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" class="btn btn-sm" id="calPrevBtn">‹</button>
+          <h3 id="calMonthLabel">Month Year</h3>
+          <button type="button" class="btn btn-sm" id="calNextBtn">›</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="openEventModalBtn">+ <span data-i18n="btn_add_event">Tambah Event</span></button>
+      </div>
+      <div class="cal-grid" id="calDowRow"></div>
+      <div class="cal-grid" id="calDaysGrid" style="margin-top:6px;"></div>
+      <div style="margin-top:16px;">
+        <div class="section-header">
+          <h3 id="calSelectedTitle">Agenda</h3>
+        </div>
+        <div class="list" id="calDayEvents"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Generator Modal -->
+  <div class="modal-backdrop" id="aiGenModal">
+    <div class="modal glass" style="max-width:540px;">
+      <h3>✨ AI Catatan & Flashcards</h3>
+
+      <div class="form-group">
+        <label>Sumber Materi</label>
+        <select id="aiSourceMode" class="select">
+          <option value="manual">Ketik / Paste Teks Manual</option>
+          <option value="note">Ambil dari Catatan yang Sudah Ada</option>
+          <option value="file">Upload File (PDF, PNG, JPG)</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="aiNotePickerWrap" style="display:none;">
+        <label>Pilih Catatan</label>
+        <select id="aiNoteSelect" class="select"></select>
+      </div>
+
+      <div class="form-group" id="aiFileWrap" style="display:none;">
+        <label>File PDF / PNG / JPG (maks ~6MB)</label>
+        <input type="file" id="aiFileInput" class="input" accept=".pdf,image/png,image/jpeg" />
+      </div>
+
+      <div class="form-group">
+        <label>Teks / Instruksi Tambahan</label>
+        <textarea id="aiTextInput" class="textarea" rows="5" placeholder="Tempel materi pelajaran atau tulis ringkasan..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Jumlah Flashcards</label>
+        <select id="aiCardCount" class="select">
+          <option value="6">6 kartu</option>
+          <option value="10" selected>10 kartu</option>
+          <option value="15">15 kartu</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label><input type="checkbox" id="aiSaveAsNote" checked style="width:auto; margin-right:6px;" /> Simpan juga ringkasannya ke menu Catatan</label>
+      </div>
+
+      <div class="auth-msg" id="aiGenMsg"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeModal('aiGenModal')" data-i18n="btn_cancel">Batal</button>
+        <button type="button" class="btn btn-primary" id="runAiGenBtn">Generate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Deck & Cards Modal -->
+  <div class="modal-backdrop" id="editDeckModal">
+    <div class="modal glass" style="max-width:640px;">
+      <h3>✏️ Edit Deck & Flashcards</h3>
+      <input type="hidden" id="editDeckId" />
+
+      <div class="form-group">
+        <label>Judul Deck</label>
+        <input type="text" id="editDeckTitle" class="input" />
+      </div>
+
+      <div class="form-group">
+        <label>Ringkasan Catatan (opsional)</label>
+        <textarea id="editDeckSummary" class="textarea" rows="3"></textarea>
+      </div>
+
+      <div class="section-header" style="margin-bottom:4px;">
+        <h4 style="font-size:14px;">Daftar Kartu</h4>
+        <button type="button" class="btn btn-sm" id="addDeckCardRowBtn">+ Tambah Kartu</button>
+      </div>
+
+      <div id="editDeckCardsList" style="display:flex; flex-direction:column; gap:10px; max-height:320px; overflow-y:auto; padding-right:4px;"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeModal('editDeckModal')">Batal</button>
+        <button type="button" class="btn btn-primary" id="saveDeckEditsBtn">Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Schedule Slot Modal -->
+  <div class="modal-backdrop" id="scheduleModal">
+    <div class="modal glass">
+      <h3 data-i18n="modal_schedule_title">Tambah Jadwal Pelajaran</h3>
+      <div class="form-group">
+        <label data-i18n="label_day">Hari</label>
+        <select id="schedDay" class="select">
+          <option value="mon">Senin</option>
+          <option value="tue">Selasa</option>
+          <option value="wed">Rabu</option>
+          <option value="thu">Kamis</option>
+          <option value="fri">Jumat</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label data-i18n="label_slot">Nama Jam Pelajaran</label>
+        <input type="text" id="schedSlot" class="input" placeholder="Contoh: Jam ke-1 / Jam pelajaran pertama" />
+      </div>
+      <div class="form-group">
+        <label data-i18n="label_subject">Mata Pelajaran</label>
+        <select id="schedSubject" class="select"></select>
+        <span class="hint-text" id="schedSubjectHint"></span>
+      </div>
+      <div class="form-group">
+        <label data-i18n="label_time_opt">Waktu (opsional)</label>
+        <input type="text" id="schedTime" class="input" placeholder="Contoh: 07.00 - 07.45" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeModal('scheduleModal')" data-i18n="btn_cancel">Batal</button>
+        <button type="button" class="btn btn-primary" id="saveScheduleBtn" data-i18n="btn_save">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task Modal -->
+  <div class="modal-backdrop" id="taskModal">
+    <div class="modal glass">
+      <h3 data-i18n="modal_task_title">Tambah Tugas / Ulangan</h3>
+      <div class="form-group">
+        <label data-i18n="label_title">Judul</label>
+        <input type="text" id="taskTitle" class="input" />
+      </div>
+      <div class="form-group">
+        <label data-i18n="label_subject">Mata Pelajaran</label>
+        <select id="taskSubject" class="select"></select>
+      </div>
+      <div class="form-group">
+        <label data-i18n="label_type">Tipe</label>
+        <select id="taskType" class="select">
+          <option value="tugas" data-i18n="opt_tugas">Tugas</option>
+          <option value="exam" data-i18n="opt_exam">Ulangan (Auto-Cicil H-3)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label data-i18n="label_due">Tanggal Deadline / Ulangan</label>
+        <input type="date" id="taskDue" class="input" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeModal('taskModal')" data-i18n="btn_cancel">Batal</button>
+        <button type="button" class="btn btn-primary" id="saveTaskBtn" data-i18n="btn_save">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Note Setup Modal -->
+  <div class="modal-backdrop" id="noteModal">
+    <div class="modal glass">
+      <h3 data-i18n="modal_note_title">Tambah Catatan</h3>
+      <div class="form-group">
+        <label data-i18n="label_title">Judul</label>
+        <input type="text" id="noteTitle" class="input" />
+      </div>
+      <div class="form-group">
+        <label data-i18n="label_subject">Mata Pelajaran</label>
+        <select id="noteSubject" class="select"></select>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeModal('noteModal')" data-i18n="btn_cancel">Batal</button>
+        <button type="button" class="btn btn-primary" id="createNoteBtn" data-i18n="btn_create_note">Buat Catatan Baru</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subject Modal -->
+  <div class="modal-backdrop" id="subjectModal">
+    <div class="modal glass">
+      <h3 id="subjectModalHeading" data-i18n="modal_subject_title">Tambah Mata Pelajaran</h3>
+      <input type="hidden" id="editSubjectId" />
+      <div class="form-group">
+        <label data-i18n="label_subject_name">Nama Mata Pelajaran</label>
+        <input type="text" id="subjectName" class="input" />
+      </div>
+      <div class="form-group">
+        <label data-i18n="label_color">Warna Label</label>
+        <div class="swatches" id="colorSwatches"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeModal('subjectModal')" data-i18n="btn_cancel">Batal</button>
+        <button type="button" class="btn btn-primary" id="saveSubjectBtn" data-i18n="btn_save">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Event Modal -->
+  <div class="modal-backdrop" id="eventModal">
+    <div class="modal glass">
+      <h3 data-i18n="modal_event_title">Tambah Event Kalender</h3>
+      <div class="form-group">
+        <label data-i18n="label_title">Judul</label>
+        <input type="text" id="eventTitle" class="input" placeholder="Contoh: Tryout / Turnamen" />
+      </div>
+      <div class="form-group">
+        <label data-i18n="label_date">Tanggal</label>
+        <input type="date" id="eventDate" class="input" />
+      </div>
+      <div class="form-group">
+        <label data-i18n="label_note_opt">Catatan (opsional)</label>
+        <input type="text" id="eventNote" class="input" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeModal('eventModal')" data-i18n="btn_cancel">Batal</button>
+        <button type="button" class="btn btn-primary" id="saveEventBtn" data-i18n="btn_save">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://cugzqjjbwjjpyooipkdu.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_dl39dkkcHhE6wlq-GS6DvQ_1i61xc4N";
+
+    const DEFAULT_AVATAR_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.87 0-7 2.24-7 5v1h14v-1c0-2.76-3.13-5-7-5z"/></svg>`;
+    const COLORS = ["#f97316", "#fb923c", "#ea580c", "#fbbf24", "#fb7185", "#38bdf8", "#34d399", "#a855f7", "#94a3b8"];
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 104;
+    const SCHEDULE_DAYS = ["mon", "tue", "wed", "thu", "fri"];
+
+    const I18N = {
+      id: {
+        tagline: "Hub Pelajar Liquid Glass", auth_tab_login: "Masuk", auth_tab_register: "Daftar",
+        label_username: "Username", label_first_name: "Nama Depan", label_last_name: "Nama Belakang",
+        pw_hint: "Minimal 8 karakter, ada huruf besar, huruf kecil, dan angka.", verify_title: "Cek Email Kamu",
+        btn_back_login: "Kembali ke Masuk", btn_logout: "Keluar", btn_edit_profile: "Edit Profil",
+        profile_page_title: "Edit Profil", btn_upload_photo: "Upload Foto Profil", btn_remove_photo: "Hapus Foto",
+        avatar_hint: "Format JPG/PNG. Otomatis dikompres agar cepat tersimpan.", profile_saved: "Profil berhasil diperbarui!",
+        nav_dashboard: "Dashboard", nav_tasks: "Tugas & Ulangan", nav_notes: "Catatan", nav_flashcards: "Flashcards",
+        nav_schedule: "Jadwal Pelajaran", nav_subjects: "Kelola Mapel",
+        nav_focus: "Timer & Fokus", nav_calendar: "Kalender",
+        btn_add_task: "Tambah Tugas", btn_add_note: "Tambah Catatan", btn_create_note: "Buat Catatan Baru",
+        btn_add_subject: "Tambah Mata Pelajaran", btn_add_schedule: "Tambah Jadwal", btn_add_event: "Tambah Event", btn_see_all: "Lihat semua",
+        btn_back: "Kembali", btn_start: "Mulai", btn_pause: "Jeda", btn_reset: "Reset", btn_cancel: "Batal",
+        btn_save: "Simpan", btn_edit: "Edit", btn_delete: "Hapus",
+        stat_pending_tasks: "Tugas Belum Selesai", stat_upcoming_exams: "Ulangan Terdekat", stat_notes: "Total Catatan",
+        dash_urgent: "Deadline Tugas & Ulangan Terdekat", dash_notes_preview: "Catatan Terbaru",
+        tasks_title: "Daftar Tugas & Ulangan", notes_title: "Catatan", subjects_title: "Kelola Mata Pelajaran",
+        modal_task_title: "Tambah Tugas / Ulangan", modal_note_title: "Tambah Catatan",
+        modal_subject_title: "Tambah Mata Pelajaran", modal_subject_edit: "Edit Mata Pelajaran",
+        modal_schedule_title: "Tambah Jadwal Pelajaran", modal_event_title: "Tambah Event Kalender",
+        label_title: "Judul", label_subject: "Mata Pelajaran", label_day: "Hari", label_slot: "Nama Jam Pelajaran",
+        label_time_opt: "Waktu (opsional)", label_type: "Tipe", label_due: "Tanggal Deadline / Ulangan",
+        label_subject_name: "Nama Mata Pelajaran", label_color: "Warna Label", label_date: "Tanggal",
+        label_note_opt: "Catatan (opsional)", label_hours: "Jam", label_minutes: "Menit", label_seconds: "Detik",
+        opt_tugas: "Tugas", opt_exam: "Ulangan (Auto-Cicil H-3)", filter_all: "Semua",
+        placeholder_search_notes: "Cari catatan berdasarkan judul atau isi...", paste_hint: "Bisa paste gambar (Ctrl/Cmd + V)",
+        note_empty_preview: "Belum ada isi. Klik untuk mulai menulis...", saved_status: "✓ Tersimpan", saving_status: "Menyimpan...",
+        empty_tasks: "Belum ada tugas atau ulangan.", empty_notes: "Belum ada catatan.", empty_subjects: "Belum ada mata pelajaran.",
+        empty_schedule: "Belum ada jam pelajaran di hari ini. Klik + Tambah Jadwal.",
+        empty_events: "Tidak ada deadline, ulangan, atau event di tanggal ini.",
+        subtitle_dashboard: "Ringkasan tugas, ulangan, catatan, jadwal, dan fokus hari ini",
+        subtitle_tasks: "Kelola deadline tugas dan auto-cicil ulangan H-3",
+        subtitle_notes: "Tulis catatan dan paste gambar langsung ke editor",
+        subtitle_flashcards: "Generate catatan & flashcards AI lalu review dengan spaced rating",
+        subtitle_schedule: "Atur jam pelajaran Senin–Jumat dari mapel yang sudah ada",
+        subtitle_subjects: "Tambah, ubah, atau hapus daftar mata pelajaran",
+        subtitle_focus: "Timer hitung mundur kustom + kalender jadwal",
+        subtitle_calendar: "Pantau deadline tugas, ulangan, dan event mendatang",
+        subtitle_profile: "Ubah username, nama, dan foto profil kamu",
+        done_count: "selesai", active_subjects: "mata pelajaran aktif", days_left: "hari lagi", today: "Hari ini", overdue: "Terlewat",
+        breakdown_h3: "H-3: Baca ringkasan & pahami konsep", breakdown_h2: "H-2: Kerjakan latihan soal inti", breakdown_h1: "H-1: Review singkat & siap ulangan",
+        confirm_delete_subject: "Hapus mata pelajaran ini?", sb_missing: "Isi dulu SUPABASE_URL dan SUPABASE_ANON_KEY.",
+        total_prefix: "Total", agenda_for: "Agenda", type_event: "Event",
+        day_mon: "Senin", day_tue: "Selasa", day_wed: "Rabu", day_thu: "Kamis", day_fri: "Jumat",
+        sched_no_subjects: "Belum ada mapel. Tambah dulu di Kelola Mapel.",
+        sched_pick_subject: "Pilih mata pelajaran dulu.",
+        auth_email_exists: "Email sudah terdaftar, silakan ke halaman Log in.",
+        auth_email_not_found: "Email belum terdaftar atau password salah, silakan ke halaman Sign up.",
+        auth_cta_login: "Ke Halaman Log in", auth_cta_signup: "Ke Halaman Sign up"
+      },
+      en: {
+        tagline: "Liquid Glass Student Hub", auth_tab_login: "Sign In", auth_tab_register: "Sign Up",
+        label_username: "Username", label_first_name: "First Name", label_last_name: "Last Name",
+        pw_hint: "At least 8 chars, including uppercase, lowercase, and a number.", verify_title: "Check Your Email",
+        btn_back_login: "Back to Sign In", btn_logout: "Log Out", btn_edit_profile: "Edit Profile",
+        profile_page_title: "Edit Profile", btn_upload_photo: "Upload Profile Photo", btn_remove_photo: "Remove Photo",
+        avatar_hint: "JPG/PNG format. Automatically compressed.", profile_saved: "Profile updated!",
+        nav_dashboard: "Dashboard", nav_tasks: "Assignments & Exams", nav_notes: "Notes", nav_flashcards: "Flashcards",
+        nav_schedule: "Class Schedule", nav_subjects: "Manage Subjects",
+        nav_focus: "Timer & Focus", nav_calendar: "Calendar",
+        btn_add_task: "Add Assignment", btn_add_note: "Add Note", btn_create_note: "Create New Note",
+        btn_add_subject: "Add Subject", btn_add_schedule: "Add Schedule", btn_add_event: "Add Event", btn_see_all: "See all",
+        btn_back: "Back", btn_start: "Start", btn_pause: "Pause", btn_reset: "Reset", btn_cancel: "Cancel",
+        btn_save: "Save", btn_edit: "Edit", btn_delete: "Delete",
+        stat_pending_tasks: "Pending Assignments", stat_upcoming_exams: "Upcoming Exams", stat_notes: "Total Notes",
+        dash_urgent: "Upcoming Assignment & Exam Deadlines", dash_notes_preview: "Recent Notes",
+        tasks_title: "Assignments & Exams List", notes_title: "Notes", subjects_title: "Manage Subjects",
+        modal_task_title: "Add Assignment / Exam", modal_note_title: "Add Note",
+        modal_subject_title: "Add Subject", modal_subject_edit: "Edit Subject",
+        modal_schedule_title: "Add Class Schedule", modal_event_title: "Add Calendar Event",
+        label_title: "Title", label_subject: "Subject", label_day: "Day", label_slot: "Period Label",
+        label_time_opt: "Time (optional)", label_type: "Type", label_due: "Due / Exam Date",
+        label_subject_name: "Subject Name", label_color: "Label Color", label_date: "Date",
+        label_note_opt: "Note (optional)", label_hours: "Hours", label_minutes: "Minutes", label_seconds: "Seconds",
+        opt_tugas: "Assignment", opt_exam: "Exam (Auto H-3 Breakdown)", filter_all: "All",
+        placeholder_search_notes: "Search notes by title or content...", paste_hint: "Paste images (Ctrl/Cmd + V)",
+        note_empty_preview: "Empty note. Click to start writing...", saved_status: "✓ Saved", saving_status: "Saving...",
+        empty_tasks: "No assignments or exams yet.", empty_notes: "No notes yet.", empty_subjects: "No subjects yet.",
+        empty_schedule: "No classes for this day yet. Click + Add Schedule.",
+        empty_events: "No deadlines, exams, or events on this date.",
+        subtitle_dashboard: "Overview of assignments, exams, notes, schedule, and focus",
+        subtitle_tasks: "Track deadlines and H-3 exam breakdowns",
+        subtitle_notes: "Write notes and paste images directly into the editor",
+        subtitle_flashcards: "Generate AI notes & flashcards and review with spaced rating",
+        subtitle_schedule: "Build Mon–Fri periods using your saved subjects",
+        subtitle_subjects: "Add, edit, or remove subjects",
+        subtitle_focus: "Custom countdown timer + calendar below",
+        subtitle_calendar: "Track assignment deadlines, exams, and upcoming events",
+        subtitle_profile: "Update your username, name, and profile photo",
+        done_count: "done", active_subjects: "active subjects", days_left: "days left", today: "Today", overdue: "Overdue",
+        breakdown_h3: "H-3: Read summary & review concepts", breakdown_h2: "H-2: Solve core practice problems", breakdown_h1: "H-1: Light review & sleep well",
+        confirm_delete_subject: "Delete this subject?", sb_missing: "Set SUPABASE_URL and SUPABASE_ANON_KEY first.",
+        total_prefix: "Total", agenda_for: "Agenda", type_event: "Event",
+        day_mon: "Monday", day_tue: "Tuesday", day_wed: "Wednesday", day_thu: "Thursday", day_fri: "Friday",
+        sched_no_subjects: "No subjects yet. Add one in Manage Subjects first.",
+        sched_pick_subject: "Please select a subject.",
+        auth_email_exists: "This email is already registered, please go to the Log in page.",
+        auth_email_not_found: "This email is not registered or password is incorrect, please go to the Sign up page.",
+        auth_cta_login: "Go to Log in", auth_cta_signup: "Go to Sign up"
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("sgToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__sgToastTimer);
+      window.__sgToastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function shakeEl(el) {
+      if (!el) return;
+      el.classList.remove("shake");
+      void el.offsetWidth;
+      el.classList.add("shake");
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".btn");
+      if (!btn || btn.disabled) return;
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement("span");
+      ripple.className = "ripple";
+      ripple.style.width = ripple.style.height = `${size}px`;
+      ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+      btn.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 580);
+    });
+
+    function normalizeSupabaseUrl(rawUrl) {
+      return String(rawUrl || "").trim().replace(/\/(rest|auth|storage|realtime|functions)\/v1\/?.*$/i, "").replace(/\/+$/, "");
+    }
+    function offsetDate(days) {
+      const d = new Date(); d.setDate(d.getDate() + days); return d.toISOString().split("T")[0];
+    }
+    function toDateKey(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    let state = {
+      theme: localStorage.getItem("sg_theme") || "dark",
+      lang: localStorage.getItem("sg_lang") || "id",
+      authMode: "login",
+      user: null, profile: null, draftAvatar: "",
+      subjects: [], tasks: [], notes: [], events: [], schedules: [],
+      decks: [], activeDeckId: null, reviewCards: [], reviewIndex: 0, cardFlipped: false,
+      activeView: "dashboard", activeNoteId: null,
+      taskFilter: "all", noteFilter: "all", scheduleDay: "mon", selectedColor: COLORS[0],
+      calMonth: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
+      selectedDate: toDateKey(new Date())
+    };
+
+    let sb = null;
+    let noteSaveTimer = null;
+    let eventsTableAvailable = true;
+    let schedulesTableAvailable = true;
+    let draftDeckCards = [];
+
+    function t(key) { return I18N[state.lang][key] || key; }
+    function dayLabel(dayKey) { return t(`day_${dayKey}`); }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.querySelectorAll("[data-theme-btn]").forEach(btn => btn.classList.toggle("active", btn.dataset.themeBtn === state.theme));
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+      document.querySelectorAll("[data-lang]").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === state.lang));
+      document.getElementById("authSubmitBtn").textContent = state.authMode === "login" ? t("auth_tab_login") : t("auth_tab_register");
+      document.getElementById("noteSavedStatus").textContent = t("saved_status");
+      updateHeader();
+    }
+
+    function renderAvatarInto(el, avatarUrl) {
+      el.innerHTML = avatarUrl ? `<img src="${avatarUrl}" alt="Profile" />` : DEFAULT_AVATAR_SVG;
+    }
+
+    function renderProfileUI() {
+      const email = state.user?.email || "-";
+      const first = state.profile?.first_name || state.user?.user_metadata?.first_name || "";
+      const last = state.profile?.last_name || state.user?.user_metadata?.last_name || "";
+      const fullName = `${first} ${last}`.trim() || "-";
+      const username = (state.profile?.username || state.user?.user_metadata?.username || first || "Student").trim();
+      const avatarUrl = state.profile?.avatar_url || "";
+      document.getElementById("sidebarTitle").textContent = `${username}'s Dashboard`;
+      document.getElementById("sidebarEmail").textContent = email;
+      renderAvatarInto(document.getElementById("sidebarAvatar"), avatarUrl);
+      document.getElementById("popoverUsername").textContent = username;
+      document.getElementById("popoverFullName").textContent = fullName;
+      document.getElementById("popoverEmail").textContent = email;
+    }
+
+    function populateEditProfileForm() {
+      const first = state.profile?.first_name || state.user?.user_metadata?.first_name || "";
+      const last = state.profile?.last_name || state.user?.user_metadata?.last_name || "";
+      const username = state.profile?.username || state.user?.user_metadata?.username || "";
+      state.draftAvatar = state.profile?.avatar_url || "";
+      document.getElementById("editUsername").value = username;
+      document.getElementById("editFirstName").value = first;
+      document.getElementById("editLastName").value = last;
+      document.getElementById("editEmail").value = state.user?.email || "";
+      document.getElementById("profileMsg").className = "auth-msg";
+      renderAvatarInto(document.getElementById("editAvatarPreview"), state.draftAvatar);
+    }
+
+    function showAuthMsg(text, type = "error", switchTarget = null) {
+      const el = document.getElementById("authMsg");
+      el.className = `auth-msg ${type}`;
+      el.innerHTML = "";
+      const span = document.createElement("div");
+      span.textContent = text;
+      el.appendChild(span);
+      if (switchTarget) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "auth-switch-btn";
+        btn.textContent = switchTarget === "login" ? t("auth_cta_login") : t("auth_cta_signup");
+        btn.onclick = () => setAuthMode(switchTarget);
+        el.appendChild(btn);
+      }
+      if (type === "error") shakeEl(el);
+    }
+    function clearAuthMsg() { const el = document.getElementById("authMsg"); el.className = "auth-msg"; el.innerHTML = ""; }
+
+    function setAuthMode(mode) {
+      state.authMode = mode;
+      clearAuthMsg();
+      document.getElementById("verifyBox").style.display = "none";
+      document.getElementById("authForm").style.display = "flex";
+      document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("tabRegister").classList.toggle("active", mode === "register");
+      document.getElementById("registerFields").style.display = mode === "register" ? "flex" : "none";
+      document.getElementById("pwHint").style.display = mode === "register" ? "block" : "none";
+      document.getElementById("authSubmitBtn").textContent = mode === "login" ? t("auth_tab_login") : t("auth_tab_register");
+    }
+
+    function isStrongPassword(pw) { return pw.length >= 8 && /[a-z]/.test(pw) && /[A-Z]/.test(pw) && /\d/.test(pw); }
+
+    function noteImgKey(noteId, uid = state.user?.id || "anon") { return `sg_note_imgs_${uid}_${noteId}`; }
+    function parseNoteImages(note, uid) {
+      if (Array.isArray(note.images)) return note.images;
+      try { return JSON.parse(localStorage.getItem(noteImgKey(note.id, uid)) || "[]"); } catch { return []; }
+    }
+    function saveNoteImagesLocal(noteId, imgs) {
+      try { localStorage.setItem(noteImgKey(noteId), JSON.stringify(imgs)); } catch {}
+    }
+
+    function loadLocalEvents(uid = state.user?.id) {
+      if (!uid) return [];
+      try { return JSON.parse(localStorage.getItem(`sg_events_${uid}`) || "[]"); } catch { return []; }
+    }
+    function saveLocalEvents(evs, uid = state.user?.id) {
+      if (!uid) return;
+      try { localStorage.setItem(`sg_events_${uid}`, JSON.stringify(evs)); } catch {}
+    }
+
+    function loadLocalSchedules(uid = state.user?.id) {
+      if (!uid) return [];
+      try { return JSON.parse(localStorage.getItem(`sg_schedules_${uid}`) || "[]"); } catch { return []; }
+    }
+    function saveLocalSchedules(list, uid = state.user?.id) {
+      if (!uid) return;
+      try { localStorage.setItem(`sg_schedules_${uid}`, JSON.stringify(list)); } catch {}
+    }
+
+    async function loadFlashcardDecks() {
+      if (!sb || !state.user) return;
+      const { data, error } = await sb
+        .from("flashcard_decks")
+        .select("*, flashcards(*)")
+        .eq("user_id", state.user.id)
+        .order("created_at", { ascending: false });
+      if (!error) {
+        state.decks = data || [];
+        renderDecks();
+      }
+    }
+
+    async function loadUserData() {
+      if (!sb || !state.user) return;
+      const uid = state.user.id;
+      const [profRes, subRes, taskRes, noteRes, evRes, schedRes] = await Promise.all([
+        sb.from("profiles").select("*").eq("id", uid).maybeSingle(),
+        sb.from("subjects").select("*").eq("user_id", uid).order("created_at", { ascending: true }),
+        sb.from("tasks").select("*").eq("user_id", uid).order("due_date", { ascending: true }),
+        sb.from("notes").select("*").eq("user_id", uid).order("updated_at", { ascending: false }),
+        sb.from("calendar_events").select("*").eq("user_id", uid).order("event_date", { ascending: true }),
+        sb.from("class_schedules").select("*").eq("user_id", uid).order("sort_order", { ascending: true })
+      ]);
+      state.profile = profRes.data || null;
+      state.subjects = subRes.data || [];
+      state.tasks = taskRes.data || [];
+      state.notes = (noteRes.data || []).map(n => ({ ...n, images: parseNoteImages(n, uid) }));
+      if (evRes.error) { eventsTableAvailable = false; state.events = loadLocalEvents(uid); }
+      else { eventsTableAvailable = true; state.events = evRes.data || []; }
+      if (schedRes.error) { schedulesTableAvailable = false; state.schedules = loadLocalSchedules(uid); }
+      else { schedulesTableAvailable = true; state.schedules = schedRes.data || []; }
+      await loadFlashcardDecks();
+      renderProfileUI();
+      renderAll();
+    }
+
+    function setAuthenticatedUI(session) {
+      const authScreen = document.getElementById("authScreen");
+      const mainApp = document.getElementById("mainApp");
+      if (session && session.user) {
+        state.user = session.user;
+        state.activeNoteId = null;
+        state.taskFilter = "all";
+        state.noteFilter = "all";
+        authScreen.style.display = "none";
+        mainApp.classList.add("visible");
+        loadUserData();
+      } else {
+        clearTimeout(noteSaveTimer);
+        state.user = null; state.profile = null; state.draftAvatar = "";
+        state.subjects = []; state.tasks = []; state.notes = []; state.events = []; state.schedules = []; state.decks = [];
+        state.activeNoteId = null; state.taskFilter = "all"; state.noteFilter = "all";
+        document.getElementById("editorTitle").value = "";
+        document.getElementById("editorBody").value = "";
+        document.getElementById("editorAttachments").innerHTML = "";
+        document.getElementById("profilePopover").classList.remove("open");
+        authScreen.style.display = "grid"; mainApp.classList.remove("visible");
+      }
+    }
+
+    function placeCalendarCard() {
+      const inner = document.getElementById("calendarCardInner");
+      const target = state.activeView === "dashboard"
+        ? document.getElementById("dashboardCalendarSlot")
+        : state.activeView === "focus"
+          ? document.getElementById("embeddedCalendarSlot")
+          : document.getElementById("dedicatedCalendarSlot");
+      if (inner && target && inner.parentElement !== target) target.appendChild(inner);
+    }
+
+    function updateHeader() {
+      const titles = {
+        dashboard: [t("nav_dashboard"), t("subtitle_dashboard")],
+        tasks: [t("nav_tasks"), t("subtitle_tasks")],
+        notes: [t("nav_notes"), t("subtitle_notes")],
+        flashcards: [t("nav_flashcards"), t("subtitle_flashcards")],
+        schedule: [t("nav_schedule"), t("subtitle_schedule")],
+        subjects: [t("nav_subjects"), t("subtitle_subjects")],
+        focus: [t("nav_focus"), t("subtitle_focus")],
+        calendar: [t("nav_calendar"), t("subtitle_calendar")],
+        profile: [t("profile_page_title"), t("subtitle_profile")]
+      };
+      const [title, sub] = titles[state.activeView] || titles.dashboard;
+      document.getElementById("pageTitle").textContent = title;
+      document.getElementById("pageSubtitle").textContent = sub;
+    }
+
+    function switchView(view) {
+      state.activeView = view;
+      if (view !== "notes") state.activeNoteId = null;
+      if (view === "flashcards") {
+        document.getElementById("reviewPanel").style.display = "none";
+        document.getElementById("deckListPanel").style.display = "block";
+      }
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.view === view));
+      document.querySelectorAll(".view").forEach(v => {
+        v.classList.toggle("active", v.id === `view-${view}`);
+        if (v.id === `view-${view}`) {
+          v.style.animation = "none";
+          void v.offsetWidth;
+          v.style.animation = "";
+        }
+      });
+      placeCalendarCard();
+      updateHeader();
+      renderAll();
+    }
+
+    function getSubject(id) { return state.subjects.find(s => s.id === id) || { name: "Umum", color: "#94a3b8" }; }
+    function daysUntil(dateStr) {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      return Math.round((new Date(dateStr + "T00:00:00") - today) / 86400000);
+    }
+    function formatDueLabel(dateStr) {
+      const d = daysUntil(dateStr);
+      if (d === 0) return t("today");
+      if (d < 0) return `${t("overdue")} (${Math.abs(d)}d)`;
+      return `${d} ${t("days_left")}`;
+    }
+
+    function populateSubjectSelects() {
+      [document.getElementById("taskSubject"), document.getElementById("noteSubject")].forEach(sel => {
+        const cur = sel.value;
+        sel.innerHTML = `<option value="">-- Umum --</option>` + state.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
+        if (state.subjects.some(s => s.id === cur)) sel.value = cur;
+      });
+      const schedSel = document.getElementById("schedSubject");
+      const curSched = schedSel.value;
+      schedSel.innerHTML = state.subjects.length
+        ? state.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join("")
+        : `<option value="">-- ${t("sched_no_subjects")} --</option>`;
+      if (state.subjects.some(s => s.id === curSched)) schedSel.value = curSched;
+      document.getElementById("schedSubjectHint").textContent = state.subjects.length ? "" : t("sched_no_subjects");
+      document.getElementById("saveScheduleBtn").disabled = state.subjects.length === 0;
+    }
+
+    function renderFilterBars() {
+      const build = (id, active, fn) => {
+        const el = document.getElementById(id);
+        let html = `<button type="button" class="chip ${active === "all" ? "active" : ""}" onclick="${fn}('all')">${t("filter_all")}</button>`;
+        state.subjects.forEach(s => {
+          html += `<button type="button" class="chip ${active === s.id ? "active" : ""}" onclick="${fn}('${s.id}')"><span class="dot" style="background:${s.color}"></span> ${s.name}</button>`;
+        });
+        el.innerHTML = html;
+      };
+      build("taskFilterBar", state.taskFilter, "setTaskFilter");
+      build("noteFilterBar", state.noteFilter, "setNoteFilter");
+    }
+    window.setTaskFilter = (v) => { state.taskFilter = v; renderTasks(); renderFilterBars(); };
+    window.setNoteFilter = (v) => { state.noteFilter = v; renderNotes(); renderFilterBars(); };
+
+    function renderScheduleDayBar() {
+      document.getElementById("scheduleDayBar").innerHTML = SCHEDULE_DAYS.map(d =>
+        `<button type="button" class="chip ${state.scheduleDay === d ? "active" : ""}" onclick="setScheduleDay('${d}')">${dayLabel(d)}</button>`
+      ).join("");
+    }
+    window.setScheduleDay = (d) => { state.scheduleDay = d; renderScheduleDayBar(); renderSchedule(); };
+
+    function renderSchedule() {
+      const rows = state.schedules
+        .filter(r => r.day_of_week === state.scheduleDay)
+        .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
+      const el = document.getElementById("scheduleSlotList");
+      if (!rows.length) {
+        el.innerHTML = `<div class="empty">${t("empty_schedule")}</div>`;
+        return;
+      }
+      el.innerHTML = rows.map((r, i) => {
+        const sub = getSubject(r.subject_id);
+        return `
+          <div class="sched-row stagger-item" style="--stagger-delay:${Math.min(i * 55, 360)}ms">
+            <div class="sched-left">
+              <span class="sched-slot">${r.slot_label}</span>
+              <span class="sched-subj"><span class="dot" style="background:${sub.color}; width:10px; height:10px;"></span> ${sub.name}</span>
+              ${r.time_range ? `<span class="sched-time">🕒 ${r.time_range}</span>` : ""}
+            </div>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteScheduleSlot('${r.id}')">${t("btn_delete")}</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderDecks() {
+      const el = document.getElementById("deckList");
+      if (!el) return;
+      if (!state.decks.length) {
+        el.innerHTML = `<div class="empty" style="grid-column:1/-1;">Belum ada deck flashcards. Klik AI Generate untuk mulai.</div>`;
+        return;
+      }
+      el.innerHTML = state.decks.map((d, i) => {
+        const count = (d.flashcards || []).length;
+        return `
+          <div class="item-card note-card stagger-item" style="--stagger-delay:${Math.min(i * 65, 380)}ms" onclick="startReviewDeck('${d.id}')">
+            <div style="flex:1; min-width:0;">
+              <div class="item-title">${escapeHtml(d.title || "Deck")}</div>
+              <div class="meta"><span class="badge">${count} kartu</span></div>
+            </div>
+            <div style="display:flex; gap:6px; flex-shrink:0;" onclick="event.stopPropagation();">
+              <button type="button" class="btn btn-sm" onclick="openEditDeckModal('${d.id}')">${t("btn_edit")}</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="deleteDeck('${d.id}')">${t("btn_delete")}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderDraftDeckCards() {
+      const wrap = document.getElementById("editDeckCardsList");
+      if (!draftDeckCards.length) {
+        wrap.innerHTML = `<div class="empty">Belum ada kartu. Klik "+ Tambah Kartu".</div>`;
+        return;
+      }
+      wrap.innerHTML = draftDeckCards.map((c, idx) => `
+        <div class="item-card" style="flex-direction:column; gap:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+            <span class="badge">Kartu #${idx + 1}</span>
+            <button type="button" class="btn btn-sm btn-danger" onclick="removeDraftDeckCard(${idx})">${t("btn_delete")}</button>
+          </div>
+          <input type="text" class="input" placeholder="Pertanyaan (Front)" value="${escapeHtml(c.front)}" oninput="draftDeckCards[${idx}].front = this.value" />
+          <textarea class="textarea" rows="2" placeholder="Jawaban (Back)" oninput="draftDeckCards[${idx}].back = this.value">${escapeHtml(c.back)}</textarea>
+        </div>
+      `).join("");
+    }
+
+    window.removeDraftDeckCard = (idx) => {
+      const removed = draftDeckCards[idx];
+      if (removed?.id && !removed._isNew) {
+        draftDeckCards._deletedIds = [...(draftDeckCards._deletedIds || []), removed.id];
+      }
+      draftDeckCards.splice(idx, 1);
+      renderDraftDeckCards();
+    };
+
+    document.getElementById("addDeckCardRowBtn").onclick = () => {
+      draftDeckCards.push({ id: crypto.randomUUID(), front: "", back: "", mastery: 0, _isNew: true });
+      renderDraftDeckCards();
+    };
+
+    window.openEditDeckModal = (deckId) => {
+      const deck = state.decks.find(d => d.id === deckId);
+      if (!deck) return;
+      document.getElementById("editDeckId").value = deck.id;
+      document.getElementById("editDeckTitle").value = deck.title || "";
+      document.getElementById("editDeckSummary").value = deck.summary || "";
+      draftDeckCards = (deck.flashcards || []).map(c => ({ ...c, _isNew: false }));
+      draftDeckCards._deletedIds = [];
+      renderDraftDeckCards();
+      openModal("editDeckModal");
+    };
+
+    document.getElementById("saveDeckEditsBtn").onclick = async () => {
+      if (!sb || !state.user) return;
+      const uid = state.user.id;
+      const deckId = document.getElementById("editDeckId").value;
+      const title = document.getElementById("editDeckTitle").value.trim() || "Deck";
+      const summary = document.getElementById("editDeckSummary").value.trim();
+
+      const { error: deckErr } = await sb
+        .from("flashcard_decks")
+        .update({ title, summary })
+        .eq("id", deckId)
+        .eq("user_id", uid);
+      if (deckErr) return showToast("⚠️ Gagal update deck");
+
+      const deletedIds = draftDeckCards._deletedIds || [];
+      if (deletedIds.length) {
+        await sb.from("flashcards").delete().in("id", deletedIds).eq("user_id", uid);
+      }
+
+      const validCards = draftDeckCards.filter(c => (c.front || "").trim() && (c.back || "").trim());
+      const existingUpdates = validCards.filter(c => !c._isNew).map(c =>
+        sb.from("flashcards")
+          .update({ front: c.front.trim(), back: c.back.trim() })
+          .eq("id", c.id)
+          .eq("user_id", uid)
+      );
+      await Promise.all(existingUpdates);
+
+      const newInserts = validCards
+        .filter(c => c._isNew)
+        .map(c => ({
+          deck_id: deckId,
+          user_id: uid,
+          front: c.front.trim(),
+          back: c.back.trim(),
+          mastery: 0
+        }));
+      if (newInserts.length) {
+        await sb.from("flashcards").insert(newInserts);
+      }
+
+      await loadFlashcardDecks();
+      if (state.activeDeckId === deckId && document.getElementById("reviewPanel").style.display === "block") {
+        startReviewDeck(deckId);
+      }
+      closeModal("editDeckModal");
+      showToast("✅ Deck & flashcards diperbarui");
+    };
+
+    window.deleteDeck = async (deckId) => {
+      if (!sb || !state.user) return;
+      const deck = state.decks.find(d => d.id === deckId);
+      if (!deck) return;
+      if (!confirm(`Hapus deck "${deck.title}" beserta semua kartunya?`)) return;
+
+      const uid = state.user.id;
+      await sb.from("flashcards").delete().eq("deck_id", deckId).eq("user_id", uid);
+      const { error } = await sb.from("flashcard_decks").delete().eq("id", deckId).eq("user_id", uid);
+      if (error) return showToast("⚠️ Gagal menghapus deck");
+
+      if (deck.source_note_id && confirm("Hapus juga catatan ringkasan yang terkait dengan deck ini?")) {
+        await sb.from("notes").delete().eq("id", deck.source_note_id).eq("user_id", uid);
+        state.notes = state.notes.filter(n => n.id !== deck.source_note_id);
+        renderNotes();
+        renderDashboard();
+      }
+
+      if (state.activeDeckId === deckId) {
+        state.activeDeckId = null;
+        document.getElementById("reviewPanel").style.display = "none";
+        document.getElementById("deckListPanel").style.display = "block";
+      }
+
+      await loadFlashcardDecks();
+      showToast("🗑️ Deck dihapus");
+    };
+
+    window.startReviewDeck = (deckId) => {
+      const deck = state.decks.find(d => d.id === deckId);
+      if (!deck) return;
+      state.activeDeckId = deckId;
+      state.reviewCards = [...(deck.flashcards || [])];
+      state.reviewIndex = 0;
+      state.cardFlipped = false;
+      document.getElementById("deckListPanel").style.display = "none";
+      document.getElementById("reviewPanel").style.display = "block";
+      document.getElementById("reviewDeckTitle").textContent = deck.title;
+      renderReviewCard();
+    };
+
+    function renderReviewCard() {
+      const stage = document.getElementById("flashcardStage");
+      stage.classList.remove("leave-left", "leave-right");
+      stage.classList.toggle("flipped", state.cardFlipped);
+      const cards = state.reviewCards;
+      if (!cards.length) {
+        document.getElementById("reviewProgressText").textContent = "0 / 0";
+        document.getElementById("cardFrontContent").textContent = "Deck ini belum ada kartu.";
+        document.getElementById("cardBackContent").textContent = "-";
+        return;
+      }
+      const card = cards[state.reviewIndex % cards.length];
+      document.getElementById("reviewProgressText").textContent = `${(state.reviewIndex % cards.length) + 1} / ${cards.length}`;
+      document.getElementById("cardFrontContent").textContent = card.front;
+      document.getElementById("cardBackContent").textContent = card.back;
+    }
+
+    window.flipActiveCard = () => {
+      state.cardFlipped = !state.cardFlipped;
+      document.getElementById("flashcardStage").classList.toggle("flipped", state.cardFlipped);
+    };
+
+    window.stepReviewCard = (delta, dir = "left") => {
+      const cards = state.reviewCards;
+      if (!cards.length) return;
+      const stage = document.getElementById("flashcardStage");
+      stage.classList.add(dir === "left" ? "leave-left" : "leave-right");
+      setTimeout(() => {
+        state.reviewIndex = (state.reviewIndex + delta + cards.length) % cards.length;
+        state.cardFlipped = false;
+        renderReviewCard();
+      }, 220);
+    };
+
+    window.rateCard = async (mastery, dir = "right") => {
+      const card = state.reviewCards[state.reviewIndex % state.reviewCards.length];
+      if (!card || !sb || !state.user) return;
+      const stage = document.getElementById("flashcardStage");
+      stage.classList.add(dir === "left" ? "leave-left" : "leave-right");
+      const daysAdd = mastery === 2 ? 3 : mastery === 1 ? 1 : 0;
+      const nextReview = new Date(Date.now() + daysAdd * 86400000).toISOString();
+      await sb.from("flashcards").update({ mastery, next_review_at: nextReview }).eq("id", card.id).eq("user_id", state.user.id);
+      card.mastery = mastery;
+      setTimeout(() => {
+        state.reviewIndex = (state.reviewIndex + 1) % state.reviewCards.length;
+        state.cardFlipped = false;
+        renderReviewCard();
+      }, 240);
+    };
+
+    document.getElementById("backToDecksBtn").onclick = () => {
+      document.getElementById("reviewPanel").style.display = "none";
+      document.getElementById("deckListPanel").style.display = "block";
+    };
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || "").split(",")[1] || "");
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("aiSourceMode").onchange = (e) => {
+      const mode = e.target.value;
+      document.getElementById("aiNotePickerWrap").style.display = mode === "note" ? "flex" : "none";
+      document.getElementById("aiFileWrap").style.display = mode === "file" ? "flex" : "none";
+      if (mode === "note") {
+        document.getElementById("aiNoteSelect").innerHTML = state.notes
+          .map(n => `<option value="${n.id}">${n.title || "Catatan"}</option>`).join("");
+      }
+    };
+
+    document.getElementById("openAiGenModalBtn").onclick = () => {
+      document.getElementById("aiGenMsg").className = "auth-msg";
+      document.getElementById("aiSourceMode").dispatchEvent(new Event("change"));
+      openModal("aiGenModal");
+    };
+
+    document.getElementById("runAiGenBtn").onclick = async () => {
+      if (!sb || !state.user) return;
+      const btn = document.getElementById("runAiGenBtn");
+      const msg = document.getElementById("aiGenMsg");
+      msg.className = "auth-msg";
+
+      const mode = document.getElementById("aiSourceMode").value;
+      const cardCount = parseInt(document.getElementById("aiCardCount").value, 10) || 10;
+      const saveAsNote = document.getElementById("aiSaveAsNote").checked;
+
+      let text = document.getElementById("aiTextInput").value.trim();
+      let fileBase64 = "";
+      let mimeType = "";
+
+      if (mode === "note") {
+        const n = state.notes.find(x => x.id === document.getElementById("aiNoteSelect").value);
+        text = `${n?.title || ""}\n${n?.content || ""}\n${text}`.trim();
+      } else if (mode === "file") {
+        const file = document.getElementById("aiFileInput").files?.[0];
+        if (!file) {
+          msg.textContent = "Pilih file PDF, PNG, atau JPG dulu.";
+          msg.className = "auth-msg error";
+          shakeEl(msg);
+          return;
+        }
+        if (file.size > 6.5 * 1024 * 1024) {
+          msg.textContent = "Ukuran file maksimal ~6.5MB agar tidak timeout.";
+          msg.className = "auth-msg error";
+          shakeEl(msg);
+          return;
+        }
+        mimeType = file.type;
+        fileBase64 = await fileToBase64(file);
+      }
+
+      if (!text && !fileBase64) {
+        msg.textContent = "Isi teks atau upload file terlebih dahulu.";
+        msg.className = "auth-msg error";
+        shakeEl(msg);
+        return;
+      }
+
+      btn.disabled = true;
+      btn.classList.add("btn-shimmer");
+      btn.textContent = "Generating...";
+
+      try {
+        const { data: aiData, error: fnError } = await sb.functions.invoke("generate-study-material", {
+          body: { mode, lang: state.lang, text, fileBase64, mimeType, cardCount }
+        });
+        if (fnError) throw fnError;
+
+        const uid = state.user.id;
+        const deckTitle = aiData?.note_title || "AI Flashcards";
+        const summary = aiData?.note_markdown || "";
+        const cards = Array.isArray(aiData?.cards) ? aiData.cards : [];
+
+        let sourceNoteId = null;
+        if (saveAsNote && summary) {
+          const { data: noteRow } = await sb.from("notes").insert([{
+            user_id: uid,
+            title: deckTitle,
+            content: summary,
+            updated_at: new Date().toISOString()
+          }]).select().single();
+          if (noteRow) {
+            sourceNoteId = noteRow.id;
+            state.notes.unshift({ ...noteRow, images: [] });
+          }
+        }
+
+        const { data: deckRow, error: deckErr } = await sb.from("flashcard_decks").insert([{
+          user_id: uid,
+          source_note_id: sourceNoteId,
+          title: deckTitle,
+          summary
+        }]).select().single();
+        if (deckErr) throw deckErr;
+
+        if (cards.length) {
+          const payload = cards.map(c => ({
+            deck_id: deckRow.id,
+            user_id: uid,
+            front: String(c.front || "").trim(),
+            back: String(c.back || "").trim(),
+            mastery: 0
+          })).filter(c => c.front && c.back);
+          if (payload.length) await sb.from("flashcards").insert(payload);
+        }
+
+        await loadFlashcardDecks();
+        closeModal("aiGenModal");
+        switchView("flashcards");
+        showToast(`✨ Deck "${deckTitle}" siap di-review!`);
+      } catch (err) {
+        let detail = err?.message || "Gagal generate AI.";
+        try {
+          if (err?.context && typeof err.context.json === "function") {
+            const body = await err.context.json();
+            if (body?.error) detail = body.error;
+            else if (body?.message) detail = body.message;
+          }
+        } catch {}
+        msg.textContent = detail;
+        msg.className = "auth-msg error";
+        shakeEl(msg);
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove("btn-shimmer");
+        btn.textContent = "Generate";
+      }
+    };
+
+    function renderTaskCard(task, compact = false, idx = 0) {
+      const sub = getSubject(task.subject_id);
+      const isExam = task.type === "exam";
+      const br = Array.isArray(task.breakdown) ? task.breakdown : [false, false, false];
+      return `
+        <div class="item-card stagger-item ${task.done ? "done" : ""}" style="--stagger-delay:${Math.min(idx * 55, 360)}ms">
+          <div class="item-left">
+            <input type="checkbox" class="checkbox" ${task.done ? "checked" : ""} onchange="toggleTask('${task.id}')" />
+            <div style="flex:1;">
+              <div class="item-title">${task.title}</div>
+              <div class="meta">
+                <span class="badge ${isExam ? "badge-type-exam" : "badge-type-tugas"}">${isExam ? "Ulangan" : t("opt_tugas")}</span>
+                <span class="badge"><span class="dot" style="background:${sub.color}"></span> ${sub.name}</span>
+                <span>📅 ${formatDueLabel(task.due_date)} (${task.due_date})</span>
+              </div>
+              ${!compact && isExam ? `<div class="breakdown">${[0,1,2].map(i => `<label><input type="checkbox" ${br[i]?"checked":""} onchange="toggleBreakdown('${task.id}',${i})" /><span>${t("breakdown_h"+(3-i))}</span></label>`).join("")}</div>` : ""}
+            </div>
+          </div>
+          ${!compact ? `<button type="button" class="btn btn-sm btn-danger" onclick="deleteTask('${task.id}')">${t("btn_delete")}</button>` : ""}
+        </div>
+      `;
+    }
+
+    function renderDashboard() {
+      const pending = state.tasks.filter(x => !x.done).length;
+      const done = state.tasks.filter(x => x.done).length;
+      const exams = state.tasks.filter(x => x.type === "exam" && !x.done).sort((a,b) => a.due_date.localeCompare(b.due_date));
+      document.getElementById("statPending").textContent = pending;
+      document.getElementById("statDoneText").textContent = `${done} ${t("done_count")}`;
+      document.getElementById("statExams").textContent = exams.length;
+      document.getElementById("statNextExam").textContent = exams[0] ? `${exams[0].title} (${formatDueLabel(exams[0].due_date)})` : "-";
+      document.getElementById("statNotes").textContent = state.notes.length;
+      document.getElementById("statSubjectsCount").textContent = `${state.subjects.length} ${t("active_subjects")}`;
+
+      const urgent = [...state.tasks].filter(x => !x.done).sort((a,b) => a.due_date.localeCompare(b.due_date)).slice(0, 4);
+      document.getElementById("dashboardTaskList").innerHTML = urgent.length ? urgent.map((x, i) => renderTaskCard(x, true, i)).join("") : `<div class="empty">${t("empty_tasks")}</div>`;
+
+      const notesPreview = state.notes.slice(0, 4);
+      document.getElementById("dashboardNotesList").innerHTML = notesPreview.length
+        ? notesPreview.map((n, i) => {
+            const sub = getSubject(n.subject_id);
+            const imgBadge = (n.images && n.images.length) ? `<span class="badge">🖼️ ${n.images.length}</span>` : "";
+            return `
+              <div class="item-card note-card stagger-item" style="--stagger-delay:${Math.min(i * 60, 360)}ms" onclick="switchView('notes'); openNoteEditor('${n.id}')">
+                <div>
+                  <div class="item-title">${n.title || "Judul"}</div>
+                  <div class="meta">
+                    <span class="badge"><span class="dot" style="background:${sub.color}"></span> ${sub.name}</span>
+                    ${imgBadge}
+                  </div>
+                  <p style="font-size:12px; color:var(--text-muted); margin-top:6px;">${(n.content || t("note_empty_preview")).slice(0, 90)}</p>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="empty">${t("empty_notes")}</div>`;
+    }
+
+    function renderTasks() {
+      const list = state.tasks.filter(x => state.taskFilter === "all" || x.subject_id === state.taskFilter).sort((a,b) => a.due_date.localeCompare(b.due_date));
+      document.getElementById("taskList").innerHTML = list.length ? list.map((x, i) => renderTaskCard(x, false, i)).join("") : `<div class="empty">${t("empty_tasks")}</div>`;
+    }
+
+    function renderEditorAttachments(note) {
+      const imgs = note.images || [];
+      document.getElementById("editorAttachments").innerHTML = imgs.map((src, idx) => `
+        <div class="note-img-card">
+          <img src="${src}" alt="Pasted" />
+          <button type="button" class="note-img-remove" onclick="removeNoteImage(${idx})">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function renderNotes() {
+      const listPanel = document.getElementById("notesListPanel");
+      const editorPanel = document.getElementById("noteEditorPanel");
+      if (state.activeNoteId) {
+        const note = state.notes.find(n => n.id === state.activeNoteId);
+        if (note) {
+          listPanel.style.display = "none"; editorPanel.style.display = "flex";
+          const sub = getSubject(note.subject_id);
+          document.getElementById("editorSubjectBadge").innerHTML = `<span class="dot" style="background:${sub.color}"></span> ${sub.name}`;
+          if (document.activeElement !== document.getElementById("editorTitle")) document.getElementById("editorTitle").value = note.title || "";
+          if (document.activeElement !== document.getElementById("editorBody")) document.getElementById("editorBody").value = note.content || "";
+          renderEditorAttachments(note);
+          return;
+        }
+        state.activeNoteId = null;
+      }
+      listPanel.style.display = "block"; editorPanel.style.display = "none";
+      const q = (document.getElementById("noteSearch").value || "").toLowerCase();
+      const list = state.notes.filter(n => (state.noteFilter === "all" || n.subject_id === state.noteFilter) && ((n.title || "").toLowerCase().includes(q) || (n.content || "").toLowerCase().includes(q)));
+      document.getElementById("noteList").innerHTML = list.length ? list.map((n, i) => {
+        const sub = getSubject(n.subject_id);
+        const imgs = n.images || [];
+        return `
+          <div class="item-card note-card stagger-item" style="flex-direction:column; --stagger-delay:${Math.min(i * 60, 360)}ms" onclick="openNoteEditor('${n.id}')">
+            <div style="display:flex; justify-content:space-between; width:100%; align-items:flex-start; gap:8px;">
+              <div>
+                <div class="item-title">${n.title || "Judul"}</div>
+                <span class="badge"><span class="dot" style="background:${sub.color}"></span> ${sub.name}</span>
+                ${imgs.length ? `<span class="badge">🖼️ ${imgs.length}</span>` : ""}
+              </div>
+              <button type="button" class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteNote('${n.id}')">${t("btn_delete")}</button>
+            </div>
+            ${imgs[0] ? `<img src="${imgs[0]}" alt="" style="width:100%; height:110px; object-fit:cover; border-radius:10px; margin-top:8px;" />` : ""}
+            <p style="font-size:13px; color:var(--text-muted); margin-top:8px; max-height:60px; overflow:hidden;">${n.content || t("note_empty_preview")}</p>
+          </div>
+        `;
+      }).join("") : `<div class="empty" style="grid-column:1/-1;">${t("empty_notes")}</div>`;
+    }
+    window.openNoteEditor = (id) => { state.activeNoteId = id; renderNotes(); };
+
+    function renderSubjects() {
+      document.getElementById("subjectList").innerHTML = state.subjects.length ? state.subjects.map((s, i) => `
+        <div class="item-card stagger-item" style="align-items:center; --stagger-delay:${Math.min(i * 55, 360)}ms">
+          <div><div class="item-title"><span class="dot" style="background:${s.color}; width:12px; height:12px; margin-right:6px;"></span>${s.name}</div></div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-sm" onclick="openSubjectModal('${s.id}')">${t("btn_edit")}</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteSubject('${s.id}')">${t("btn_delete")}</button>
+          </div>
+        </div>
+      `).join("") : `<div class="empty" style="grid-column:1/-1;">${t("empty_subjects")}</div>`;
+    }
+
+    function renderCalendar() {
+      const dows = state.lang === "id" ? ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"] : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      document.getElementById("calDowRow").innerHTML = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
+
+      const year = state.calMonth.getFullYear();
+      const month = state.calMonth.getMonth();
+      document.getElementById("calMonthLabel").textContent = state.calMonth.toLocaleDateString(state.lang === "id" ? "id-ID" : "en-US", { month: "long", year: "numeric" });
+
+      const firstDow = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const prevMonthDays = new Date(year, month, 0).getDate();
+      const todayKey = toDateKey(new Date());
+
+      const cells = [];
+      for (let i = firstDow - 1; i >= 0; i--) cells.push({ date: new Date(year, month - 1, prevMonthDays - i), muted: true });
+      for (let d = 1; d <= daysInMonth; d++) cells.push({ date: new Date(year, month, d), muted: false });
+      while (cells.length % 7 !== 0) cells.push({ date: new Date(year, month + 1, cells.length - firstDow - daysInMonth + 1), muted: true });
+
+      document.getElementById("calDaysGrid").innerHTML = cells.map(c => {
+        const key = toDateKey(c.date);
+        const dayTasks = state.tasks.filter(x => x.due_date === key);
+        const dayEvents = state.events.filter(x => x.event_date === key);
+        const pills = [
+          ...dayTasks.map(x => `<div class="cal-pill ${x.type === "exam" ? "cal-pill-exam" : "cal-pill-task"}">${x.title}</div>`),
+          ...dayEvents.map(e => `<div class="cal-pill cal-pill-event">${e.title}</div>`)
+        ].slice(0, 2).join("");
+        return `
+          <div class="cal-day ${c.muted ? "muted" : ""} ${key === todayKey ? "today" : ""} ${key === state.selectedDate ? "selected" : ""}" onclick="selectCalendarDate('${key}')">
+            <div class="cal-num">${c.date.getDate()}</div>
+            ${pills}
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("calSelectedTitle").textContent = `${t("agenda_for")} — ${state.selectedDate}`;
+      const dayTasks = state.tasks.filter(x => x.due_date === state.selectedDate);
+      const dayEvents = state.events.filter(x => x.event_date === state.selectedDate);
+      const items = [
+        ...dayTasks.map(x => `<div class="item-card"><div><div class="item-title">${x.title}</div><span class="badge ${x.type === "exam" ? "badge-type-exam" : "badge-type-tugas"}">${x.type === "exam" ? "Ulangan" : t("opt_tugas")}</span></div></div>`),
+        ...dayEvents.map(e => `<div class="item-card"><div><div class="item-title">${e.title}</div><div class="meta"><span class="badge badge-type-event">${t("type_event")}</span> ${e.note || ""}</div></div><button type="button" class="btn btn-sm btn-danger" onclick="deleteCalendarEvent('${e.id}')">${t("btn_delete")}</button></div>`)
+      ];
+      document.getElementById("calDayEvents").innerHTML = items.length ? items.join("") : `<div class="empty">${t("empty_events")}</div>`;
+    }
+    window.selectCalendarDate = (key) => { state.selectedDate = key; renderCalendar(); };
+
+    function renderAll() {
+      populateSubjectSelects();
+      renderFilterBars();
+      renderScheduleDayBar();
+      renderSchedule();
+      renderDecks();
+      renderDashboard();
+      renderTasks();
+      renderNotes();
+      renderSubjects();
+      renderCalendar();
+    }
+
+    // Real Countdown Timer
+    let timerTotalSec = 300;
+    let timerRemainingSec = 300;
+    let timerInterval = null;
+
+    function formatHMS(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function updateTimerUI() {
+      const circle = document.getElementById("timerCircle");
+      circle.style.strokeDasharray = RING_CIRCUMFERENCE;
+      const ratio = timerTotalSec > 0 ? Math.max(0, timerRemainingSec / timerTotalSec) : 0;
+      circle.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - ratio);
+      document.getElementById("timerTotalLabel").textContent = `${t("total_prefix")}: ${formatHMS(timerTotalSec)}`;
+      document.getElementById("timerRemaining").textContent = formatHMS(timerRemainingSec);
+      document.getElementById("timerRingWrap").classList.toggle("running", Boolean(timerInterval));
+    }
+
+    function readTimerInputs() {
+      const h = Math.max(0, parseInt(document.getElementById("timerHours").value || "0", 10));
+      const m = Math.max(0, Math.min(59, parseInt(document.getElementById("timerMinutes").value || "0", 10)));
+      const s = Math.max(0, Math.min(59, parseInt(document.getElementById("timerSeconds").value || "0", 10)));
+      return h * 3600 + m * 60 + s;
+    }
+
+    window.applyTimerPreset = (mins) => {
+      clearInterval(timerInterval); timerInterval = null;
+      document.getElementById("timerHours").value = 0;
+      document.getElementById("timerMinutes").value = mins;
+      document.getElementById("timerSeconds").value = 0;
+      timerTotalSec = mins * 60;
+      timerRemainingSec = timerTotalSec;
+      updateTimerUI();
+    };
+
+    ["timerHours", "timerMinutes", "timerSeconds"].forEach(id => {
+      document.getElementById(id).addEventListener("change", () => {
+        if (timerInterval) return;
+        const total = readTimerInputs();
+        timerTotalSec = total; timerRemainingSec = total; updateTimerUI();
+      });
+    });
+
+    document.getElementById("timerStartBtn").onclick = () => {
+      if (timerInterval) return;
+      if (timerRemainingSec <= 0) { timerTotalSec = readTimerInputs(); timerRemainingSec = timerTotalSec; }
+      if (timerRemainingSec <= 0) return;
+      timerInterval = setInterval(() => {
+        if (timerRemainingSec > 0) { timerRemainingSec--; updateTimerUI(); }
+        else { clearInterval(timerInterval); timerInterval = null; updateTimerUI(); showToast(state.lang === "id" ? "⏰ Waktu fokus selesai!" : "⏰ Focus time's up!"); }
+      }, 1000);
+      updateTimerUI();
+    };
+    document.getElementById("timerPauseBtn").onclick = () => { clearInterval(timerInterval); timerInterval = null; updateTimerUI(); };
+    document.getElementById("timerResetBtn").onclick = () => { clearInterval(timerInterval); timerInterval = null; timerTotalSec = readTimerInputs(); timerRemainingSec = timerTotalSec; updateTimerUI(); };
+
+    // Note Paste Image
+    window.removeNoteImage = (idx) => {
+      const note = state.notes.find(n => n.id === state.activeNoteId);
+      if (!note) return;
+      note.images = (note.images || []).filter((_, i) => i !== idx);
+      saveNoteImagesLocal(note.id, note.images);
+      renderEditorAttachments(note);
+      renderNotes();
+    };
+
+    document.getElementById("editorBody").addEventListener("paste", (e) => {
+      const items = e.clipboardData?.items;
+      if (!items || !state.activeNoteId) return;
+      for (const item of items) {
+        if (item.type.startsWith("image/")) {
+          e.preventDefault();
+          const file = item.getAsFile();
+          if (!file) continue;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              const maxW = 900;
+              const scale = img.width > maxW ? maxW / img.width : 1;
+              const canvas = document.createElement("canvas");
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+              const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+              const note = state.notes.find(n => n.id === state.activeNoteId);
+              if (!note) return;
+              note.images = [...(note.images || []), dataUrl];
+              saveNoteImagesLocal(note.id, note.images);
+              renderEditorAttachments(note);
+              showToast("🖼️ Gambar tertempel");
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+    });
+
+    // CRUD & Modals
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    window.closeModal = (id) => { document.getElementById(id).classList.remove("open"); };
+
+    function renderSwatches() {
+      document.getElementById("colorSwatches").innerHTML = COLORS.map(c => `<div class="swatch ${state.selectedColor === c ? "active" : ""}" style="background:${c}" onclick="selectColor('${c}')"></div>`).join("");
+    }
+    window.selectColor = (c) => { state.selectedColor = c; renderSwatches(); };
+    window.openSubjectModal = (id = "") => {
+      document.getElementById("editSubjectId").value = id;
+      if (id) {
+        const s = state.subjects.find(x => x.id === id);
+        document.getElementById("subjectModalHeading").textContent = t("modal_subject_edit");
+        document.getElementById("subjectName").value = s.name; state.selectedColor = s.color;
+      } else {
+        document.getElementById("subjectModalHeading").textContent = t("modal_subject_title");
+        document.getElementById("subjectName").value = ""; state.selectedColor = COLORS[state.subjects.length % COLORS.length];
+      }
+      renderSwatches(); openModal("subjectModal");
+    };
+
+    document.getElementById("openScheduleModalBtn").onclick = () => {
+      populateSubjectSelects();
+      document.getElementById("schedDay").value = state.scheduleDay;
+      const count = state.schedules.filter(r => r.day_of_week === state.scheduleDay).length + 1;
+      document.getElementById("schedSlot").value = state.lang === "id" ? `Jam ke-${count}` : `Period ${count}`;
+      document.getElementById("schedTime").value = "";
+      openModal("scheduleModal");
+    };
+
+    document.getElementById("saveScheduleBtn").onclick = async () => {
+      if (!state.user) return;
+      const uid = state.user.id;
+      const day_of_week = document.getElementById("schedDay").value;
+      const slot_label = document.getElementById("schedSlot").value.trim() || "Jam ke-1";
+      const subject_id = document.getElementById("schedSubject").value || null;
+      const time_range = document.getElementById("schedTime").value.trim();
+      if (!subject_id) return showToast(t("sched_pick_subject"));
+      const sort_order = state.schedules.filter(r => r.day_of_week === day_of_week).length;
+
+      let record = { id: crypto.randomUUID(), user_id: uid, day_of_week, slot_label, subject_id, time_range, sort_order };
+      if (sb && schedulesTableAvailable) {
+        const { data, error } = await sb.from("class_schedules").insert([{ user_id: uid, day_of_week, slot_label, subject_id, time_range, sort_order }]).select().single();
+        if (!error && data) record = data;
+      }
+      state.schedules.push(record);
+      saveLocalSchedules(state.schedules, uid);
+      state.scheduleDay = day_of_week;
+      closeModal("scheduleModal");
+      renderScheduleDayBar();
+      renderSchedule();
+      showToast("🗓️ Jadwal tersimpan");
+    };
+
+    window.deleteScheduleSlot = async (id) => {
+      if (!state.user) return;
+      const uid = state.user.id;
+      if (sb && schedulesTableAvailable) await sb.from("class_schedules").delete().eq("id", id).eq("user_id", uid);
+      state.schedules = state.schedules.filter(r => r.id !== id);
+      saveLocalSchedules(state.schedules, uid);
+      renderSchedule();
+    };
+
+    document.getElementById("openEventModalBtn").onclick = () => {
+      document.getElementById("eventDate").value = state.selectedDate || offsetDate(0);
+      openModal("eventModal");
+    };
+
+    document.getElementById("saveEventBtn").onclick = async () => {
+      if (!state.user) return;
+      const uid = state.user.id;
+      const title = document.getElementById("eventTitle").value.trim();
+      const event_date = document.getElementById("eventDate").value || state.selectedDate;
+      const note = document.getElementById("eventNote").value.trim();
+      if (!title) return;
+      let record = { id: crypto.randomUUID(), user_id: uid, title, event_date, note };
+      if (sb && eventsTableAvailable) {
+        const { data, error } = await sb.from("calendar_events").insert([{ user_id: uid, title, event_date, note }]).select().single();
+        if (!error && data) record = data;
+      }
+      state.events.push(record);
+      saveLocalEvents(state.events, uid);
+      document.getElementById("eventTitle").value = ""; document.getElementById("eventNote").value = "";
+      closeModal("eventModal"); renderCalendar();
+      showToast("📅 Event ditambahkan");
+    };
+
+    window.deleteCalendarEvent = async (id) => {
+      if (!state.user) return;
+      const uid = state.user.id;
+      if (sb && eventsTableAvailable) await sb.from("calendar_events").delete().eq("id", id).eq("user_id", uid);
+      state.events = state.events.filter(e => e.id !== id);
+      saveLocalEvents(state.events, uid); renderCalendar();
+    };
+
+    window.toggleTask = async (id) => {
+      if (!sb || !state.user) return;
+      const item = state.tasks.find(x => x.id === id);
+      if (!item) return;
+      const { error } = await sb.from("tasks").update({ done: !item.done }).eq("id", id).eq("user_id", state.user.id);
+      if (!error) { item.done = !item.done; renderAll(); }
+    };
+    window.toggleBreakdown = async (id, idx) => {
+      if (!sb || !state.user) return;
+      const item = state.tasks.find(x => x.id === id);
+      if (!item) return;
+      const br = [...(item.breakdown || [false, false, false])]; br[idx] = !br[idx];
+      const { error } = await sb.from("tasks").update({ breakdown: br }).eq("id", id).eq("user_id", state.user.id);
+      if (!error) item.breakdown = br;
+    };
+    window.deleteTask = async (id) => {
+      if (!sb || !state.user) return;
+      const { error } = await sb.from("tasks").delete().eq("id", id).eq("user_id", state.user.id);
+      if (!error) { state.tasks = state.tasks.filter(x => x.id !== id); renderAll(); }
+    };
+    window.deleteNote = async (id) => {
+      if (!sb || !state.user) return;
+      const { error } = await sb.from("notes").delete().eq("id", id).eq("user_id", state.user.id);
+      if (!error) {
+        try { localStorage.removeItem(noteImgKey(id, state.user.id)); } catch {}
+        state.notes = state.notes.filter(n => n.id !== id);
+        if (state.activeNoteId === id) state.activeNoteId = null;
+        renderAll();
+      }
+    };
+    window.deleteSubject = async (id) => {
+      if (!sb || !state.user || !confirm(t("confirm_delete_subject"))) return;
+      const { error } = await sb.from("subjects").delete().eq("id", id).eq("user_id", state.user.id);
+      if (!error) {
+        state.subjects = state.subjects.filter(s => s.id !== id);
+        if (state.taskFilter === id) state.taskFilter = "all";
+        if (state.noteFilter === id) state.noteFilter = "all";
+        renderAll();
+      }
+    };
+
+    function scheduleNoteSave() {
+      if (!sb || !state.user) return;
+      const uid = state.user.id;
+      const note = state.notes.find(n => n.id === state.activeNoteId);
+      if (!note) return;
+      saveNoteImagesLocal(note.id, note.images || []);
+      document.getElementById("noteSavedStatus").textContent = t("saving_status");
+      clearTimeout(noteSaveTimer);
+      noteSaveTimer = setTimeout(async () => {
+        const { error } = await sb.from("notes").update({ title: note.title, content: note.content, updated_at: new Date().toISOString() }).eq("id", note.id).eq("user_id", uid);
+        document.getElementById("noteSavedStatus").textContent = error ? "⚠️ Error" : t("saved_status");
+      }, 500);
+    }
+
+    // Auth Events
+    document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+    document.getElementById("tabRegister").onclick = () => setAuthMode("register");
+    document.getElementById("backToLoginBtn").onclick = () => setAuthMode("login");
+    document.getElementById("togglePwBtn").onclick = () => { const inp = document.getElementById("authPassword"); inp.type = inp.type === "password" ? "text" : "password"; };
+
+    document.getElementById("authForm").onsubmit = async (e) => {
+      e.preventDefault(); clearAuthMsg();
+      if (!sb) return showAuthMsg(t("sb_missing"));
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const btn = document.getElementById("authSubmitBtn");
+      if (state.authMode === "register") {
+        const username = document.getElementById("authUsername").value.trim();
+        const firstName = document.getElementById("authFirstName").value.trim();
+        const lastName = document.getElementById("authLastName").value.trim();
+        if (!username || !firstName || !lastName) return showAuthMsg("Username, First Name, and Last Name are required.");
+        if (!isStrongPassword(password)) return showAuthMsg(t("pw_hint"));
+        btn.disabled = true; btn.classList.add("btn-shimmer");
+        const { data, error } = await sb.auth.signUp({
+          email, password,
+          options: { data: { username, first_name: firstName, last_name: lastName, lang: state.lang } }
+        });
+        btn.disabled = false; btn.classList.remove("btn-shimmer");
+        if (error) {
+          const msg = (error.message || "").toLowerCase();
+          if (msg.includes("already") || msg.includes("registered") || msg.includes("exists")) {
+            return showAuthMsg(t("auth_email_exists"), "error", "login");
+          }
+          return showAuthMsg(error.message);
+        }
+        if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+          return showAuthMsg(t("auth_email_exists"), "error", "login");
+        }
+        document.getElementById("authForm").style.display = "none";
+        document.getElementById("verifyBox").style.display = "flex";
+        document.getElementById("verifyDesc").textContent = state.lang === "id"
+          ? `Link verifikasi sudah dikirim ke ${email}.`
+          : `Verification link sent to ${email}.`;
+      } else {
+        btn.disabled = true; btn.classList.add("btn-shimmer");
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        btn.disabled = false; btn.classList.remove("btn-shimmer");
+        if (error) {
+          const msg = (error.message || "").toLowerCase();
+          if (msg.includes("invalid login credentials") || msg.includes("email not confirmed") || msg.includes("not found")) {
+            return showAuthMsg(t("auth_email_not_found"), "error", "register");
+          }
+          return showAuthMsg(error.message);
+        }
+      }
+    };
+
+    document.getElementById("logoutBtn").onclick = async () => { if (sb) await sb.auth.signOut(); setAuthenticatedUI(null); };
+    document.getElementById("profileTrigger").onclick = (e) => { e.stopPropagation(); document.getElementById("profilePopover").classList.toggle("open"); };
+    document.addEventListener("click", (e) => { if (!document.getElementById("profileWrap").contains(e.target)) document.getElementById("profilePopover").classList.remove("open"); });
+    document.getElementById("openEditProfileBtn").onclick = () => { document.getElementById("profilePopover").classList.remove("open"); populateEditProfileForm(); switchView("profile"); };
+
+    document.getElementById("chooseAvatarBtn").onclick = () => document.getElementById("avatarFileInput").click();
+    document.getElementById("removeAvatarBtn").onclick = () => { state.draftAvatar = ""; renderAvatarInto(document.getElementById("editAvatarPreview"), ""); };
+    document.getElementById("avatarFileInput").onchange = (e) => {
+      const file = e.target.files?.[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas"); canvas.width = 256; canvas.height = 256;
+          const m = Math.min(img.width, img.height);
+          canvas.getContext("2d").drawImage(img, (img.width-m)/2, (img.height-m)/2, m, m, 0, 0, 256, 256);
+          state.draftAvatar = canvas.toDataURL("image/jpeg", 0.8);
+          renderAvatarInto(document.getElementById("editAvatarPreview"), state.draftAvatar);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    document.getElementById("saveProfileBtn").onclick = async () => {
+      if (!sb || !state.user) return;
+      const username = document.getElementById("editUsername").value.trim();
+      const first_name = document.getElementById("editFirstName").value.trim();
+      const last_name = document.getElementById("editLastName").value.trim();
+      const { data, error } = await sb.from("profiles").update({ username, first_name, last_name, avatar_url: state.draftAvatar }).eq("id", state.user.id).select().single();
+      const msg = document.getElementById("profileMsg");
+      if (error) { msg.textContent = error.message; msg.className = "auth-msg error"; shakeEl(msg); return; }
+      state.profile = data; renderProfileUI(); msg.textContent = t("profile_saved"); msg.className = "auth-msg success";
+      showToast("✅ Profil tersimpan");
+    };
+
+    document.querySelectorAll(".nav-btn").forEach(btn => { btn.onclick = () => switchView(btn.dataset.view); });
+    document.querySelectorAll("[data-theme-btn]").forEach(btn => { btn.onclick = () => { state.theme = btn.dataset.themeBtn; localStorage.setItem("sg_theme", state.theme); applyTheme(); }; });
+    document.querySelectorAll("[data-lang]").forEach(btn => {
+      btn.onclick = () => { state.lang = btn.dataset.lang; localStorage.setItem("sg_lang", state.lang); applyTranslations(); if (state.user) renderProfileUI(); updateTimerUI(); renderAll(); };
+    });
+
+    document.getElementById("calPrevBtn").onclick = () => { state.calMonth = new Date(state.calMonth.getFullYear(), state.calMonth.getMonth() - 1, 1); renderCalendar(); };
+    document.getElementById("calNextBtn").onclick = () => { state.calMonth = new Date(state.calMonth.getFullYear(), state.calMonth.getMonth() + 1, 1); renderCalendar(); };
+
+    document.getElementById("quickAddTaskBtn").onclick = () => { document.getElementById("taskDue").value = offsetDate(1); openModal("taskModal"); };
+    document.getElementById("addTaskBtn").onclick = () => { document.getElementById("taskDue").value = offsetDate(1); openModal("taskModal"); };
+    document.getElementById("addNoteBtn").onclick = () => openModal("noteModal");
+    document.getElementById("noteSearch").oninput = renderNotes;
+    document.getElementById("backToNotesBtn").onclick = () => { state.activeNoteId = null; renderAll(); };
+    document.getElementById("deleteActiveNoteBtn").onclick = () => { if (state.activeNoteId) deleteNote(state.activeNoteId); };
+    document.getElementById("editorTitle").oninput = (e) => { const n = state.notes.find(x => x.id === state.activeNoteId); if (n) { n.title = e.target.value; scheduleNoteSave(); } };
+    document.getElementById("editorBody").oninput = (e) => { const n = state.notes.find(x => x.id === state.activeNoteId); if (n) { n.content = e.target.value; scheduleNoteSave(); } };
+
+    document.getElementById("saveTaskBtn").onclick = async () => {
+      if (!sb || !state.user) return;
+      const title = document.getElementById("taskTitle").value.trim();
+      const subject_id = document.getElementById("taskSubject").value || null;
+      const type = document.getElementById("taskType").value;
+      const due_date = document.getElementById("taskDue").value || offsetDate(1);
+      if (!title) return;
+      const { data, error } = await sb.from("tasks").insert([{ user_id: state.user.id, subject_id, title, type, due_date, done: false, breakdown: [false, false, false] }]).select().single();
+      if (!error && data) { state.tasks.push(data); document.getElementById("taskTitle").value = ""; closeModal("taskModal"); renderAll(); showToast("📝 Tugas tersimpan"); }
+    };
+
+    document.getElementById("createNoteBtn").onclick = async () => {
+      if (!sb || !state.user) return;
+      const title = document.getElementById("noteTitle").value.trim();
+      const subject_id = document.getElementById("noteSubject").value || null;
+      if (!title) return;
+      const { data, error } = await sb.from("notes").insert([{ user_id: state.user.id, subject_id, title, content: "", updated_at: new Date().toISOString() }]).select().single();
+      if (!error && data) { state.notes.unshift({ ...data, images: [] }); document.getElementById("noteTitle").value = ""; closeModal("noteModal"); state.activeNoteId = data.id; renderAll(); showToast("📚 Catatan dibuat"); }
+    };
+
+    document.getElementById("saveSubjectBtn").onclick = async () => {
+      if (!sb || !state.user) return;
+      const name = document.getElementById("subjectName").value.trim();
+      const editId = document.getElementById("editSubjectId").value;
+      if (!name) return;
+      if (editId) {
+        const { data, error } = await sb.from("subjects").update({ name, color: state.selectedColor }).eq("id", editId).eq("user_id", state.user.id).select().single();
+        if (!error && data) { const i = state.subjects.findIndex(s => s.id === editId); if (i !== -1) state.subjects[i] = data; }
+      } else {
+        const { data, error } = await sb.from("subjects").insert([{ user_id: state.user.id, name, color: state.selectedColor }]).select().single();
+        if (!error && data) state.subjects.push(data);
+      }
+      closeModal("subjectModal"); renderAll(); showToast("🏷️ Mapel tersimpan");
+    };
+
+    // Init
+    applyTheme();
+    applyTranslations();
+    placeCalendarCard();
+    updateTimerUI();
+    renderScheduleDayBar();
+    renderSchedule();
+    renderDecks();
+    renderCalendar();
+
+    const cleanUrl = normalizeSupabaseUrl("https://cugzqjjbwjjpyooipkdu.supabase.co");
+    const cleanKey = String("sb_publishable_dl39dkkcHhE6wlq-GS6DvQ_1i61xc4N").trim();
+    try {
+      if (window.supabase && cleanUrl.startsWith("https://") && !cleanUrl.includes("GANTI_") && !cleanKey.includes("GANTI_")) {
+        sb = window.supabase.createClient(cleanUrl, cleanKey);
+        sb.auth.onAuthStateChange((_event, session) => setAuthenticatedUI(session));
+        sb.auth.getSession().then(({ data: { session } }) => setAuthenticatedUI(session));
+      } else {
+        showAuthMsg(t("sb_missing"), "error");
+      }
+    } catch (err) {
+      showAuthMsg("Supabase init error: " + (err?.message || err), "error");
+    }
+  </script>
+</body>
+</html>
