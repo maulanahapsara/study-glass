@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-theme="dark" data-theme-pack="default" data-plan="free">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -82,6 +82,135 @@
       --success: #16a34a;
       --info: #0284c7;
     }
+
+    /* Seasonal Theme Pack: Avengers Doomsday (Latverian Emerald & Sovereign Gold) */
+    [data-theme-pack="doomsday"][data-theme="dark"] {
+      --bg-base: #040907;
+      --bg-grad-1: #0b241c;
+      --bg-grad-2: #040807;
+      --blob-1: rgba(16, 185, 129, 0.38);
+      --blob-2: rgba(212, 175, 55, 0.26);
+      --blob-3: rgba(45, 212, 191, 0.22);
+
+      --glass-bg: rgba(7, 22, 18, 0.68);
+      --glass-bg-elevated: rgba(13, 35, 29, 0.78);
+      --glass-bg-hover: rgba(212, 175, 55, 0.14);
+      --glass-border: rgba(212, 175, 55, 0.34);
+      --glass-highlight: inset 0 1px 0 rgba(253, 224, 71, 0.24), inset 0 0 26px rgba(16, 185, 129, 0.10);
+      --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.68);
+
+      --input-bg: rgba(4, 14, 11, 0.82);
+      --breakdown-bg: rgba(0, 0, 0, 0.40);
+      --backdrop-bg: rgba(2, 8, 6, 0.76);
+
+      --text-main: #ecfdf5;
+      --text-muted: rgba(167, 243, 208, 0.74);
+      --text-placeholder: rgba(167, 243, 208, 0.38);
+
+      --accent: #10b981;
+      --accent-2: #34d399;
+      --accent-deep: #047857;
+      --accent-glow: rgba(16, 185, 129, 0.44);
+      --accent-soft: rgba(16, 185, 129, 0.20);
+      --accent-border: rgba(212, 175, 55, 0.56);
+      --accent-text: #fde68a;
+    }
+
+    [data-theme-pack="doomsday"][data-theme="light"] {
+      --bg-base: #eefaf4;
+      --bg-grad-1: #d1fae5;
+      --bg-grad-2: #f7fdf9;
+      --blob-1: rgba(16, 185, 129, 0.28);
+      --blob-2: rgba(202, 138, 4, 0.22);
+      --blob-3: rgba(167, 243, 208, 0.78);
+
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-bg-elevated: rgba(255, 255, 255, 0.86);
+      --glass-bg-hover: rgba(16, 185, 129, 0.12);
+      --glass-border: rgba(180, 140, 30, 0.38);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 0 26px rgba(16, 185, 129, 0.14);
+      --glass-shadow: 0 24px 60px rgba(4, 120, 87, 0.15), 0 8px 24px rgba(15, 23, 42, 0.06);
+
+      --input-bg: rgba(255, 255, 255, 0.94);
+      --breakdown-bg: rgba(6, 78, 59, 0.05);
+      --backdrop-bg: rgba(6, 78, 59, 0.34);
+
+      --text-main: #06281e;
+      --text-muted: rgba(6, 78, 59, 0.74);
+      --text-placeholder: rgba(6, 78, 59, 0.44);
+
+      --accent: #059669;
+      --accent-2: #10b981;
+      --accent-deep: #065f46;
+      --accent-glow: rgba(5, 150, 105, 0.30);
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --accent-border: rgba(180, 140, 30, 0.50);
+      --accent-text: #92400e;
+    }
+
+    [data-theme-pack="doomsday"] .auth-tab.active {
+      background: linear-gradient(135deg, #10b981, #d4af37);
+      color: #04130e;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    [data-theme-pack="doomsday"] .brand-icon {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.28), rgba(6, 24, 19, 0.85));
+      border: 1px solid rgba(212, 175, 55, 0.52);
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.28), inset 0 1px 0 rgba(253, 224, 71, 0.35);
+    }
+
+    [data-theme-pack="doomsday"] .auth-orb-1 {
+      background: radial-gradient(circle at 30% 30%, #fde68a 0%, #10b981 55%, rgba(4, 120, 87, 0.25) 100%);
+      box-shadow: inset -18px -22px 44px rgba(4, 120, 87, 0.36), inset 14px 16px 32px rgba(253, 224, 71, 0.45), 0 26px 60px rgba(16, 185, 129, 0.28);
+    }
+    [data-theme-pack="doomsday"] .auth-orb-2 {
+      background: radial-gradient(circle at 35% 30%, #a7f3d0 0%, #059669 58%, rgba(6, 78, 59, 0.24) 100%);
+    }
+    [data-theme-pack="doomsday"] .auth-orb-3 {
+      background: radial-gradient(circle at 30% 30%, #fef08a 0%, #d4af37 65%, rgba(16, 185, 129, 0.24) 100%);
+    }
+
+    [data-theme-pack="doomsday"] .auth-card .brand-text h1,
+    [data-theme-pack="doomsday"] .main h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0.35px;
+    }
+
+    .doomsday-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(212, 175, 55, 0.20));
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      color: var(--accent-text);
+    }
+    [data-theme-pack="doomsday"] .doomsday-banner { display: flex; }
+
+    .doomsday-hud {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: linear-gradient(120deg, rgba(16, 185, 129, 0.16), rgba(212, 175, 55, 0.18));
+      border: 1px solid rgba(212, 175, 55, 0.46);
+      box-shadow: inset 0 1px 0 rgba(253, 224, 71, 0.25), 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+    [data-plan="pro"][data-theme-pack="doomsday"] .doomsday-hud { display: flex; }
+    [data-plan="pro"][data-theme-pack="doomsday"] .topbar,
+    [data-plan="pro"][data-theme-pack="doomsday"] .sidebar {
+      border-color: rgba(212, 175, 55, 0.44);
+      box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(253, 224, 71, 0.28), 0 0 0 1px rgba(16, 185, 129, 0.16);
+    }
+    .pill-btn.locked { opacity: 0.55; cursor: not-allowed; }
 
     :root {
       --radius: 22px;
@@ -750,7 +879,19 @@
             <button type="button" class="pill-btn active" data-lang="id">ID</button>
             <button type="button" class="pill-btn" data-lang="en">EN</button>
           </div>
+          <div class="pill-toggle" title="Seasonal UI Preview">
+            <button type="button" class="pill-btn active" data-theme-pack="default">Glass</button>
+            <button type="button" class="pill-btn" data-theme-pack="doomsday">Doomsday</button>
+          </div>
         </div>
+      </div>
+
+      <div class="doomsday-banner" id="doomsdayBanner">
+        <span>⚔️ DOOMSDAY PROTOCOL</span>
+        <span style="opacity:0.88;">Latverian Emerald &amp; Sovereign Gold</span>
+      </div>
+      <div class="hint-text" style="padding:8px 12px; border-radius:12px; background:var(--breakdown-bg); border:1px dashed var(--accent-border);">
+        <strong>Plan Pro Exclusive:</strong> Efek Doomsday di login hanya preview. Setelah login, UI Doomsday hanya terbuka untuk akun <strong>Plan Pro</strong>; akun <strong>Free</strong> otomatis kembali ke Liquid Glass standar.
       </div>
 
       <div class="auth-tabs">
@@ -868,6 +1009,10 @@
             <button type="button" class="pill-btn active" data-theme-btn="dark">🌙</button>
             <button type="button" class="pill-btn" data-theme-btn="light">☀️</button>
           </div>
+          <div class="pill-toggle" title="Seasonal UI (Pro only after login)">
+            <button type="button" class="pill-btn active" data-theme-pack="default">Glass</button>
+            <button type="button" class="pill-btn" data-theme-pack="doomsday" id="appDoomsdayBtn">Doomsday 🔒</button>
+          </div>
           <div class="pill-toggle">
             <button type="button" class="pill-btn active" data-lang="id">ID</button>
             <button type="button" class="pill-btn" data-lang="en">EN</button>
@@ -875,6 +1020,14 @@
           <button type="button" class="btn btn-primary btn-sm" id="quickAddTaskBtn">+ <span data-i18n="btn_add_task">Tambah Tugas</span></button>
         </div>
       </header>
+
+      <div class="doomsday-hud" id="doomsdayHud">
+        <div>
+          <div style="font-size:12px; font-weight:800; letter-spacing:0.06em; color:var(--accent-text);">⚔️ DOOMSDAY COMMAND HUD — PRO SEASONAL</div>
+          <div class="hint-text" style="margin-top:2px;">Latverian Emerald &amp; Sovereign Gold aktif di workspace kamu.</div>
+        </div>
+        <span class="plan-badge pro">PRO</span>
+      </div>
 
       <!-- Dashboard -->
       <section class="view active" id="view-dashboard">
@@ -1619,6 +1772,7 @@
 
     let state = {
       theme: localStorage.getItem("sg_theme") || "dark",
+      themePack: localStorage.getItem("sg_theme_pack") || "default",
       lang: localStorage.getItem("sg_lang") || "id",
       authMode: "login",
       user: null, profile: null, draftAvatar: "",
@@ -1655,9 +1809,24 @@
       openModal("upgradeModal");
     }
 
+    function effectiveThemePack() {
+      if (!state.user) return state.themePack;
+      return getActivePlan() === "pro" ? state.themePack : "default";
+    }
+
     function applyTheme() {
+      const pack = effectiveThemePack();
+      const isPro = state.user ? getActivePlan() === "pro" : true;
       document.documentElement.setAttribute("data-theme", state.theme);
+      document.documentElement.setAttribute("data-theme-pack", pack);
+      document.documentElement.setAttribute("data-plan", state.user ? getActivePlan() : "free");
       document.querySelectorAll("[data-theme-btn]").forEach(btn => btn.classList.toggle("active", btn.dataset.themeBtn === state.theme));
+      document.querySelectorAll("[data-theme-pack]").forEach(btn => btn.classList.toggle("active", btn.dataset.themePack === pack));
+      const ddBtn = document.getElementById("appDoomsdayBtn");
+      if (ddBtn) {
+        ddBtn.textContent = isPro ? "Doomsday" : "Doomsday 🔒";
+        ddBtn.classList.toggle("locked", !isPro);
+      }
     }
 
     function applyTranslations() {
@@ -1710,6 +1879,7 @@
         if (el) el.disabled = !canEdit;
       });
       document.getElementById("profilePlanLockHint").textContent = canEdit ? t("avatar_hint") : t("profile_locked_hint");
+      applyTheme();
     }
 
     function renderProfileUI() {
@@ -3010,6 +3180,19 @@
 
     document.querySelectorAll(".nav-btn").forEach(btn => { btn.onclick = () => switchView(btn.dataset.view); });
     document.querySelectorAll("[data-theme-btn]").forEach(btn => { btn.onclick = () => { state.theme = btn.dataset.themeBtn; localStorage.setItem("sg_theme", state.theme); applyTheme(); }; });
+        document.querySelectorAll("[data-theme-pack]").forEach(btn => {
+      btn.onclick = () => {
+        const chosen = btn.dataset.themePack;
+        if (state.user && chosen === "doomsday" && getActivePlan() !== "pro") {
+          openUpgradeModal(state.lang === "id" ? "UI Seasonal Doomsday setelah login khusus Plan Pro." : "Post-login Doomsday Seasonal UI is Pro-only.");
+          return;
+        }
+        state.themePack = chosen;
+        localStorage.setItem("sg_theme_pack", chosen);
+        applyTheme();
+        showToast(chosen === "doomsday" ? "⚔️ Doomsday theme aktif" : "✨ Liquid Glass theme aktif");
+      };
+    });
     document.querySelectorAll("[data-lang]").forEach(btn => {
       btn.onclick = () => { state.lang = btn.dataset.lang; localStorage.setItem("sg_lang", state.lang); applyTranslations(); if (state.user) renderProfileUI(); updateTimerUI(); renderAll(); };
     });
