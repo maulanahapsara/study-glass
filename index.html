@@ -83,7 +83,6 @@
       --info: #0284c7;
     }
 
-    /* Seasonal Theme Pack: Avengers Doomsday (Latverian Emerald & Sovereign Gold) */
     [data-theme-pack="doomsday"][data-theme="dark"] {
       --bg-base: #040907;
       --bg-grad-1: #0b241c;
@@ -212,6 +211,93 @@
     }
     .pill-btn.locked { opacity: 0.55; cursor: not-allowed; }
 
+    .glass, .item-card, .sched-row, .cal-day {
+      --spot-x: 50%;
+      --spot-y: 50%;
+      --spot-opacity: 0;
+    }
+    .glass::after, .item-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: var(--spot-opacity);
+      transition: opacity 0.25s ease;
+      background: radial-gradient(
+        420px circle at var(--spot-x) var(--spot-y),
+        rgba(255, 255, 255, 0.14),
+        rgba(251, 146, 60, 0.08) 38%,
+        transparent 70%
+      );
+      z-index: 0;
+    }
+    [data-theme-pack="doomsday"] .glass::after,
+    [data-theme-pack="doomsday"] .item-card::after {
+      background: radial-gradient(
+        440px circle at var(--spot-x) var(--spot-y),
+        rgba(253, 224, 71, 0.16),
+        rgba(16, 185, 129, 0.10) 40%,
+        transparent 72%
+      );
+    }
+    .glass > *, .item-card > * { position: relative; z-index: 1; }
+    .glass, .item-card { position: relative; overflow: hidden; }
+    .sidebar, .sidebar.glass, .profile-wrap, .profile-popover { overflow: visible !important; }
+    .glass::after, .item-card::after { z-index: 0; }
+
+    .legal-check-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--breakdown-bg);
+      border: 1px solid var(--glass-border);
+      font-size: 12px;
+    }
+    .legal-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .legal-check-row input[type="checkbox"] {
+      margin-top: 2px;
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+    .legal-link {
+      color: var(--accent-text);
+      font-weight: 700;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      font-size: inherit;
+    }
+    .legal-doc-body {
+      max-height: 62vh;
+      overflow-y: auto;
+      padding-right: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+    .legal-doc-body h4 {
+      color: var(--text-main);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
     :root {
       --radius: 22px;
       --radius-sm: 13px;
@@ -258,7 +344,6 @@
       transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.3s var(--ease-spring), transform 0.22s var(--ease-snap);
     }
 
-    /* Plan Badges */
     .plan-badge {
       display: inline-flex; align-items: center; gap: 5px;
       padding: 3px 9px; border-radius: 999px; font-size: 10px;
@@ -275,7 +360,6 @@
       color: var(--accent-text);
     }
 
-    /* Auth Screen */
     .auth-screen { min-height: 100vh; display: grid; place-items: center; padding: 24px; position: relative; z-index: 1; overflow: hidden; }
     .auth-orbs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
     .auth-orb {
@@ -383,7 +467,6 @@
     }
     .hint-text { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
 
-    /* App Layout */
     .app {
       display: none; grid-template-columns: 270px 1fr; min-height: 100vh;
       gap: 20px; padding: 20px; max-width: 1440px; margin: 0 auto;
@@ -394,9 +477,9 @@
     .sidebar {
       padding: 22px 16px; display: flex; flex-direction: column; gap: 18px;
       height: calc(100vh - 40px); position: sticky; top: 20px;
+      z-index: 40; overflow: visible !important;
     }
 
-    /* Profile Header & Popover */
     .profile-wrap { position: relative; }
     .profile-trigger {
       display: flex; align-items: center; gap: 12px; padding: 8px;
@@ -437,17 +520,27 @@
     .brand-text h1 { font-size: 15px; font-weight: 700; letter-spacing: -0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-text span { font-size: 11px; color: var(--text-muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+    .profile-wrap { position: relative; z-index: 80; }
     .profile-popover {
-      position: absolute; top: calc(100% + 10px); left: 0; width: 256px;
-      padding: 18px; z-index: 60; display: none; flex-direction: column; gap: 10px;
-      background: var(--glass-bg-elevated);
-      backdrop-filter: blur(26px) saturate(180%);
-      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      position: absolute; top: calc(100% + 10px); left: 0; width: 268px;
+      padding: 18px; z-index: 120; display: none; flex-direction: column; gap: 10px;
+      background: rgba(20, 22, 26, 0.96);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
       border: 1px solid var(--glass-border);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), var(--glass-highlight);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), var(--glass-highlight);
       border-radius: 18px;
+      isolation: isolate;
     }
-    .profile-popover.open { display: flex; animation: popoverIn 0.24s var(--ease-spring) both; }
+    [data-theme="light"] .profile-popover {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 24px 54px rgba(15, 23, 42, 0.22), var(--glass-highlight);
+    }
+    [data-theme-pack="doomsday"][data-theme="dark"] .profile-popover {
+      background: rgba(7, 24, 19, 0.97);
+      border-color: rgba(212, 175, 55, 0.52);
+    }
+    .profile-popover.open { display: flex; z-index: 200; pointer-events: auto; animation: popoverIn 0.24s var(--ease-spring) both; }
     @keyframes popoverIn {
       from { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.96); }
       to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
@@ -478,7 +571,7 @@
       display: flex; flex-direction: column; gap: 8px;
     }
 
-    .main { display: flex; flex-direction: column; gap: 20px; }
+    .main { display: flex; flex-direction: column; gap: 20px; position: relative; z-index: 1; }
 
     .topbar {
       display: flex; justify-content: space-between; align-items: center;
@@ -632,7 +725,6 @@
     }
     .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 
-    /* Flashcard 3D Stage */
     .fc-perspective { perspective: 1200px; }
     .fc-card {
       position: relative; min-height: 230px; width: 100%;
@@ -653,7 +745,6 @@
     }
     .fc-face.back { transform: rotateY(180deg); border-color: var(--accent-border); }
 
-    /* Schedule Slot Row */
     .sched-row {
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
       padding: 14px 16px; border-radius: var(--radius-sm);
@@ -670,11 +761,9 @@
     .sched-subj { font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
     .sched-time { font-size: 12px; color: var(--text-muted); }
 
-    /* Profile Edit Page */
     .profile-edit-layout { display: flex; flex-direction: column; gap: 20px; max-width: 620px; }
     .avatar-upload-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 
-    /* MacBook Notes-style Editor + Paste Images */
     .note-editor-container { display: flex; flex-direction: column; min-height: 62vh; padding: 28px 32px; gap: 16px; }
     .note-editor-toolbar {
       display: flex; justify-content: space-between; align-items: center;
@@ -704,7 +793,13 @@
       cursor: pointer; font-size: 12px; font-weight: 700;
     }
 
-    /* Real Countdown Timer with Ring Pulse */
+    .file-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 12px; border-radius: 12px;
+      background: var(--glass-bg-elevated); border: 1px solid var(--glass-border);
+      font-size: 12px; color: var(--text-main);
+    }
+
     .timer-box { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 34px 20px; gap: 20px; }
     .timer-inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-width: 390px; }
     .timer-ring-wrap {
@@ -734,7 +829,6 @@
     .timer-display { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
     .timer-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
-    /* Calendar */
     .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
     .cal-dow { text-align: center; font-size: 11px; font-weight: 700; color: var(--text-muted); padding: 6px 0; }
@@ -757,7 +851,6 @@
     .cal-pill-exam { background: var(--danger-bg); color: var(--danger-text); }
     .cal-pill-event { background: rgba(56, 189, 248, 0.2); color: var(--info); }
 
-    /* Swatches & Modal */
     .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
     .swatch { width: 26px; height: 26px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: transform 0.2s var(--ease-spring); }
     .swatch.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--glass-bg-elevated); transform: scale(1.18); }
@@ -783,7 +876,6 @@
       font-size: 12.5px; line-height: 1.75; display: flex; flex-direction: column; gap: 6px;
     }
 
-    /* Toast */
     .sg-toast {
       position: fixed; right: 22px; bottom: 22px; z-index: 200;
       padding: 12px 16px; border-radius: 14px;
@@ -850,15 +942,11 @@
                   <stop offset="100%" stop-color="#f97316"/>
                 </linearGradient>
               </defs>
-              <!-- Open Book Cover -->
               <path d="M9 28C9 25.5 11.2 23.8 13.7 24.4L32 29L50.3 24.4C52.8 23.8 55 25.5 55 28V49.5C55 51.3 53.6 52.8 51.8 53L32 55.5L12.2 53C10.4 52.8 9 51.3 9 49.5V28Z" fill="url(#sgBookOrange)"/>
-              <!-- Open Book Pages -->
               <path d="M13 28.5C13 27.1 14.3 26.1 15.6 26.5L32 30.8V51.2L14.8 48.8C13.8 48.6 13 47.7 13 46.6V28.5Z" fill="url(#sgPageGlass)"/>
               <path d="M51 28.5C51 27.1 49.7 26.1 48.4 26.5L32 30.8V51.2L49.2 48.8C50.2 48.6 51 47.7 51 46.6V28.5Z" fill="url(#sgPageGlass)" fill-opacity="0.92"/>
               <path d="M32 30.8V51.2" stroke="#fb923c" stroke-width="1.6" stroke-linecap="round"/>
-              <!-- Glass Sparkle on Book -->
               <path d="M23.5 34.5L24.7 37.8L28 39L24.7 40.2L23.5 43.5L22.3 40.2L19 39L22.3 37.8L23.5 34.5Z" fill="#f97316" fill-opacity="0.85"/>
-              <!-- Floating Graduation Cap -->
               <path d="M32 9L50 17.5L32 26L14 17.5L32 9Z" fill="url(#sgCapTop)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1"/>
               <path d="M22 21.5V26.2C22 28.5 26.5 30.5 32 30.5C37.5 30.5 42 28.5 42 26.2V21.5L32 26.2L22 21.5Z" fill="#ea580c" fill-opacity="0.9"/>
               <path d="M46.5 19.2V27.5" stroke="#fb923c" stroke-width="2" stroke-linecap="round"/>
@@ -936,6 +1024,19 @@
           </span>
         </div>
 
+        <div id="registerLegalFields" style="display:none; flex-direction:column; gap:8px;">
+          <div class="legal-check-box">
+            <label class="legal-check-row">
+              <input type="checkbox" id="agreeTermsCheck" />
+              <span>Saya menyetujui <button type="button" class="legal-link" onclick="openLegalModal('terms')">Terms &amp; Conditions</button> (19 poin).</span>
+            </label>
+            <label class="legal-check-row">
+              <input type="checkbox" id="agreePrivacyCheck" />
+              <span>Saya menyetujui <button type="button" class="legal-link" onclick="openLegalModal('privacy')">Privacy Policy</button> (20 poin).</span>
+            </label>
+          </div>
+        </div>
+
         <button type="submit" class="btn btn-primary" id="authSubmitBtn" data-i18n="auth_tab_login">Masuk</button>
       </form>
 
@@ -963,7 +1064,7 @@
           </div>
         </div>
 
-        <div class="profile-popover" id="profilePopover">
+        <div class="profile-popover" id="profilePopover" onclick="event.stopPropagation();">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <div class="popover-username" id="popoverUsername">-</div>
             <span class="plan-badge free" id="popoverPlanBadge">FREE</span>
@@ -972,8 +1073,8 @@
           <div class="popover-email" id="popoverEmail">-</div>
           <div class="hint-text" id="popoverPlanExpiry"></div>
           <div class="popover-divider"></div>
-          <button type="button" class="btn btn-primary btn-sm" id="openEditProfileBtn" style="width:100%;" data-i18n="btn_edit_profile">Edit Profil</button>
-          <button type="button" class="btn btn-pro btn-sm" id="popoverUpgradeBtn" style="width:100%;" data-i18n="btn_upgrade_pro">Upgrade ke Pro</button>
+          <button type="button" class="btn btn-primary btn-sm" id="openEditProfileBtn" style="width:100%; position:relative; z-index:2;" data-i18n="btn_edit_profile">Edit Profil</button>
+          <button type="button" class="btn btn-pro btn-sm" id="popoverUpgradeBtn" style="width:100%; position:relative; z-index:2;" data-i18n="btn_upgrade_pro">Upgrade ke Pro</button>
         </div>
       </div>
 
@@ -1142,6 +1243,7 @@
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="btn btn-sm" onclick="openSubjectModal()">+ <span data-i18n="btn_add_subject">Tambah Mata Pelajaran</span></button>
+              <button type="button" class="btn btn-sm" id="openAiNoteModalBtn">✨ AI Buat Catatan</button>
               <button type="button" class="btn btn-primary btn-sm" id="addNoteBtn">+ <span data-i18n="btn_add_note">Tambah Catatan</span></button>
             </div>
           </div>
@@ -1311,8 +1413,8 @@
       </div>
       <p class="hint-text" id="upgradeReasonText" style="font-size:13px;"></p>
       <div class="compare-box">
-        <div><strong>FREE:</strong> 7 mapel • 2 catatan/mapel • 10 flashcards • 5 event manual • profil terkunci</div>
-        <div><strong>PRO:</strong> Unlimited mapel, catatan, flashcards & event • bebas ubah nama, username & foto profil</div>
+        <div><strong>FREE:</strong> 5 mapel • 5 catatan total • 5 flashcards • 5 event manual • profil terkunci</div>
+        <div><strong>PRO:</strong> Unlimited mapel, catatan, flashcards &amp; event • bebas ubah nama, username &amp; foto profil</div>
       </div>
       <div class="form-group" style="margin-top:4px;">
         <label data-i18n="label_redeem_code">Sudah punya kode voucher? Tukarkan di sini:</label>
@@ -1366,7 +1468,7 @@
         <select id="aiSourceMode" class="select">
           <option value="manual">Ketik / Paste Teks Manual</option>
           <option value="note">Ambil dari Catatan yang Sudah Ada</option>
-          <option value="file">Upload File (PDF, PNG, JPG)</option>
+          <option value="file">Upload File (PDF, PNG, JPG, TXT, MD)</option>
         </select>
       </div>
 
@@ -1376,8 +1478,9 @@
       </div>
 
       <div class="form-group" id="aiFileWrap" style="display:none;">
-        <label>File PDF / PNG / JPG (maks ~6MB)</label>
-        <input type="file" id="aiFileInput" class="input" accept=".pdf,image/png,image/jpeg" />
+        <label>File PDF / PNG / JPG / TXT / MD (maks 10MB)</label>
+        <input type="file" id="aiFileInput" class="input" accept=".pdf,.txt,.md,image/png,image/jpeg,text/plain,text/markdown" />
+        <div id="aiFilePreview" class="hint-text"></div>
       </div>
 
       <div class="form-group">
@@ -1388,9 +1491,10 @@
       <div class="form-group">
         <label>Jumlah Flashcards</label>
         <select id="aiCardCount" class="select">
-          <option value="6">6 kartu</option>
-          <option value="10" selected>10 kartu</option>
-          <option value="15">15 kartu</option>
+          <option value="5" selected>5 kartu (Free max)</option>
+          <option value="10">10 kartu (Pro)</option>
+          <option value="20">20 kartu (Pro)</option>
+          <option value="30">30 kartu (Pro max)</option>
         </select>
       </div>
 
@@ -1568,6 +1672,61 @@
     </div>
   </div>
 
+  <!-- AI Note Generator Modal (Menu Catatan - dengan Upload File seperti Flashcard) -->
+  <div class="modal-backdrop" id="aiNoteModal">
+    <div class="modal glass" style="max-width:540px;">
+      <h3>✨ AI Buat Catatan</h3>
+      <div class="form-group">
+        <label data-i18n="label_subject">Mata Pelajaran</label>
+        <select id="aiNoteSubjectSelect" class="select"></select>
+      </div>
+      <div class="form-group">
+        <label>Sumber Materi</label>
+        <select id="aiNoteSourceMode" class="select">
+          <option value="topic">Topik / Judul Saja</option>
+          <option value="file">Upload File (PDF, PNG, JPG, TXT, MD)</option>
+          <option value="note">Ambil dari Catatan yang Sudah Ada</option>
+        </select>
+      </div>
+      <div class="form-group" id="aiNotePickerWrap" style="display:none;">
+        <label>Pilih Catatan</label>
+        <select id="aiNoteSelect" class="select"></select>
+      </div>
+      <div class="form-group" id="aiNoteFileWrap" style="display:none;">
+        <label>File PDF / PNG / JPG / TXT / MD (maks 10MB)</label>
+        <input type="file" id="aiNoteFileInput" class="input" accept=".pdf,.txt,.md,image/png,image/jpeg,text/plain,text/markdown" />
+        <div id="aiNoteFilePreview" class="hint-text"></div>
+      </div>
+      <div class="form-group">
+        <label>Judul / Tema / Materi</label>
+        <input type="text" id="aiNoteTopicInput" class="input" placeholder="Contoh: Hukum Newton & Contoh Soal" />
+      </div>
+      <div class="form-group">
+        <label>Instruksi / Poin Tambahan (opsional)</label>
+        <textarea id="aiNotePromptInput" class="textarea" rows="4" placeholder="Ringkas poin penting, rumus, dan contoh singkat..."></textarea>
+      </div>
+      <div class="auth-msg" id="aiNoteMsg"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeModal('aiNoteModal')">Batal</button>
+        <button type="button" class="btn btn-primary" id="runAiNoteBtn">Generate Catatan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terms & Privacy Policy Modal -->
+  <div class="modal-backdrop" id="legalModal">
+    <div class="modal glass" style="max-width:620px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <h3 id="legalModalTitle">Terms &amp; Conditions</h3>
+        <button type="button" class="btn btn-sm" onclick="closeModal('legalModal')">✕</button>
+      </div>
+      <div class="legal-doc-body" id="legalModalBody"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" onclick="closeModal('legalModal')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const SUPABASE_URL = "https://cugzqjjbwjjpyooipkdu.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_dl39dkkcHhE6wlq-GS6DvQ_1i61xc4N";
@@ -1578,8 +1737,8 @@
     const SCHEDULE_DAYS = ["mon", "tue", "wed", "thu", "fri"];
 
     const PLAN_LIMITS = {
-      free: { maxSubjects: 7, maxNotesPerSubject: 2, maxFlashcards: 10, maxEvents: 5, canEditProfile: false },
-      pro:  { maxSubjects: Infinity, maxNotesPerSubject: Infinity, maxFlashcards: Infinity, maxEvents: Infinity, canEditProfile: true }
+      free: { maxSubjects: 5, maxTotalNotes: 5, maxFlashcards: 5, maxGenCards: 5, maxEvents: 5, maxProfileWidth: 1200, maxProfileHeight: 1000, maxUploadBytes: 10 * 1024 * 1024, canEditProfile: false },
+      pro:  { maxSubjects: Infinity, maxTotalNotes: Infinity, maxFlashcards: Infinity, maxGenCards: 30, maxEvents: Infinity, maxProfileWidth: Infinity, maxProfileHeight: Infinity, maxUploadBytes: Infinity, canEditProfile: true }
     };
 
     const I18N = {
@@ -1644,11 +1803,10 @@
         auth_username_taken: "Username sudah dipakai pengguna lain.",
         auth_username_ok: "Username tersedia.",
         auth_cta_login: "Ke Halaman Log in", auth_cta_signup: "Ke Halaman Sign up",
-        limit_subjects_msg: "Plan FREE maksimal 7 mata pelajaran. Upgrade ke Pro untuk unlimited.",
-        limit_notes_msg: "Plan FREE maksimal 2 catatan per mata pelajaran. Upgrade ke Pro untuk unlimited.",
-        limit_cards_msg: "Plan FREE maksimal 10 flashcards. Upgrade ke Pro untuk unlimited.",
-        limit_events_msg: "Plan FREE maksimal 5 event manual. Upgrade ke Pro untuk unlimited.",
-        checkout_pending_msg: "Menghubungkan ke Edge Function checkout (Midtrans/Xendit)..."
+        limit_subjects_msg: "Plan FREE maksimal 5 mapel. Upgrade ke Pro untuk unlimited.",
+        limit_notes_msg: "Plan FREE maksimal total 5 catatan di semua mapel. Upgrade ke Pro untuk unlimited.",
+        limit_cards_msg: "Plan FREE maksimal total 5 flashcards. Upgrade ke Pro untuk unlimited.",
+        limit_events_msg: "Plan FREE maksimal 5 event manual. Upgrade ke Pro untuk unlimited."
       },
       en: {
         tagline: "Liquid Glass Student Hub", auth_tab_login: "Sign In", auth_tab_register: "Sign Up",
@@ -1711,11 +1869,10 @@
         auth_username_taken: "Username is already taken.",
         auth_username_ok: "Username is available.",
         auth_cta_login: "Go to Log in", auth_cta_signup: "Go to Sign up",
-        limit_subjects_msg: "FREE plan allows up to 7 subjects. Upgrade to Pro for unlimited.",
-        limit_notes_msg: "FREE plan allows up to 2 notes per subject. Upgrade to Pro for unlimited.",
-        limit_cards_msg: "FREE plan allows up to 10 flashcards. Upgrade to Pro for unlimited.",
-        limit_events_msg: "FREE plan allows up to 5 manual events. Upgrade to Pro for unlimited.",
-        checkout_pending_msg: "Connecting to Edge Function checkout (Midtrans/Xendit)..."
+        limit_subjects_msg: "FREE plan allows up to 5 subjects. Upgrade to Pro for unlimited.",
+        limit_notes_msg: "FREE plan allows up to 5 total notes. Upgrade to Pro for unlimited.",
+        limit_cards_msg: "FREE plan allows up to 5 flashcards. Upgrade to Pro for unlimited.",
+        limit_events_msg: "FREE plan allows up to 5 manual events. Upgrade to Pro for unlimited."
       }
     };
 
@@ -1840,7 +1997,7 @@
     }
 
     function renderAvatarInto(el, avatarUrl) {
-      el.innerHTML = avatarUrl ? `<img src="${avatarUrl}" alt="Profile" />` : DEFAULT_AVATAR_SVG;
+      el.innerHTML = avatarUrl ? `<img src="${escapeHtml(avatarUrl)}" alt="Profile" />` : DEFAULT_AVATAR_SVG;
     }
 
     function renderPlanUI() {
@@ -1869,7 +2026,7 @@
       document.getElementById("subjectsQuotaHint").textContent =
         `${t("nav_subjects")}: ${fmt(state.subjects.length, lim.maxSubjects)}`;
       document.getElementById("notesQuotaHint").textContent =
-        plan === "pro" ? "Catatan: Unlimited" : "Plan FREE: maks. 2 catatan per mapel";
+        plan === "pro" ? "Catatan: Unlimited" : `Catatan: ${state.notes.length}/5 total (semua mapel)`;
       document.getElementById("fcQuotaHint").textContent =
         `${t("nav_flashcards")}: ${fmt(totalCards, lim.maxFlashcards)}`;
 
@@ -1940,6 +2097,7 @@
       document.getElementById("tabLogin").classList.toggle("active", mode === "login");
       document.getElementById("tabRegister").classList.toggle("active", mode === "register");
       document.getElementById("registerFields").style.display = mode === "register" ? "flex" : "none";
+      document.getElementById("registerLegalFields").style.display = mode === "register" ? "flex" : "none";
       document.getElementById("pwHint").style.display = mode === "register" ? "block" : "none";
       document.getElementById("authSubmitBtn").textContent = mode === "login" ? t("auth_tab_login") : t("auth_tab_register");
     }
@@ -2042,6 +2200,7 @@
         document.getElementById("editorAttachments").innerHTML = "";
         document.getElementById("profilePopover").classList.remove("open");
         authScreen.style.display = "grid"; mainApp.classList.remove("visible");
+        applyTheme();
       }
     }
 
@@ -2109,14 +2268,14 @@
       [document.getElementById("taskSubject"), document.getElementById("noteSubject"), document.getElementById("aiSubjectSelect"), document.getElementById("editDeckSubject")].forEach(sel => {
         if (!sel) return;
         const cur = sel.value;
-        sel.innerHTML = `<option value="">-- Umum --</option>` + state.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
+        sel.innerHTML = `<option value="">-- Umum --</option>` + state.subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join("");
         if (state.subjects.some(s => s.id === cur)) sel.value = cur;
       });
       const schedSel = document.getElementById("schedSubject");
       const curSched = schedSel.value;
       schedSel.innerHTML = state.subjects.length
-        ? state.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join("")
-        : `<option value="">-- ${t("sched_no_subjects")} --</option>`;
+        ? state.subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join("")
+        : `<option value="">-- ${escapeHtml(t("sched_no_subjects"))} --</option>`;
       if (state.subjects.some(s => s.id === curSched)) schedSel.value = curSched;
       document.getElementById("schedSubjectHint").textContent = state.subjects.length ? "" : t("sched_no_subjects");
       document.getElementById("saveScheduleBtn").disabled = state.subjects.length === 0;
@@ -2126,9 +2285,9 @@
       const build = (id, active, fn) => {
         const el = document.getElementById(id);
         if (!el) return;
-        let html = `<button type="button" class="chip ${active === "all" ? "active" : ""}" onclick="${fn}('all')">${t("filter_all")}</button>`;
+        let html = `<button type="button" class="chip ${active === "all" ? "active" : ""}" onclick="${fn}('all')">${escapeHtml(t("filter_all"))}</button>`;
         state.subjects.forEach(s => {
-          html += `<button type="button" class="chip ${active === s.id ? "active" : ""}" onclick="${fn}('${s.id}')"><span class="dot" style="background:${s.color}"></span> ${s.name}</button>`;
+          html += `<button type="button" class="chip ${active === s.id ? "active" : ""}" onclick="${fn}('${escapeHtml(s.id)}')"><span class="dot" style="background:${escapeHtml(s.color)}"></span> ${escapeHtml(s.name)}</button>`;
         });
         el.innerHTML = html;
       };
@@ -2142,7 +2301,7 @@
 
     function renderScheduleDayBar() {
       document.getElementById("scheduleDayBar").innerHTML = SCHEDULE_DAYS.map(d =>
-        `<button type="button" class="chip ${state.scheduleDay === d ? "active" : ""}" onclick="setScheduleDay('${d}')">${dayLabel(d)}</button>`
+        `<button type="button" class="chip ${state.scheduleDay === d ? "active" : ""}" onclick="setScheduleDay('${d}')">${escapeHtml(dayLabel(d))}</button>`
       ).join("");
     }
     window.setScheduleDay = (d) => { state.scheduleDay = d; renderScheduleDayBar(); renderSchedule(); };
@@ -2153,7 +2312,7 @@
         .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
       const el = document.getElementById("scheduleSlotList");
       if (!rows.length) {
-        el.innerHTML = `<div class="empty">${t("empty_schedule")}</div>`;
+        el.innerHTML = `<div class="empty">${escapeHtml(t("empty_schedule"))}</div>`;
         return;
       }
       el.innerHTML = rows.map((r, i) => {
@@ -2161,11 +2320,11 @@
         return `
           <div class="sched-row stagger-item" style="--stagger-delay:${Math.min(i * 55, 360)}ms">
             <div class="sched-left">
-              <span class="sched-slot">${r.slot_label}</span>
-              <span class="sched-subj"><span class="dot" style="background:${sub.color}; width:10px; height:10px;"></span> ${sub.name}</span>
-              ${r.time_range ? `<span class="sched-time">🕒 ${r.time_range}</span>` : ""}
+              <span class="sched-slot">${escapeHtml(r.slot_label)}</span>
+              <span class="sched-subj"><span class="dot" style="background:${escapeHtml(sub.color)}; width:10px; height:10px;"></span> ${escapeHtml(sub.name)}</span>
+              ${r.time_range ? `<span class="sched-time">🕒 ${escapeHtml(r.time_range)}</span>` : ""}
             </div>
-            <button type="button" class="btn btn-sm btn-danger" onclick="deleteScheduleSlot('${r.id}')">${t("btn_delete")}</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteScheduleSlot('${escapeHtml(r.id)}')">${escapeHtml(t("btn_delete"))}</button>
           </div>
         `;
       }).join("");
@@ -2183,17 +2342,17 @@
         const count = (d.flashcards || []).length;
         const sub = getSubject(d.subject_id);
         return `
-          <div class="item-card note-card stagger-item" style="--stagger-delay:${Math.min(i * 65, 380)}ms" onclick="startReviewDeck('${d.id}')">
+          <div class="item-card note-card stagger-item" style="--stagger-delay:${Math.min(i * 65, 380)}ms" onclick="startReviewDeck('${escapeHtml(d.id)}')">
             <div style="flex:1; min-width:0;">
               <div class="item-title">${escapeHtml(d.title || "Deck")}</div>
               <div class="meta">
-                <span class="badge"><span class="dot" style="background:${sub.color}"></span> ${sub.name}</span>
+                <span class="badge"><span class="dot" style="background:${escapeHtml(sub.color)}"></span> ${escapeHtml(sub.name)}</span>
                 <span class="badge">${count} kartu</span>
               </div>
             </div>
             <div style="display:flex; gap:6px; flex-shrink:0;" onclick="event.stopPropagation();">
-              <button type="button" class="btn btn-sm" onclick="openEditDeckModal('${d.id}')">${t("btn_edit")}</button>
-              <button type="button" class="btn btn-sm btn-danger" onclick="deleteDeck('${d.id}')">${t("btn_delete")}</button>
+              <button type="button" class="btn btn-sm" onclick="openEditDeckModal('${escapeHtml(d.id)}')">${escapeHtml(t("btn_edit"))}</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="deleteDeck('${escapeHtml(d.id)}')">${escapeHtml(t("btn_delete"))}</button>
             </div>
           </div>
         `;
@@ -2210,7 +2369,7 @@
         <div class="item-card" style="flex-direction:column; gap:8px;">
           <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
             <span class="badge">Kartu #${idx + 1}</span>
-            <button type="button" class="btn btn-sm btn-danger" onclick="removeDraftDeckCard(${idx})">${t("btn_delete")}</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="removeDraftDeckCard(${idx})">${escapeHtml(t("btn_delete"))}</button>
           </div>
           <input type="text" class="input" placeholder="Pertanyaan (Front)" value="${escapeHtml(c.front)}" oninput="draftDeckCards[${idx}].front = this.value" />
           <textarea class="textarea" rows="2" placeholder="Jawaban (Back)" oninput="draftDeckCards[${idx}].back = this.value">${escapeHtml(c.back)}</textarea>
@@ -2405,23 +2564,94 @@
       });
     }
 
+    function fileToText(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = reject;
+        reader.readAsText(file);
+      });
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return "0 B";
+      const k = 1024;
+      const sizes = ["B", "KB", "MB"];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return `${(bytes / Math.pow(k, i)).toFixed(1)} ${sizes[i]}`;
+    }
+
+    function resolveMimeType(file) {
+      if (file.type) return file.type;
+      const name = (file.name || "").toLowerCase();
+      if (name.endsWith(".pdf")) return "application/pdf";
+      if (name.endsWith(".png")) return "image/png";
+      if (name.endsWith(".jpg") || name.endsWith(".jpeg")) return "image/jpeg";
+      if (name.endsWith(".md")) return "text/markdown";
+      if (name.endsWith(".txt")) return "text/plain";
+      return "application/octet-stream";
+    }
+
+    function renderFilePreview(file, targetId) {
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      if (!file) { el.innerHTML = ""; return; }
+      el.innerHTML = `<div class="file-pill">📎 <strong>${escapeHtml(file.name)}</strong> <span>(${formatBytes(file.size)})</span></div>`;
+    }
+
+    async function prepareUploadedMaterial(file, maxBytes) {
+      if (!file) throw new Error("Pilih file terlebih dahulu.");
+      if (file.size > maxBytes) throw new Error("Ukuran file maksimal 10MB.");
+      const mimeType = resolveMimeType(file);
+      const isText = mimeType.startsWith("text/") || /\.(txt|md)$/i.test(file.name || "");
+      if (isText) {
+        const extractedText = (await fileToText(file)).slice(0, 60000);
+        return { mode: "manual", text: extractedText, fileBase64: "", mimeType: "text/plain" };
+      }
+      const fileBase64 = await fileToBase64(file);
+      return { mode: "file", text: "", fileBase64, mimeType };
+    }
+
+    document.getElementById("aiFileInput").onchange = (e) => {
+      renderFilePreview(e.target.files?.[0], "aiFilePreview");
+    };
+    document.getElementById("aiNoteFileInput").onchange = (e) => {
+      renderFilePreview(e.target.files?.[0], "aiNoteFilePreview");
+    };
+
     document.getElementById("aiSourceMode").onchange = (e) => {
       const mode = e.target.value;
       document.getElementById("aiNotePickerWrap").style.display = mode === "note" ? "flex" : "none";
       document.getElementById("aiFileWrap").style.display = mode === "file" ? "flex" : "none";
       if (mode === "note") {
         document.getElementById("aiNoteSelect").innerHTML = state.notes
-          .map(n => `<option value="${n.id}">${n.title || "Catatan"}</option>`).join("");
+          .map(n => `<option value="${escapeHtml(n.id)}">${escapeHtml(n.title || "Catatan")}</option>`).join("");
       }
     };
+
+    function syncAiCardCountOptions() {
+      const isPro = getActivePlan() === "pro";
+      const sel = document.getElementById("aiCardCount");
+      if (!sel) return;
+      Array.from(sel.options).forEach(opt => {
+        const val = parseInt(opt.value, 10);
+        const locked = !isPro && val > 5;
+        opt.disabled = locked;
+        opt.textContent = val === 5 ? "5 kartu (Free max)" : `${val} kartu${locked ? " 🔒 (Pro)" : " (Pro)"}`;
+      });
+      if (!isPro && parseInt(sel.value, 10) > 5) sel.value = "5";
+    }
 
     document.getElementById("openAiGenModalBtn").onclick = () => {
       const lim = PLAN_LIMITS[getActivePlan()];
       if (getTotalFlashcardCount() >= lim.maxFlashcards) {
         return openUpgradeModal(t("limit_cards_msg"));
       }
+      syncAiCardCountOptions();
       populateSubjectSelects();
       document.getElementById("aiGenMsg").className = "auth-msg";
+      document.getElementById("aiFileInput").value = "";
+      renderFilePreview(null, "aiFilePreview");
       document.getElementById("aiSourceMode").dispatchEvent(new Event("change"));
       openModal("aiGenModal");
     };
@@ -2438,33 +2668,39 @@
 
       const subject_id = document.getElementById("aiSubjectSelect").value || null;
       const mode = document.getElementById("aiSourceMode").value;
-      const requestedCount = parseInt(document.getElementById("aiCardCount").value, 10) || 10;
+      const requestedCount = parseInt(document.getElementById("aiCardCount").value, 10) || 5;
       const cardCount = Number.isFinite(remainingCards) ? Math.min(requestedCount, remainingCards) : requestedCount;
       const saveAsNote = document.getElementById("aiSaveAsNote").checked;
 
-      let text = document.getElementById("aiTextInput").value.trim();
+      const extraText = document.getElementById("aiTextInput").value.trim();
+      let text = extraText;
       let fileBase64 = "";
       let mimeType = "";
+      let invokeMode = mode;
 
       if (mode === "note") {
         const n = state.notes.find(x => x.id === document.getElementById("aiNoteSelect").value);
-        text = `${n?.title || ""}\n${n?.content || ""}\n${text}`.trim();
+        text = `${n?.title || ""}\n${n?.content || ""}\n${extraText}`.trim();
       } else if (mode === "file") {
         const file = document.getElementById("aiFileInput").files?.[0];
         if (!file) {
-          msg.textContent = "Pilih file PDF, PNG, atau JPG dulu.";
+          msg.textContent = "Pilih file PDF, PNG, JPG, TXT, atau MD dulu.";
           msg.className = "auth-msg error";
           shakeEl(msg);
           return;
         }
-        if (file.size > 6.5 * 1024 * 1024) {
-          msg.textContent = "Ukuran file maksimal ~6.5MB agar tidak timeout.";
+        try {
+          const prepared = await prepareUploadedMaterial(file, lim.maxUploadBytes);
+          invokeMode = prepared.mode;
+          fileBase64 = prepared.fileBase64;
+          mimeType = prepared.mimeType;
+          text = [prepared.text, extraText].filter(Boolean).join("\n\nInstruksi tambahan:\n");
+        } catch (err) {
+          msg.textContent = err?.message || "Gagal memproses file.";
           msg.className = "auth-msg error";
           shakeEl(msg);
           return;
         }
-        mimeType = file.type;
-        fileBase64 = await fileToBase64(file);
       }
 
       if (!text && !fileBase64) {
@@ -2480,7 +2716,7 @@
 
       try {
         const { data: aiData, error: fnError } = await sb.functions.invoke("generate-study-material", {
-          body: { mode, lang: state.lang, text, fileBase64, mimeType, cardCount }
+          body: { mode: invokeMode, lang: state.lang, text, fileBase64, mimeType, cardCount }
         });
         if (fnError) throw fnError;
 
@@ -2490,20 +2726,17 @@
         const cards = Array.isArray(aiData?.cards) ? aiData.cards.slice(0, cardCount) : [];
 
         let sourceNoteId = null;
-        if (saveAsNote && summary) {
-          const notesInSub = state.notes.filter(n => (n.subject_id || null) === subject_id).length;
-          if (notesInSub < lim.maxNotesPerSubject) {
-            const { data: noteRow } = await sb.from("notes").insert([{
-              user_id: uid,
-              subject_id,
-              title: deckTitle,
-              content: summary,
-              updated_at: new Date().toISOString()
-            }]).select().single();
-            if (noteRow) {
-              sourceNoteId = noteRow.id;
-              state.notes.unshift({ ...noteRow, images: [] });
-            }
+        if (saveAsNote && summary && state.notes.length < lim.maxTotalNotes) {
+          const { data: noteRow } = await sb.from("notes").insert([{
+            user_id: uid,
+            subject_id,
+            title: deckTitle,
+            content: summary,
+            updated_at: new Date().toISOString()
+          }]).select().single();
+          if (noteRow) {
+            sourceNoteId = noteRow.id;
+            state.notes.unshift({ ...noteRow, images: [] });
           }
         }
 
@@ -2557,18 +2790,18 @@
       return `
         <div class="item-card stagger-item ${task.done ? "done" : ""}" style="--stagger-delay:${Math.min(idx * 55, 360)}ms">
           <div class="item-left">
-            <input type="checkbox" class="checkbox" ${task.done ? "checked" : ""} onchange="toggleTask('${task.id}')" />
+            <input type="checkbox" class="checkbox" ${task.done ? "checked" : ""} onchange="toggleTask('${escapeHtml(task.id)}')" />
             <div style="flex:1;">
-              <div class="item-title">${task.title}</div>
+              <div class="item-title">${escapeHtml(task.title)}</div>
               <div class="meta">
-                <span class="badge ${isExam ? "badge-type-exam" : "badge-type-tugas"}">${isExam ? "Ulangan" : t("opt_tugas")}</span>
-                <span class="badge"><span class="dot" style="background:${sub.color}"></span> ${sub.name}</span>
-                <span>📅 ${formatDueLabel(task.due_date)} (${task.due_date})</span>
+                <span class="badge ${isExam ? "badge-type-exam" : "badge-type-tugas"}">${isExam ? "Ulangan" : escapeHtml(t("opt_tugas"))}</span>
+                <span class="badge"><span class="dot" style="background:${escapeHtml(sub.color)}"></span> ${escapeHtml(sub.name)}</span>
+                <span>📅 ${escapeHtml(formatDueLabel(task.due_date))} (${escapeHtml(task.due_date)})</span>
               </div>
-              ${!compact && isExam ? `<div class="breakdown">${[0,1,2].map(i => `<label><input type="checkbox" ${br[i]?"checked":""} onchange="toggleBreakdown('${task.id}',${i})" /><span>${t("breakdown_h"+(3-i))}</span></label>`).join("")}</div>` : ""}
+              ${!compact && isExam ? `<div class="breakdown">${[0,1,2].map(i => `<label><input type="checkbox" ${br[i]?"checked":""} onchange="toggleBreakdown('${escapeHtml(task.id)}',${i})" /><span>${escapeHtml(t("breakdown_h"+(3-i)))}</span></label>`).join("")}</div>` : ""}
             </div>
           </div>
-          ${!compact ? `<button type="button" class="btn btn-sm btn-danger" onclick="deleteTask('${task.id}')">${t("btn_delete")}</button>` : ""}
+          ${!compact ? `<button type="button" class="btn btn-sm btn-danger" onclick="deleteTask('${escapeHtml(task.id)}')">${escapeHtml(t("btn_delete"))}</button>` : ""}
         </div>
       `;
     }
@@ -2585,7 +2818,7 @@
       document.getElementById("statSubjectsCount").textContent = `${state.subjects.length} ${t("active_subjects")}`;
 
       const urgent = [...state.tasks].filter(x => !x.done).sort((a,b) => a.due_date.localeCompare(b.due_date)).slice(0, 4);
-      document.getElementById("dashboardTaskList").innerHTML = urgent.length ? urgent.map((x, i) => renderTaskCard(x, true, i)).join("") : `<div class="empty">${t("empty_tasks")}</div>`;
+      document.getElementById("dashboardTaskList").innerHTML = urgent.length ? urgent.map((x, i) => renderTaskCard(x, true, i)).join("") : `<div class="empty">${escapeHtml(t("empty_tasks"))}</div>`;
 
       const notesPreview = state.notes.slice(0, 4);
       document.getElementById("dashboardNotesList").innerHTML = notesPreview.length
@@ -2593,31 +2826,31 @@
             const sub = getSubject(n.subject_id);
             const imgBadge = (n.images && n.images.length) ? `<span class="badge">🖼️ ${n.images.length}</span>` : "";
             return `
-              <div class="item-card note-card stagger-item" style="--stagger-delay:${Math.min(i * 60, 360)}ms" onclick="switchView('notes'); openNoteEditor('${n.id}')">
+              <div class="item-card note-card stagger-item" style="--stagger-delay:${Math.min(i * 60, 360)}ms" onclick="switchView('notes'); openNoteEditor('${escapeHtml(n.id)}')">
                 <div>
-                  <div class="item-title">${n.title || "Judul"}</div>
+                  <div class="item-title">${escapeHtml(n.title || "Judul")}</div>
                   <div class="meta">
-                    <span class="badge"><span class="dot" style="background:${sub.color}"></span> ${sub.name}</span>
+                    <span class="badge"><span class="dot" style="background:${escapeHtml(sub.color)}"></span> ${escapeHtml(sub.name)}</span>
                     ${imgBadge}
                   </div>
-                  <p style="font-size:12px; color:var(--text-muted); margin-top:6px;">${(n.content || t("note_empty_preview")).slice(0, 90)}</p>
+                  <p style="font-size:12px; color:var(--text-muted); margin-top:6px;">${escapeHtml((n.content || t("note_empty_preview")).slice(0, 90))}</p>
                 </div>
               </div>
             `;
           }).join("")
-        : `<div class="empty">${t("empty_notes")}</div>`;
+        : `<div class="empty">${escapeHtml(t("empty_notes"))}</div>`;
     }
 
     function renderTasks() {
       const list = state.tasks.filter(x => state.taskFilter === "all" || x.subject_id === state.taskFilter).sort((a,b) => a.due_date.localeCompare(b.due_date));
-      document.getElementById("taskList").innerHTML = list.length ? list.map((x, i) => renderTaskCard(x, false, i)).join("") : `<div class="empty">${t("empty_tasks")}</div>`;
+      document.getElementById("taskList").innerHTML = list.length ? list.map((x, i) => renderTaskCard(x, false, i)).join("") : `<div class="empty">${escapeHtml(t("empty_tasks"))}</div>`;
     }
 
     function renderEditorAttachments(note) {
       const imgs = note.images || [];
       document.getElementById("editorAttachments").innerHTML = imgs.map((src, idx) => `
         <div class="note-img-card">
-          <img src="${src}" alt="Pasted" />
+          <img src="${escapeHtml(src)}" alt="Pasted" />
           <button type="button" class="note-img-remove" onclick="removeNoteImage(${idx})">✕</button>
         </div>
       `).join("");
@@ -2631,7 +2864,7 @@
         if (note) {
           listPanel.style.display = "none"; editorPanel.style.display = "flex";
           const sub = getSubject(note.subject_id);
-          document.getElementById("editorSubjectBadge").innerHTML = `<span class="dot" style="background:${sub.color}"></span> ${sub.name}`;
+          document.getElementById("editorSubjectBadge").innerHTML = `<span class="dot" style="background:${escapeHtml(sub.color)}"></span> ${escapeHtml(sub.name)}`;
           if (document.activeElement !== document.getElementById("editorTitle")) document.getElementById("editorTitle").value = note.title || "";
           if (document.activeElement !== document.getElementById("editorBody")) document.getElementById("editorBody").value = note.content || "";
           renderEditorAttachments(note);
@@ -2646,33 +2879,33 @@
         const sub = getSubject(n.subject_id);
         const imgs = n.images || [];
         return `
-          <div class="item-card note-card stagger-item" style="flex-direction:column; --stagger-delay:${Math.min(i * 60, 360)}ms" onclick="openNoteEditor('${n.id}')">
+          <div class="item-card note-card stagger-item" style="flex-direction:column; --stagger-delay:${Math.min(i * 60, 360)}ms" onclick="openNoteEditor('${escapeHtml(n.id)}')">
             <div style="display:flex; justify-content:space-between; width:100%; align-items:flex-start; gap:8px;">
               <div>
-                <div class="item-title">${n.title || "Judul"}</div>
-                <span class="badge"><span class="dot" style="background:${sub.color}"></span> ${sub.name}</span>
+                <div class="item-title">${escapeHtml(n.title || "Judul")}</div>
+                <span class="badge"><span class="dot" style="background:${escapeHtml(sub.color)}"></span> ${escapeHtml(sub.name)}</span>
                 ${imgs.length ? `<span class="badge">🖼️ ${imgs.length}</span>` : ""}
               </div>
-              <button type="button" class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteNote('${n.id}')">${t("btn_delete")}</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteNote('${escapeHtml(n.id)}')">${escapeHtml(t("btn_delete"))}</button>
             </div>
-            ${imgs[0] ? `<img src="${imgs[0]}" alt="" style="width:100%; height:110px; object-fit:cover; border-radius:10px; margin-top:8px;" />` : ""}
-            <p style="font-size:13px; color:var(--text-muted); margin-top:8px; max-height:60px; overflow:hidden;">${n.content || t("note_empty_preview")}</p>
+            ${imgs[0] ? `<img src="${escapeHtml(imgs[0])}" alt="" style="width:100%; height:110px; object-fit:cover; border-radius:10px; margin-top:8px;" />` : ""}
+            <p style="font-size:13px; color:var(--text-muted); margin-top:8px; max-height:60px; overflow:hidden;">${escapeHtml(n.content || t("note_empty_preview"))}</p>
           </div>
         `;
-      }).join("") : `<div class="empty" style="grid-column:1/-1;">${t("empty_notes")}</div>`;
+      }).join("") : `<div class="empty" style="grid-column:1/-1;">${escapeHtml(t("empty_notes"))}</div>`;
     }
     window.openNoteEditor = (id) => { state.activeNoteId = id; renderNotes(); };
 
     function renderSubjects() {
       document.getElementById("subjectList").innerHTML = state.subjects.length ? state.subjects.map((s, i) => `
         <div class="item-card stagger-item" style="align-items:center; --stagger-delay:${Math.min(i * 55, 360)}ms">
-          <div><div class="item-title"><span class="dot" style="background:${s.color}; width:12px; height:12px; margin-right:6px;"></span>${s.name}</div></div>
+          <div><div class="item-title"><span class="dot" style="background:${escapeHtml(s.color)}; width:12px; height:12px; margin-right:6px;"></span>${escapeHtml(s.name)}</div></div>
           <div style="display:flex; gap:6px;">
-            <button type="button" class="btn btn-sm" onclick="openSubjectModal('${s.id}')">${t("btn_edit")}</button>
-            <button type="button" class="btn btn-sm btn-danger" onclick="deleteSubject('${s.id}')">${t("btn_delete")}</button>
+            <button type="button" class="btn btn-sm" onclick="openSubjectModal('${escapeHtml(s.id)}')">${escapeHtml(t("btn_edit"))}</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteSubject('${escapeHtml(s.id)}')">${escapeHtml(t("btn_delete"))}</button>
           </div>
         </div>
-      `).join("") : `<div class="empty" style="grid-column:1/-1;">${t("empty_subjects")}</div>`;
+      `).join("") : `<div class="empty" style="grid-column:1/-1;">${escapeHtml(t("empty_subjects"))}</div>`;
     }
 
     function renderCalendar() {
@@ -2698,8 +2931,8 @@
         const dayTasks = state.tasks.filter(x => x.due_date === key);
         const dayEvents = state.events.filter(x => x.event_date === key);
         const pills = [
-          ...dayTasks.map(x => `<div class="cal-pill ${x.type === "exam" ? "cal-pill-exam" : "cal-pill-task"}">${x.title}</div>`),
-          ...dayEvents.map(e => `<div class="cal-pill cal-pill-event">${e.title}</div>`)
+          ...dayTasks.map(x => `<div class="cal-pill ${x.type === "exam" ? "cal-pill-exam" : "cal-pill-task"}">${escapeHtml(x.title)}</div>`),
+          ...dayEvents.map(e => `<div class="cal-pill cal-pill-event">${escapeHtml(e.title)}</div>`)
         ].slice(0, 2).join("");
         return `
           <div class="cal-day ${c.muted ? "muted" : ""} ${key === todayKey ? "today" : ""} ${key === state.selectedDate ? "selected" : ""}" onclick="selectCalendarDate('${key}')">
@@ -2713,10 +2946,10 @@
       const dayTasks = state.tasks.filter(x => x.due_date === state.selectedDate);
       const dayEvents = state.events.filter(x => x.event_date === state.selectedDate);
       const items = [
-        ...dayTasks.map(x => `<div class="item-card"><div><div class="item-title">${x.title}</div><span class="badge ${x.type === "exam" ? "badge-type-exam" : "badge-type-tugas"}">${x.type === "exam" ? "Ulangan" : t("opt_tugas")}</span></div></div>`),
-        ...dayEvents.map(e => `<div class="item-card"><div><div class="item-title">${e.title}</div><div class="meta"><span class="badge badge-type-event">${t("type_event")}</span> ${e.note || ""}</div></div><button type="button" class="btn btn-sm btn-danger" onclick="deleteCalendarEvent('${e.id}')">${t("btn_delete")}</button></div>`)
+        ...dayTasks.map(x => `<div class="item-card"><div><div class="item-title">${escapeHtml(x.title)}</div><span class="badge ${x.type === "exam" ? "badge-type-exam" : "badge-type-tugas"}">${x.type === "exam" ? "Ulangan" : escapeHtml(t("opt_tugas"))}</span></div></div>`),
+        ...dayEvents.map(e => `<div class="item-card"><div><div class="item-title">${escapeHtml(e.title)}</div><div class="meta"><span class="badge badge-type-event">${escapeHtml(t("type_event"))}</span> ${escapeHtml(e.note || "")}</div></div><button type="button" class="btn btn-sm btn-danger" onclick="deleteCalendarEvent('${escapeHtml(e.id)}')">${escapeHtml(t("btn_delete"))}</button></div>`)
       ];
-      document.getElementById("calDayEvents").innerHTML = items.length ? items.join("") : `<div class="empty">${t("empty_events")}</div>`;
+      document.getElementById("calDayEvents").innerHTML = items.length ? items.join("") : `<div class="empty">${escapeHtml(t("empty_events"))}</div>`;
     }
     window.selectCalendarDate = (key) => { state.selectedDate = key; renderCalendar(); };
 
@@ -2734,7 +2967,6 @@
       renderCalendar();
     }
 
-    // Real Countdown Timer
     let timerTotalSec = 300;
     let timerRemainingSec = 300;
     let timerInterval = null;
@@ -2794,7 +3026,6 @@
     document.getElementById("timerPauseBtn").onclick = () => { clearInterval(timerInterval); timerInterval = null; updateTimerUI(); };
     document.getElementById("timerResetBtn").onclick = () => { clearInterval(timerInterval); timerInterval = null; timerTotalSec = readTimerInputs(); timerRemainingSec = timerTotalSec; updateTimerUI(); };
 
-    // Note Paste Image
     window.removeNoteImage = (idx) => {
       const note = state.notes.find(n => n.id === state.activeNoteId);
       if (!note) return;
@@ -2837,7 +3068,6 @@
       }
     });
 
-    // CRUD & Modals
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     window.closeModal = (id) => { document.getElementById(id).classList.remove("open"); };
 
@@ -2997,7 +3227,6 @@
       }, 500);
     }
 
-    // Auth Events
     document.getElementById("tabLogin").onclick = () => setAuthMode("login");
     document.getElementById("tabRegister").onclick = () => setAuthMode("register");
     document.getElementById("backToLoginBtn").onclick = () => setAuthMode("login");
@@ -3023,6 +3252,9 @@
         const firstName = document.getElementById("authFirstName").value.trim();
         const lastName = document.getElementById("authLastName").value.trim();
         if (!username || !firstName || !lastName) return showAuthMsg("Username, First Name, and Last Name are required.");
+        if (!document.getElementById("agreeTermsCheck")?.checked || !document.getElementById("agreePrivacyCheck")?.checked) {
+          return showAuthMsg("Kamu harus menyetujui Terms & Conditions dan Privacy Policy untuk mendaftar.");
+        }
         if (!isStrongPassword(password)) return showAuthMsg(t("pw_hint"));
         const isUnique = await checkUsernameUnique(username);
         if (!isUnique) return showAuthMsg(t("auth_username_taken"));
@@ -3063,7 +3295,11 @@
 
     document.getElementById("logoutBtn").onclick = async () => { if (sb) await sb.auth.signOut(); setAuthenticatedUI(null); };
     document.getElementById("profileTrigger").onclick = (e) => { e.stopPropagation(); document.getElementById("profilePopover").classList.toggle("open"); };
-    document.addEventListener("click", (e) => { if (!document.getElementById("profileWrap").contains(e.target)) document.getElementById("profilePopover").classList.remove("open"); });
+    document.addEventListener("click", (e) => {
+      const wrap = document.getElementById("profileWrap");
+      const pop = document.getElementById("profilePopover");
+      if (wrap && pop && !wrap.contains(e.target)) pop.classList.remove("open");
+    });
     document.getElementById("openEditProfileBtn").onclick = () => { document.getElementById("profilePopover").classList.remove("open"); populateEditProfileForm(); switchView("profile"); };
     document.getElementById("popoverUpgradeBtn").onclick = () => { document.getElementById("profilePopover").classList.remove("open"); openUpgradeModal(); };
     document.getElementById("sidebarUpgradeBtn").onclick = () => openUpgradeModal();
@@ -3145,6 +3381,12 @@
       reader.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
+          const plan = getActivePlan();
+          const lim = PLAN_LIMITS[plan];
+          if (plan === "free" && (img.width > lim.maxProfileWidth || img.height > lim.maxProfileHeight)) {
+            showToast("Resolusi foto profil Free maks. 1200x1000.");
+            return;
+          }
           const canvas = document.createElement("canvas"); canvas.width = 256; canvas.height = 256;
           const m = Math.min(img.width, img.height);
           canvas.getContext("2d").drawImage(img, (img.width-m)/2, (img.height-m)/2, m, m, 0, 0, 256, 256);
@@ -3180,7 +3422,7 @@
 
     document.querySelectorAll(".nav-btn").forEach(btn => { btn.onclick = () => switchView(btn.dataset.view); });
     document.querySelectorAll("[data-theme-btn]").forEach(btn => { btn.onclick = () => { state.theme = btn.dataset.themeBtn; localStorage.setItem("sg_theme", state.theme); applyTheme(); }; });
-        document.querySelectorAll("[data-theme-pack]").forEach(btn => {
+    document.querySelectorAll("[data-theme-pack]").forEach(btn => {
       btn.onclick = () => {
         const chosen = btn.dataset.themePack;
         if (state.user && chosen === "doomsday" && getActivePlan() !== "pro") {
@@ -3224,8 +3466,7 @@
       if (!sb || !state.user) return;
       const title = document.getElementById("noteTitle").value.trim();
       const subject_id = document.getElementById("noteSubject").value || null;
-      const countInSub = state.notes.filter(n => (n.subject_id || null) === subject_id).length;
-      if (countInSub >= PLAN_LIMITS[getActivePlan()].maxNotesPerSubject) {
+      if (state.notes.length >= PLAN_LIMITS[getActivePlan()].maxTotalNotes) {
         closeModal("noteModal");
         return openUpgradeModal(t("limit_notes_msg"));
       }
@@ -3253,7 +3494,188 @@
       closeModal("subjectModal"); renderAll(); showToast("🏷️ Mapel tersimpan");
     };
 
-    // Init
+    document.addEventListener("pointermove", (e) => {
+      const target = e.target.closest(".glass, .item-card");
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100;
+      const y = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 100;
+      target.style.setProperty("--spot-x", `${x.toFixed(1)}%`);
+      target.style.setProperty("--spot-y", `${y.toFixed(1)}%`);
+      target.style.setProperty("--spot-opacity", "1");
+    }, { passive: true });
+    document.addEventListener("pointerleave", (e) => {
+      const target = e.target.closest?.(".glass, .item-card");
+      if (target) target.style.setProperty("--spot-opacity", "0");
+    }, true);
+
+    const TERMS_SECTIONS = [
+      ["1. Acceptance of Terms", "Dengan mendaftar atau menggunakan StudyGlass, Anda menyetujui Syarat & Ketentuan ini."],
+      ["2. Eligibility", "Layanan ditujukan bagi pengguna yang cakap secara hukum atau memiliki izin orang tua/wali."],
+      ["3. User Accounts", "Anda bertanggung jawab menjaga keamanan akun, kredensial, dan aktivitas di dalamnya."],
+      ["4. Description of the Services", "StudyGlass menyediakan catatan, flashcards, jadwal, kalender, timer fokus, dan fitur AI."],
+      ["5. User Content and Conduct", "Dilarang mengunggah konten ilegal, melanggar hak cipta, atau menyalahgunakan batas kuota."],
+      ["6. AI-Generated Content Disclaimer", "Konten AI dapat mengandung ketidakakuratan; pengguna wajib memverifikasi hasil belajar."],
+      ["7. Payments and Subscriptions", "Plan Free memiliki batas ketat; Plan Pro ditagihkan sesuai periode dan kebijakan yang berlaku."],
+      ["8. Intellectual Property Rights", "Hak cipta sistem dan desain milik StudyGlass; konten asli pengguna tetap milik pengguna."],
+      ["9. Privacy and Data Protection", "Pengelolaan data pribadi tunduk pada Privacy Policy StudyGlass."],
+      ["10. Third-Party Links and Services", "Integrasi pihak ketiga berada di luar kendali langsung StudyGlass."],
+      ["11. Termination", "Akun yang melanggar ketentuan dapat ditangguhkan atau dihentikan."],
+      ["12. Disclaimers of Warranties", "Layanan disediakan sebagaimana adanya (as-is) tanpa jaminan bebas gangguan."],
+      ["13. Limitation of Liability", "Tanggung jawab StudyGlass dibatasi sejauh diizinkan oleh hukum yang berlaku."],
+      ["14. Indemnification", "Pengguna setuju membebaskan StudyGlass dari klaim akibat pelanggaran atau unggahan pengguna."],
+      ["15. Dispute Resolution and Arbitration", "Sengketa diupayakan melalui musyawarah terlebih dahulu sebelum arbitrase/jalur hukum."],
+      ["16. Governing Law", "Ketentuan ini diatur oleh hukum yang berlaku di yurisdiksi operasional layanan."],
+      ["17. Changes to the Terms", "Perubahan ketentuan akan diinformasikan melalui aplikasi atau email."],
+      ["18. Miscellaneous", "Keterpisahan klausul dan ketentuan umum tetap berlaku apabila ada bagian yang tidak sah."],
+      ["18a. Communications and Promotional Emails", "Anda dapat menerima email transaksional serta pembaruan/promosi dengan opsi berhenti berlangganan."],
+      ["19. Contact Us", "Hubungi dukungan resmi StudyGlass untuk pertanyaan terkait Syarat & Ketentuan."]
+    ];
+    const PRIVACY_SECTIONS = [
+      ["1. Introduction", "Komitmen StudyGlass dalam melindungi privasi dan data pribadi pengguna."],
+      ["2. Scope of This Privacy Policy", "Berlaku untuk seluruh halaman, fitur AI, dan akun pengguna StudyGlass."],
+      ["3. Definitions", "Istilah Data Pribadi, Pemrosesan, Pengguna, dan Pengendali Data mengacu pada kebijakan ini."],
+      ["4. Information We Collect", "Data akun, foto profil, catatan, flashcards, file unggahan, dan log penggunaan."],
+      ["5. How We Use Your Information", "Menjalankan layanan, menegakkan batas kuota Free/Pro, keamanan, dan peningkatan fitur."],
+      ["6. Cookies and Similar Technologies", "Penggunaan cookies/localStorage untuk sesi, tema, bahasa, dan preferensi."],
+      ["7. Legal Bases for Processing (Where Applicable)", "Persetujuan eksplisit saat daftar, pelaksanaan kontrak, dan kepentingan sah."],
+      ["8. Disclosure of Your Information", "Berbagi data hanya dengan infrastruktur/AI terkait atau sesuai kewajiban hukum."],
+      ["9. International Data Transfers", "Perlindungan transfer data lintas negara sesuai standar keamanan."],
+      ["10. Data Retention", "Data disimpan selama akun aktif atau sesuai kebutuhan hukum dan penghapusan akun."],
+      ["11. Security Measures", "Enkripsi transmisi, kontrol akses, batas ukuran file, dan pemantauan sistem."],
+      ["12. Children's Privacy", "Perlindungan data anak/pelajar dengan persetujuan orang tua/wali bila diperlukan."],
+      ["13. Your Rights and Choices", "Hak akses, koreksi, ekspor, penghapusan, dan penarikan persetujuan."],
+      ["14. Managing Your Personal Information", "Pengelolaan profil, catatan, dan deck langsung dari dashboard akun."],
+      ["15. Third-Party Services and Integrations", "Layanan autentikasi, database, pembayaran, dan AI mengikuti kebijakan masing-masing."],
+      ["16. Business and Marketing Communications", "Pengaturan komunikasi produk/promo dan mekanisme opt-out."],
+      ["17. Changes to This Privacy Policy", "Pembaruan kebijakan dicatat beserta tanggal efektif."],
+      ["18. Dispute Resolution", "Pengaduan privasi diproses melalui kontak resmi sebelum eskalasi."],
+      ["19. Additional Provisions", "Ketentuan pelengkap yang mendukung pelaksanaan kebijakan privasi."],
+      ["20. Contact Us", "Hubungi kanal privasi resmi StudyGlass untuk permintaan hak data."]
+    ];
+    window.openLegalModal = (kind) => {
+      const isTerms = kind === "terms";
+      document.getElementById("legalModalTitle").textContent = isTerms ? "Terms & Conditions" : "Privacy Policy";
+      const rows = isTerms ? TERMS_SECTIONS : PRIVACY_SECTIONS;
+      document.getElementById("legalModalBody").innerHTML = rows.map(([h, p]) => `<h4>${escapeHtml(h)}</h4><p>${escapeHtml(p)}</p>`).join("");
+      openModal("legalModal");
+    };
+
+    document.getElementById("aiNoteSourceMode").onchange = (e) => {
+      const mode = e.target.value;
+      document.getElementById("aiNotePickerWrap").style.display = mode === "note" ? "flex" : "none";
+      document.getElementById("aiNoteFileWrap").style.display = mode === "file" ? "flex" : "none";
+      if (mode === "note") {
+        document.getElementById("aiNoteSelect").innerHTML = state.notes
+          .map(n => `<option value="${escapeHtml(n.id)}">${escapeHtml(n.title || "Catatan")}</option>`).join("");
+      }
+    };
+
+    document.getElementById("openAiNoteModalBtn").onclick = () => {
+      if (state.notes.length >= PLAN_LIMITS[getActivePlan()].maxTotalNotes) {
+        return openUpgradeModal(t("limit_notes_msg"));
+      }
+      const sel = document.getElementById("aiNoteSubjectSelect");
+      sel.innerHTML = `<option value="">-- Umum --</option>` + state.subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join("");
+      document.getElementById("aiNoteSourceMode").value = "topic";
+      document.getElementById("aiNoteFileInput").value = "";
+      renderFilePreview(null, "aiNoteFilePreview");
+      document.getElementById("aiNoteSourceMode").dispatchEvent(new Event("change"));
+      document.getElementById("aiNoteTopicInput").value = "";
+      document.getElementById("aiNotePromptInput").value = "";
+      document.getElementById("aiNoteMsg").className = "auth-msg";
+      openModal("aiNoteModal");
+    };
+
+    document.getElementById("runAiNoteBtn").onclick = async () => {
+      if (!sb || !state.user) return;
+      const lim = PLAN_LIMITS[getActivePlan()];
+      if (state.notes.length >= lim.maxTotalNotes) {
+        closeModal("aiNoteModal");
+        return openUpgradeModal(t("limit_notes_msg"));
+      }
+      const topic = document.getElementById("aiNoteTopicInput").value.trim();
+      const extra = document.getElementById("aiNotePromptInput").value.trim();
+      const subject_id = document.getElementById("aiNoteSubjectSelect").value || null;
+      const sourceMode = document.getElementById("aiNoteSourceMode").value;
+      const msg = document.getElementById("aiNoteMsg");
+      msg.className = "auth-msg";
+
+      let invokeMode = "note";
+      let text = `Buatkan catatan belajar terstruktur untuk tema: ${topic}. ${extra}`.trim();
+      let fileBase64 = "";
+      let mimeType = "";
+
+      if (sourceMode === "note") {
+        const refNote = state.notes.find(n => n.id === document.getElementById("aiNoteSelect").value);
+        text = `Buatkan catatan belajar terstruktur berdasarkan catatan berikut:\n${refNote?.title || ""}\n${refNote?.content || ""}\nTema: ${topic}\n${extra}`.trim();
+      } else if (sourceMode === "file") {
+        const file = document.getElementById("aiNoteFileInput").files?.[0];
+        if (!file) {
+          msg.textContent = "Pilih file PDF, PNG, JPG, TXT, atau MD dulu.";
+          msg.className = "auth-msg error";
+          shakeEl(msg);
+          return;
+        }
+        try {
+          const prepared = await prepareUploadedMaterial(file, lim.maxUploadBytes);
+          invokeMode = prepared.mode === "file" ? "file" : "note";
+          fileBase64 = prepared.fileBase64;
+          mimeType = prepared.mimeType;
+          const instruction = [topic ? `Judul/Tema: ${topic}` : "", extra].filter(Boolean).join("\n");
+          text = prepared.mode === "file"
+            ? (instruction || "Buatkan catatan belajar terstruktur dari file ini.")
+            : `Buatkan catatan belajar terstruktur dari materi berikut:\n${prepared.text}\n${instruction}`.trim();
+        } catch (err) {
+          msg.textContent = err?.message || "Gagal memproses file.";
+          msg.className = "auth-msg error";
+          shakeEl(msg);
+          return;
+        }
+      }
+
+      if (!topic && !extra && !fileBase64 && sourceMode === "topic") {
+        msg.textContent = "Masukkan judul/tema, instruksi, atau upload file.";
+        msg.className = "auth-msg error";
+        shakeEl(msg);
+        return;
+      }
+
+      const btn = document.getElementById("runAiNoteBtn");
+      btn.disabled = true; btn.classList.add("btn-shimmer"); btn.textContent = "Generating...";
+      try {
+        const { data: aiData, error: fnError } = await sb.functions.invoke("generate-study-material", {
+          body: { mode: invokeMode, lang: state.lang, text, fileBase64, mimeType, cardCount: 0 }
+        });
+        if (fnError) throw fnError;
+        const title = aiData?.note_title || topic || (document.getElementById("aiNoteFileInput").files?.[0]?.name || "Catatan AI");
+        const content = aiData?.note_markdown || `Ringkasan materi: ${topic}\n\n${extra}`.trim();
+        const { data: noteRow, error: insErr } = await sb.from("notes").insert([{
+          user_id: state.user.id, subject_id, title, content, updated_at: new Date().toISOString()
+        }]).select().single();
+        if (insErr) throw insErr;
+        state.notes.unshift({ ...noteRow, images: [] });
+        closeModal("aiNoteModal");
+        state.activeNoteId = noteRow.id;
+        renderAll();
+        showToast("✨ Catatan AI berhasil dibuat!");
+      } catch (err) {
+        let detail = err?.message || "Gagal generate catatan AI.";
+        try {
+          if (err?.context && typeof err.context.json === "function") {
+            const body = await err.context.json();
+            if (body?.error) detail = body.error;
+            else if (body?.message) detail = body.message;
+          }
+        } catch {}
+        msg.textContent = detail;
+        msg.className = "auth-msg error";
+        shakeEl(msg);
+      } finally {
+        btn.disabled = false; btn.classList.remove("btn-shimmer"); btn.textContent = "Generate Catatan";
+      }
+    };
+
     applyTheme();
     applyTranslations();
     placeCalendarCard();
@@ -3263,8 +3685,8 @@
     renderDecks();
     renderCalendar();
 
-    const cleanUrl = normalizeSupabaseUrl("https://cugzqjjbwjjpyooipkdu.supabase.co");
-    const cleanKey = String("sb_publishable_dl39dkkcHhE6wlq-GS6DvQ_1i61xc4N").trim();
+    const cleanUrl = normalizeSupabaseUrl(SUPABASE_URL);
+    const cleanKey = String(SUPABASE_ANON_KEY).trim();
     try {
       if (window.supabase && cleanUrl.startsWith("https://") && !cleanUrl.includes("GANTI_") && !cleanKey.includes("GANTI_")) {
         sb = window.supabase.createClient(cleanUrl, cleanKey);
