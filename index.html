@@ -904,7 +904,686 @@
       .note-editor-container { padding: 20px; }
       .cal-day { min-height: 64px; }
     }
-  </style>
+  
+/* ==================== GIZMO UI LAYER ==================== */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap');
+
+:root {
+  --gz-bg: #F2F6FA;
+  --gz-card: #FFFFFF;
+  --gz-navy: #1E213A;
+  --gz-border: #E5EAF1;
+  --gz-text: #1C1E2E;
+  --gz-muted: #6E7387;
+  --gz-hover: #F1F5F9;
+}
+[data-theme="dark"] {
+  --gz-bg: #0f111a;
+  --gz-card: rgba(24, 27, 38, 0.88);
+  --gz-navy: #f97316;
+  --gz-border: rgba(255, 255, 255, 0.12);
+  --gz-text: #fafafa;
+  --gz-muted: rgba(250, 250, 250, 0.66);
+  --gz-hover: rgba(255, 255, 255, 0.08);
+}
+
+.gz-brand-logo {
+  font-family: "Fredoka", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-main);
+  padding: 0 6px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.gz-sidebar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+.gz-study-btn {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 13px;
+  border: none;
+  background: #1E213A;
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(30, 33, 58, 0.22);
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+[data-theme="dark"] .gz-study-btn {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent-deep));
+  box-shadow: 0 6px 18px var(--accent-glow);
+}
+.gz-study-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+
+.gz-add-btn {
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: 13px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-elevated);
+  color: var(--text-main);
+  font-size: 13.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+.gz-add-btn:hover { background: var(--glass-bg-hover); transform: translateY(-1px); }
+
+.gz-sidebar-decks {
+  border-top: 1px solid var(--glass-border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.gz-sidebar-decks-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.gz-sidebar-deck-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.16s ease;
+}
+.gz-sidebar-deck-item:hover { background: var(--glass-bg-hover); }
+.gz-deck-color-sq {
+  width: 11px;
+  height: 11px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* Gizmo Home Layout inside Dashboard */
+.gz-home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+}
+.gz-home-center { display: flex; flex-direction: column; gap: 18px; }
+.gz-home-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 16px 12px 6px;
+  flex-wrap: wrap;
+}
+.gz-hero-float { animation: gzFloat 3.6s ease-in-out infinite; }
+@keyframes gzFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+.gz-hero-sub { font-size: 15px; color: var(--text-muted); font-weight: 600; }
+.gz-hero-title {
+  font-family: "Fredoka", sans-serif;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--text-main);
+}
+.gz-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: var(--glass-bg-elevated);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight);
+}
+.gz-search-plus {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: none;
+  background: var(--glass-bg-hover);
+  color: var(--text-main);
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.gz-search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: var(--text-main);
+  font-size: 15px;
+}
+.gz-source-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.gz-source-pill {
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-elevated);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.gz-source-pill:hover { transform: translateY(-2px); border-color: var(--accent-border); }
+
+.gz-promo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: var(--glass-bg-elevated);
+  border: 1px solid var(--glass-border);
+}
+.gz-jump-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.gz-jump-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: var(--glass-bg-elevated);
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.gz-jump-card:hover { transform: translateY(-2px); border-color: var(--accent-border); }
+.gz-ring {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* Right rail cards */
+.gz-home-right { display: flex; flex-direction: column; gap: 16px; }
+.gz-coin-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 20px 18px;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, #2D0C6B 0%, #5B21B6 50%, #7C3AED 100%);
+  box-shadow: 0 14px 30px rgba(76, 29, 149, 0.28);
+}
+.gz-coin-deco {
+  position: absolute;
+  border-radius: 50%;
+  background: #FBBF24;
+  border: 3px solid #FDE68A;
+  color: #92400E;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  opacity: 0.92;
+}
+.gz-stats-hearts {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  text-align: center;
+  margin-top: 12px;
+}
+.gz-heart-item { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; font-weight: 700; }
+
+/* Add Modal (Cards vs Notes like Gizmo screenshot) */
+.gz-choice-stack {
+  background: var(--glass-bg-elevated);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.gz-choice-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.16s ease;
+}
+.gz-choice-row + .gz-choice-row { border-top: 1px solid var(--glass-border); }
+.gz-choice-row:hover { background: var(--glass-bg-hover); }
+.gz-choice-left { display: flex; align-items: center; gap: 14px; }
+.gz-choice-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  background: var(--accent-soft);
+}
+
+/* Study Mode Picker (Memorise / AI Tutor / Quiz / Practice Test) */
+.gz-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.gz-mode-card {
+  padding: 16px 10px;
+  border-radius: 16px;
+  border: 2px solid var(--glass-border);
+  background: var(--glass-bg-elevated);
+  color: var(--text-main);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.gz-mode-card:hover { transform: translateY(-2px); }
+.gz-mode-card.active {
+  border-color: #22C55E;
+  background: linear-gradient(180deg, rgba(34, 197, 94, 0.16), rgba(34, 197, 94, 0.04));
+  box-shadow: 0 8px 20px rgba(34, 197, 94, 0.16);
+}
+.gz-mode-card .gz-mode-emoji { font-size: 32px; line-height: 1; }
+.gz-mode-card .gz-mode-title { font-size: 12.5px; font-weight: 800; }
+.gz-mode-card .gz-mode-sub { font-size: 10.5px; color: var(--text-muted); line-height: 1.25; }
+
+/* Deck Picker List inside Study Modal */
+.gz-pick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.gz-pick-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-elevated);
+  color: var(--text-main);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.gz-pick-item:hover, .gz-pick-item.selected {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+@media (max-width: 1080px) {
+  .gz-home-grid { grid-template-columns: 1fr; }
+  .gz-jump-grid { grid-template-columns: 1fr; }
+  .gz-mode-grid { grid-template-columns: repeat(2, 1fr); }
+  .gz-source-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+  
+.sg-loading-backdrop {
+  position: fixed; inset: 0; z-index: 350;
+  background: rgba(5, 8, 12, 0.72); backdrop-filter: blur(12px);
+  display: none; place-items: center; padding: 20px;
+}
+.sg-loading-backdrop.open { display: grid; }
+.sg-loading-card {
+  width: 100%; max-width: 390px; padding: 26px 24px;
+  text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+.sg-spinner {
+  width: 46px; height: 46px; border-radius: 50%;
+  border: 4px solid rgba(255,255,255,0.16); border-top-color: #f97316;
+  animation: sgSpin 0.85s linear infinite;
+}
+@keyframes sgSpin { to { transform: rotate(360deg); } }
+.sg-loading-bar { width: 100%; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
+.sg-loading-bar > div { width: 45%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #fb923c, #ea580c); animation: sgBarSlide 1.2s ease-in-out infinite; }
+@keyframes sgBarSlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+.quiz-options { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.quiz-option-btn { width: 100%; padding: 15px 18px; border-radius: 16px; border: 1.5px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06); color: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.quiz-option-btn.correct { border-color: #22c55e; background: rgba(34,197,94,0.18); }
+.quiz-option-btn.wrong { border-color: #fb7185; background: rgba(251,113,133,0.18); }
+.invite-template-box { width: 100%; min-height: 280px; padding: 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: rgba(12,12,14,0.75); color: #fafafa; font-size: 12.5px; line-height: 1.6; }
+
+</style>
+
+<style id="sg-deck-study-v2-css">
+  .fc-deck-manager {
+    display: none;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .fc-deck-manager.active { display: flex; }
+
+  .fc-dm-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .fc-dm-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .fc-dm-title-input {
+    font-size: 22px;
+    font-weight: 800;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: var(--text-main);
+    padding: 4px 8px;
+    min-width: 240px;
+  }
+  .fc-dm-title-input:focus {
+    outline: none;
+    border-color: var(--accent-border);
+    background: var(--input-bg);
+  }
+
+  .fc-quick-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(130px, 1fr));
+    gap: 10px;
+  }
+  .fc-quick-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 14px 10px;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg-elevated);
+    color: var(--text-main);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .fc-quick-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-border);
+  }
+  .fc-quick-tile span.ico { font-size: 22px; }
+
+  .fc-dm-meta-grid {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .fc-cards-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .fc-card-editor-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--glass-bg-elevated);
+    border: 1px solid var(--glass-border);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .fc-card-editor-row:focus-within {
+    border-color: var(--accent-border);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+  .fc-card-row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .fc-card-qa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  /* Interactive Flashcard Study (Image 4 inspired + typed similarity check) */
+  .fc-study-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .fc-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .fc-progress-track {
+    flex: 1;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--breakdown-bg);
+    border: 1px solid var(--glass-border);
+    overflow: hidden;
+  }
+  .fc-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #22c55e, var(--accent));
+    transition: width 0.35s var(--ease-spring);
+  }
+
+  .fc-prompt-box {
+    position: relative;
+    padding: 26px 24px;
+    border-radius: 20px;
+    border: 2px solid var(--glass-border);
+    background: var(--glass-bg-elevated);
+    box-shadow: var(--glass-highlight);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .fc-prompt-box.state-correct {
+    border-color: #22c55e;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22), 0 18px 40px rgba(34, 197, 94, 0.18);
+    animation: fcPopSuccess 0.42s var(--ease-spring);
+  }
+  .fc-prompt-box.state-partial {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+  }
+  .fc-prompt-box.state-wrong {
+    border-color: #fb7185;
+    box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.2);
+    animation: shakeX 0.36s var(--ease-snap);
+  }
+  @keyframes fcPopSuccess {
+    0% { transform: scale(0.98); }
+    50% { transform: scale(1.015); }
+    100% { transform: scale(1); }
+  }
+
+  .fc-answer-panel {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .fc-answer-input {
+    width: 100%;
+    min-height: 92px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1.5px solid var(--glass-border);
+    background: var(--input-bg);
+    color: var(--text-main);
+    font-size: 15px;
+    line-height: 1.55;
+    resize: vertical;
+    outline: none;
+  }
+  .fc-answer-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .fc-feedback-banner {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    border: 1.5px solid var(--glass-border);
+    background: var(--glass-bg-elevated);
+    margin-top: 12px;
+    animation: viewIn 0.28s var(--ease-spring) both;
+  }
+  .fc-feedback-banner.show { display: flex; }
+  .fc-feedback-banner.correct {
+    border-color: rgba(34, 197, 94, 0.65);
+    background: rgba(34, 197, 94, 0.14);
+  }
+  .fc-feedback-banner.wrong {
+    border-color: rgba(251, 113, 133, 0.65);
+    background: rgba(251, 113, 133, 0.12);
+  }
+
+  .fc-gizmo-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .fc-gizmo-action-btn {
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg-elevated);
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+  .fc-gizmo-action-btn:hover { transform: translateY(-1px); border-color: var(--accent-border); }
+
+  /* Summary Screen */
+  .fc-summary-card {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+    padding: 36px 24px;
+    border-radius: 22px;
+    background: var(--glass-bg-elevated);
+    border: 1px solid var(--accent-border);
+    animation: viewIn 0.35s var(--ease-spring) both;
+  }
+  .fc-summary-card.show { display: flex; }
+  .fc-score-ring {
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    font-weight: 900;
+    border: 6px solid #22c55e;
+    background: rgba(34, 197, 94, 0.14);
+    box-shadow: 0 12px 32px rgba(34, 197, 94, 0.22);
+  }
+  .fc-summary-breakdown {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+
+  @media (max-width: 820px) {
+    .fc-quick-strip { grid-template-columns: repeat(2, 1fr); }
+    .fc-dm-meta-grid { grid-template-columns: 1fr; }
+    .fc-card-qa-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
 </head>
 <body>
   <div class="aurora">
@@ -1078,6 +1757,14 @@
         </div>
       </div>
 
+      <div class="gz-brand-logo">
+        <span>Gizmo</span>
+        <span style="font-size:11px; font-weight:700; color:var(--text-muted); font-family:inherit;">StudyGlass</span>
+      </div>
+      <div class="gz-sidebar-actions">
+        <button type="button" class="gz-study-btn" id="gzStudyBtn">🎮 Study</button>
+        <button type="button" class="gz-add-btn" id="gzAddBtn">+ Add</button>
+      </div>
       <nav class="nav">
         <button type="button" class="nav-btn active" data-view="dashboard"><span>🏠</span> <span data-i18n="nav_dashboard">Dashboard</span></button>
         <button type="button" class="nav-btn" data-view="tasks"><span>📝</span> <span data-i18n="nav_tasks">Tugas & Ulangan</span></button>
@@ -1088,6 +1775,14 @@
         <button type="button" class="nav-btn" data-view="focus"><span>⏱️</span> <span data-i18n="nav_focus">Timer & Fokus</span></button>
         <button type="button" class="nav-btn" data-view="calendar"><span>📅</span> <span data-i18n="nav_calendar">Kalender</span></button>
       </nav>
+
+      <div class="gz-sidebar-decks">
+        <div class="gz-sidebar-decks-head">
+          <span>My decks</span>
+          <button type="button" class="btn btn-sm" style="padding:2px 7px; font-size:11px;" onclick="openGizmoAddModal()" title="Buat Flashcards atau Catatan">+</button>
+        </div>
+        <div id="gzSidebarDeckList"></div>
+      </div>
 
       <div class="sidebar-footer">
         <button type="button" class="btn btn-sm btn-pro" id="sidebarUpgradeBtn" style="width:100%;" data-i18n="btn_upgrade_pro">Upgrade ke Pro</button>
@@ -1132,6 +1827,119 @@
 
       <!-- Dashboard -->
       <section class="view active" id="view-dashboard">
+        <div class="gz-home-grid">
+          <div class="gz-home-center">
+            <!-- Hero -->
+            <div class="gz-home-hero">
+              <div class="gz-hero-float" aria-hidden="true">
+                <svg width="128" height="116" viewBox="0 0 160 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="sgDragonBody" x1="25" y1="20" x2="135" y2="120" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#34d399"/>
+                      <stop offset="52%" stop-color="#10b981"/>
+                      <stop offset="100%" stop-color="#047857"/>
+                    </linearGradient>
+                    <linearGradient id="sgDragonGold" x1="40" y1="15" x2="120" y2="95" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#fef08a"/>
+                      <stop offset="60%" stop-color="#f59e0b"/>
+                      <stop offset="100%" stop-color="#b45309"/>
+                    </linearGradient>
+                    <linearGradient id="sgDragonWing" x1="10" y1="25" x2="150" y2="90" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.92"/>
+                      <stop offset="100%" stop-color="#ea580c" stop-opacity="0.55"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M44 62 C18 32, 6 44, 14 70 C20 86, 36 86, 46 80 L34 68 L48 68 Z" fill="url(#sgDragonWing)" stroke="#fde68a" stroke-width="1.5"/>
+                  <path d="M116 62 C142 32, 154 44, 146 70 C140 86, 124 86, 114 80 L126 68 L112 68 Z" fill="url(#sgDragonWing)" stroke="#fde68a" stroke-width="1.5"/>
+                  <path d="M56 36 C44 16, 34 18, 42 34 C46 42, 52 44, 58 44 Z" fill="url(#sgDragonGold)"/>
+                  <path d="M104 36 C116 16, 126 18, 118 34 C114 42, 108 44, 102 44 Z" fill="url(#sgDragonGold)"/>
+                  <path d="M80 18 L86 32 L96 26 L92 40 L68 40 L64 26 L74 32 Z" fill="url(#sgDragonGold)"/>
+                  <ellipse cx="80" cy="64" rx="34" ry="28" fill="url(#sgDragonBody)" stroke="#a7f3d0" stroke-width="1.5"/>
+                  <path d="M52 68 C52 84, 66 94, 80 94 C94 94, 108 84, 108 68 C98 76, 62 76, 52 68 Z" fill="#ecfdf5" fill-opacity="0.9"/>
+                  <ellipse cx="64" cy="58" rx="9" ry="7" fill="#06281e"/>
+                  <ellipse cx="96" cy="58" rx="9" ry="7" fill="#06281e"/>
+                  <ellipse cx="64" cy="58" rx="5.5" ry="4.5" fill="#fde047"/>
+                  <ellipse cx="96" cy="58" rx="5.5" ry="4.5" fill="#fde047"/>
+                  <path d="M64 54 L64 62 M96 54 L96 62" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="72" cy="72" r="2.6" fill="#064e3b"/>
+                  <circle cx="88" cy="72" r="2.6" fill="#064e3b"/>
+                  <path d="M65 79 L68 87 L71 80 Z" fill="#ffffff"/>
+                  <path d="M95 79 L92 87 L89 80 Z" fill="#ffffff"/>
+                  <path d="M48 92 Q80 106 112 92 L106 114 Q80 124 54 114 Z" fill="#ea580c" stroke="#fed7aa" stroke-width="1.4"/>
+                  <path d="M88 106 L98 128 L108 124 L99 104 Z" fill="#f97316"/>
+                </svg>
+              </div>
+              <div>
+                <div class="gz-hero-sub">What shall we</div>
+                <div class="gz-hero-title">Study?</div>
+              </div>
+            </div>
+
+            <!-- Study Search Input -->
+            <div class="gz-search-box">
+              <button type="button" class="gz-search-plus" onclick="openGizmoAddModal()" title="Tambah Catatan atau Flashcards">+</button>
+              <input type="text" id="gzHomeStudyInput" class="gz-search-input" placeholder="I want to study..." />
+              <button type="button" class="btn btn-primary btn-sm" id="gzHomeStudyGoBtn">Study</button>
+            </div>
+
+            <!-- Source Pills -->
+            <div class="gz-source-row">
+              <button type="button" class="gz-source-pill" onclick="openGizmoSource('file')">⬆️ File</button>
+              <button type="button" class="gz-source-pill" onclick="openGizmoSource('manual')">📄 Paste</button>
+              <button type="button" class="gz-source-pill" onclick="openGizmoSource('note')">▶️ Notes</button>
+              <button type="button" class="gz-source-pill" onclick="openGizmoAddModal()">⌄ More</button>
+            </div>
+
+            <!-- Promo Banner -->
+            <div class="gz-promo-banner">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span style="font-size:26px;">🚀</span>
+                <div>
+                  <div style="font-size:13.5px; font-weight:800;">Skip all timeouts</div>
+                  <div class="hint-text">Get StudyGlass Unlimited (Pro)</div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-sm" onclick="openUpgradeModal()">Claim</button>
+            </div>
+
+            <!-- Jump back in -->
+            <div>
+              <div class="section-header" style="margin-bottom:10px;">
+                <h3>Jump back in</h3>
+                <button type="button" class="btn btn-sm" onclick="switchView('flashcards')">View all</button>
+              </div>
+              <div class="gz-jump-grid" id="gzJumpBackGrid"></div>
+            </div>
+          </div>
+
+          <!-- Right Rail -->
+          <div class="gz-home-right">
+            <div class="gz-coin-card">
+              <div class="gz-coin-deco" style="width:48px; height:48px; top:-10px; left:-10px; font-size:18px;">★</div>
+              <div class="gz-coin-deco" style="width:42px; height:42px; top:16px; right:-12px; font-size:15px;">★</div>
+              <div style="position:relative; z-index:1;">
+                <div style="font-size:12px; opacity:0.9; font-weight:600;">Earn 1,000 free</div>
+                <div style="font-family:'Fredoka',sans-serif; font-size:34px; font-weight:700; line-height:1.1;">Coins</div>
+                <div style="font-size:11px; opacity:0.85; margin-bottom:12px;">Every time you invite a friend!</div>
+                <button type="button" class="btn" style="width:100%; background:#fff; color:#1C1E2E; font-weight:800; border:none;" onclick="copyGizmoInvite()">👤+ Invite friends</button>
+              </div>
+            </div>
+
+            <div class="card glass" style="padding:16px;">
+              <div style="display:flex; align-items:center; gap:8px; font-size:18px; font-weight:800;">
+                <span style="width:26px; height:26px; border-radius:50%; background:#FBBF24; color:#92400E; display:grid; place-items:center; font-size:12px;">★</span>
+                <span id="gzCoinDisplay">2,198</span>
+              </div>
+              <div class="gz-stats-hearts">
+                <div class="gz-heart-item"><span style="font-size:20px;">💖</span><span id="gzStatTasks">0</span></div>
+                <div class="gz-heart-item"><span style="font-size:20px;">💙</span><span id="gzStatNotes">0</span></div>
+                <div class="gz-heart-item"><span style="font-size:20px;">🗝️</span><span id="gzStatDecks">0</span></div>
+                <div class="gz-heart-item"><span style="font-size:20px;">🛡️</span><span id="gzStatSubj">0</span></div>
+                <div class="gz-heart-item"><span style="font-size:20px;">🔥</span><span>1</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="grid-3">
           <div class="card glass stagger-item" style="--stagger-delay:0ms">
             <div class="stat-label" data-i18n="stat_pending_tasks">Tugas Belum Selesai</div>
@@ -1286,44 +2094,144 @@
           <div class="grid-2" id="deckList"></div>
         </div>
 
-        <div class="card glass" id="reviewPanel" style="display:none;">
-          <div class="section-header">
+        <div class="card glass fc-deck-manager" id="deckManagerPanel">
+          <div class="fc-dm-hero">
             <div>
-              <h3 id="reviewDeckTitle">Deck</h3>
-              <p class="hint-text" id="reviewProgressText">0 / 0</p>
+              <div class="fc-dm-title-row">
+                <button type="button" class="btn btn-sm" onclick="closeDeckManager()">← Kembali</button>
+                <span class="gz-deck-color-sq" id="dmSubjectDot" style="width:16px;height:16px;border-radius:6px;background:var(--accent);"></span>
+                <input type="text" id="dmDeckTitleInput" class="fc-dm-title-input" placeholder="Judul Deck" />
+              </div>
+              <div class="hint-text" style="margin-top:6px; padding-left:4px;" id="dmOwnerMeta">by you · Mode Edit Kartu</div>
             </div>
-            <div style="display:flex; gap:8px;">
-              <button type="button" class="btn btn-sm" id="editActiveDeckBtn" onclick="state.activeDeckId && openEditDeckModal(state.activeDeckId)">✏️ Edit Deck</button>
-              <button type="button" class="btn btn-sm" id="backToDecksBtn">← <span data-i18n="btn_back">Kembali</span></button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-danger" id="dmDeleteDeckBtn">🗑️ Hapus Deck</button>
+              <button type="button" class="btn btn-sm" id="dmSaveDeckBtn">💾 Simpan Deck</button>
+              <button type="button" class="btn btn-primary btn-sm" id="dmStudyDeckBtn">🎮 Study deck</button>
             </div>
           </div>
 
-          <div class="fc-perspective">
-            <div class="fc-card" id="flashcardStage" onclick="flipActiveCard()">
-              <div class="fc-face front">
-                <span class="badge">FRONT / PERTANYAAN</span>
-                <div id="cardFrontContent" style="font-size:20px; font-weight:700; margin-top:14px; line-height:1.5;">-</div>
-                <span class="hint-text" style="margin-top:14px;">Klik kartu untuk membalik</span>
-              </div>
-              <div class="fc-face back">
-                <span class="badge badge-type-tugas">BACK / JAWABAN</span>
-                <div id="cardBackContent" style="font-size:20px; font-weight:700; margin-top:14px; line-height:1.5;">-</div>
-                <span class="hint-text" style="margin-top:14px;">Nilai penguasaanmu di bawah</span>
-              </div>
+          <div class="fc-quick-strip">
+            <button type="button" class="fc-quick-tile" onclick="dmTriggerImport()">
+              <span class="ico">🪄</span>
+              <span>Add import (AI)</span>
+            </button>
+            <button type="button" class="fc-quick-tile" onclick="dmOpenNote()">
+              <span class="ico">📝</span>
+              <span>Add / Buka notes</span>
+            </button>
+            <button type="button" class="fc-quick-tile" onclick="dmAddCardRow()">
+              <span class="ico">🃏</span>
+              <span>Add card</span>
+            </button>
+            <button type="button" class="fc-quick-tile" onclick="dmFocusSearch()">
+              <span class="ico">🔍</span>
+              <span>Cari kartu</span>
+            </button>
+          </div>
+
+          <div class="fc-dm-meta-grid">
+            <div class="form-group">
+              <label>Mata Pelajaran</label>
+              <select id="dmSubjectSelect" class="select"></select>
+            </div>
+            <div class="form-group">
+              <label>Ringkasan Catatan (opsional)</label>
+              <textarea id="dmSummaryInput" class="textarea" rows="2" placeholder="Ringkasan singkat deck..."></textarea>
             </div>
           </div>
 
-          <div style="display:flex; gap:10px; justify-content:center; margin-top:18px; flex-wrap:wrap;">
-            <button type="button" class="btn" onclick="stepReviewCard(-1, 'right')">⬅️ Back</button>
-            <button type="button" class="btn btn-danger" onclick="rateCard(0, 'left')">😓 Lupa</button>
-            <button type="button" class="btn" onclick="rateCard(1, 'left')">🤔 Ragu</button>
-            <button type="button" class="btn btn-primary" onclick="rateCard(2, 'right')">✅ Hafal</button>
-            <button type="button" class="btn" onclick="stepReviewCard(1, 'left')">Next ➡️</button>
+          <div class="fc-cards-toolbar">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <h4 style="font-size:15px; font-weight:800;" id="dmCardsCountLabel">Cards (0)</h4>
+              <input type="text" id="dmCardSearchInput" class="input" style="width:240px; padding:7px 11px;" placeholder="Cari pertanyaan atau jawaban..." oninput="renderDeckManagerCards()" />
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="dmAddCardRow()">+ Tambah Kartu</button>
+          </div>
+
+          <div id="dmCardsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+
+        <div class="card glass" id="reviewPanel" style="display:none;">
+          <div class="fc-study-topbar">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" id="backToDecksBtn">✕ Keluar</button>
+              <div>
+                <h3 id="reviewDeckTitle" style="font-size:17px;">Deck</h3>
+                <p class="hint-text" id="reviewProgressText">0 / 0</p>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" id="editActiveDeckBtn" onclick="state.activeDeckId && openDeckManager(state.activeDeckId)">✏️ Edit Kartu</button>
+              <button type="button" class="btn btn-sm" id="toggleFlipPreviewBtn" onclick="flipActiveCard()">🔄 Balik Kartu</button>
+            </div>
+          </div>
+
+          <div class="fc-progress-wrap">
+            <div class="fc-progress-track">
+              <div class="fc-progress-fill" id="fcProgressFill"></div>
+            </div>
+            <span class="badge" id="fcScoreBadge">Benar: 0</span>
+          </div>
+
+          <div id="fcStudyActiveStage">
+            <div class="fc-prompt-box" id="fcPromptBox">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                <span class="badge" id="fcStatusTag">🎯 Jawab dengan definisi sendiri</span>
+                <span class="hint-text" id="fcSimilarityPill"></span>
+              </div>
+              <div id="cardFrontContent" style="font-size:21px; font-weight:700; line-height:1.5;">-</div>
+              <div id="fcHintBox" class="hint-text" style="display:none; margin-top:12px; padding:10px 12px; border-radius:12px; background:var(--breakdown-bg); border:1px dashed var(--accent-border);"></div>
+              <div id="cardBackContent" style="display:none; margin-top:14px; padding:14px 16px; border-radius:14px; background:var(--accent-soft); border:1px solid var(--accent-border); font-size:15px; line-height:1.55;"></div>
+            </div>
+
+            <div class="fc-answer-panel" id="fcAnswerPanel">
+              <textarea id="fcUserAnswerInput" class="fc-answer-input" placeholder="Ketik jawaban atau definisi kamu di sini... (Enter untuk cek, Shift+Enter baris baru)"></textarea>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm" onclick="stepReviewCard(-1, 'right')">⬅️ Sebelumnya</button>
+                  <button type="button" class="btn btn-sm" onclick="skipCurrentCard()">Lewati ➡️</button>
+                </div>
+                <button type="button" class="btn btn-primary" id="fcCheckAnswerBtn" onclick="submitFlashcardAnswer()">✓ Cek Jawaban</button>
+              </div>
+            </div>
+
+            <div class="fc-feedback-banner" id="fcFeedbackBanner">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                <strong id="fcFeedbackTitle" style="font-size:15px;"></strong>
+                <span class="badge" id="fcFeedbackScore"></span>
+              </div>
+              <div id="fcFeedbackDesc" style="font-size:13.5px; line-height:1.55;"></div>
+              <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" id="fcMarkCorrectOverrideBtn" style="display:none;" onclick="overrideCurrentAsCorrect()">✓ Anggap Benar</button>
+                <button type="button" class="btn btn-primary btn-sm" id="fcNextCardBtn" onclick="advanceFlashcardSession()">Lanjut ke Kartu Berikutnya →</button>
+              </div>
+            </div>
+
+            <div class="fc-gizmo-actions">
+              <button type="button" class="fc-gizmo-action-btn" onclick="showCardHint()">🔑 Hint</button>
+              <button type="button" class="fc-gizmo-action-btn" onclick="revealCardAnswer()">🔍 Reveal</button>
+              <button type="button" class="fc-gizmo-action-btn" onclick="explainCardAnswer()">💡 Explain</button>
+              <button type="button" class="fc-gizmo-action-btn" onclick="openInviteModal()">💬 Ask a friend</button>
+            </div>
+          </div>
+
+          <div class="fc-summary-card" id="fcSummaryCard">
+            <div class="fc-score-ring" id="fcSummaryRing">0/0</div>
+            <div>
+              <h3 style="font-size:24px; font-weight:800;" id="fcSummaryHeading">Sesi Flashcards Selesai!</h3>
+              <p class="hint-text" style="font-size:14px; margin-top:6px;" id="fcSummarySubtitle">Kamu menjawab 0/0 flashcards dengan benar.</p>
+            </div>
+            <div class="fc-summary-breakdown" id="fcSummaryBreakdown"></div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:6px;">
+              <button type="button" class="btn btn-primary" id="fcRetryBtn" onclick="restartFlashcardSession()">🔄 Latihan Lagi</button>
+              <button type="button" class="btn" id="fcFinishBtn" onclick="finishFlashcardSession()">✅ Selesai</button>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Class Schedule (Senin - Jumat) -->
+            <!-- Class Schedule (Senin - Jumat) -->
       <section class="view" id="view-schedule">
         <div class="card glass">
           <div class="section-header">
@@ -1404,6 +2312,102 @@
     </main>
   </div>
 
+  <!-- Gizmo Add Modal (Cards vs Notes) -->
+  <div class="modal-backdrop" id="gizmoAddModal">
+    <div class="modal glass" style="max-width:460px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:26px;">👾</span>
+          <div>
+            <h3 style="font-size:17px;">Gizmo</h3>
+            <p class="hint-text">Mau buat apa hari ini?</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeModal('gizmoAddModal')">✕</button>
+      </div>
+
+      <div class="gz-choice-stack">
+        <button type="button" class="gz-choice-row" onclick="gizmoChooseCreate('cards')">
+          <div class="gz-choice-left">
+            <div class="gz-choice-icon" style="background:rgba(56,189,248,0.18);">🃏</div>
+            <div>
+              <div style="font-size:15px; font-weight:800;">Cards</div>
+              <div class="hint-text">Create flashcards (AI / Manual)</div>
+            </div>
+          </div>
+          <span style="font-size:18px; color:var(--text-muted);">›</span>
+        </button>
+
+        <button type="button" class="gz-choice-row" onclick="gizmoChooseCreate('notes')">
+          <div class="gz-choice-left">
+            <div class="gz-choice-icon" style="background:rgba(249,115,22,0.18);">📝</div>
+            <div>
+              <div style="font-size:15px; font-weight:800;">Notes</div>
+              <div class="hint-text">Create freeform notes or AI summary</div>
+            </div>
+          </div>
+          <span style="font-size:18px; color:var(--text-muted);">›</span>
+        </button>
+      </div>
+
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn btn-sm" onclick="gizmoChooseCreate('ai-note')">✨ AI Catatan</button>
+        <button type="button" class="btn btn-sm" onclick="gizmoChooseCreate('ai-cards')">✨ AI Flashcards</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gizmo Study Modal (Pick Mode, Subject, Deck/Note) -->
+  <div class="modal-backdrop" id="gizmoStudyModal">
+    <div class="modal glass" style="max-width:680px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:26px;">👾</span>
+          <div>
+            <h3 style="font-size:17px;">Start learning</h3>
+            <p class="hint-text">Pilih mode belajar, mapel, serta catatan atau flashcards yang mau dipelajari</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeModal('gizmoStudyModal')">✕</button>
+      </div>
+
+      <div class="gz-mode-grid" id="gzModeGrid">
+        <button type="button" class="gz-mode-card active" data-gz-mode="memorise" onclick="selectGizmoMode('memorise')">
+          <span class="gz-mode-emoji">🐘</span>
+          <span class="gz-mode-title">Memorise</span>
+          <span class="gz-mode-sub">Active recall quizzes</span>
+        </button>
+        <button type="button" class="gz-mode-card" data-gz-mode="notes" onclick="selectGizmoMode('notes')">
+          <span class="gz-mode-emoji">🦉</span>
+          <span class="gz-mode-title">Read Notes</span>
+          <span class="gz-mode-sub">Learn step by step</span>
+        </button>
+        <button type="button" class="gz-mode-card" data-gz-mode="focus" onclick="selectGizmoMode('focus')">
+          <span class="gz-mode-emoji">🕹️</span>
+          <span class="gz-mode-title">Focus Mode</span>
+          <span class="gz-mode-sub">Timer &amp; deep study</span>
+        </button>
+        <button type="button" class="gz-mode-card" data-gz-mode="test" onclick="selectGizmoMode('test')">
+          <span class="gz-mode-emoji">🎯</span>
+          <span class="gz-mode-title">Practice Test</span>
+          <span class="gz-mode-sub">See if you're ready</span>
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label>Pilih Mata Pelajaran</label>
+        <select id="gzStudySubjectSelect" class="select" onchange="renderGizmoStudyPicker()"></select>
+      </div>
+
+      <div class="form-group">
+        <label id="gzStudyPickerLabel">Pilih Flashcards / Catatan</label>
+        <div class="gz-pick-list" id="gzStudyPickerList"></div>
+      </div>
+
+      <button type="button" class="gz-study-btn" style="padding:13px;" onclick="startGizmoLearning()">Start learning</button>
+    </div>
+  </div>
+
   <!-- Upgrade Pro Modal -->
   <div class="modal-backdrop" id="upgradeModal">
     <div class="modal glass" style="max-width:500px;">
@@ -1472,9 +2476,9 @@
         </select>
       </div>
 
-      <div class="form-group" id="aiNotePickerWrap" style="display:none;">
+      <div class="form-group" id="aiNoteRefPickerWrap" style="display:none;">
         <label>Pilih Catatan</label>
-        <select id="aiNoteSelect" class="select"></select>
+        <select id="aiNoteRefSelect" class="select"></select>
       </div>
 
       <div class="form-group" id="aiFileWrap" style="display:none;">
@@ -1688,9 +2692,9 @@
           <option value="note">Ambil dari Catatan yang Sudah Ada</option>
         </select>
       </div>
-      <div class="form-group" id="aiNotePickerWrap" style="display:none;">
+      <div class="form-group" id="aiNoteRefPickerWrap" style="display:none;">
         <label>Pilih Catatan</label>
-        <select id="aiNoteSelect" class="select"></select>
+        <select id="aiNoteRefSelect" class="select"></select>
       </div>
       <div class="form-group" id="aiNoteFileWrap" style="display:none;">
         <label>File PDF / PNG / JPG / TXT / MD (maks 10MB)</label>
@@ -2342,7 +3346,7 @@
         const count = (d.flashcards || []).length;
         const sub = getSubject(d.subject_id);
         return `
-          <div class="item-card note-card stagger-item" style="--stagger-delay:${Math.min(i * 65, 380)}ms" onclick="startReviewDeck('${escapeHtml(d.id)}')">
+          <div class="item-card note-card stagger-item" style="--stagger-delay:${Math.min(i * 65, 380)}ms" onclick="openDeckManager('${escapeHtml(d.id)}')">
             <div style="flex:1; min-width:0;">
               <div class="item-title">${escapeHtml(d.title || "Deck")}</div>
               <div class="meta">
@@ -2624,7 +3628,7 @@
       document.getElementById("aiNotePickerWrap").style.display = mode === "note" ? "flex" : "none";
       document.getElementById("aiFileWrap").style.display = mode === "file" ? "flex" : "none";
       if (mode === "note") {
-        document.getElementById("aiNoteSelect").innerHTML = state.notes
+        document.getElementById("aiNoteRefSelect").innerHTML = state.notes
           .map(n => `<option value="${escapeHtml(n.id)}">${escapeHtml(n.title || "Catatan")}</option>`).join("");
       }
     };
@@ -2679,7 +3683,7 @@
       let invokeMode = mode;
 
       if (mode === "note") {
-        const n = state.notes.find(x => x.id === document.getElementById("aiNoteSelect").value);
+        const n = state.notes.find(x => x.id === document.getElementById("aiNoteRefSelect").value);
         text = `${n?.title || ""}\n${n?.content || ""}\n${extraText}`.trim();
       } else if (mode === "file") {
         const file = document.getElementById("aiFileInput").files?.[0];
@@ -3566,7 +4570,7 @@
       document.getElementById("aiNotePickerWrap").style.display = mode === "note" ? "flex" : "none";
       document.getElementById("aiNoteFileWrap").style.display = mode === "file" ? "flex" : "none";
       if (mode === "note") {
-        document.getElementById("aiNoteSelect").innerHTML = state.notes
+        document.getElementById("aiNoteRefSelect").innerHTML = state.notes
           .map(n => `<option value="${escapeHtml(n.id)}">${escapeHtml(n.title || "Catatan")}</option>`).join("");
       }
     };
@@ -3607,7 +4611,7 @@
       let mimeType = "";
 
       if (sourceMode === "note") {
-        const refNote = state.notes.find(n => n.id === document.getElementById("aiNoteSelect").value);
+        const refNote = state.notes.find(n => n.id === document.getElementById("aiNoteRefSelect").value);
         text = `Buatkan catatan belajar terstruktur berdasarkan catatan berikut:\n${refNote?.title || ""}\n${refNote?.content || ""}\nTema: ${topic}\n${extra}`.trim();
       } else if (sourceMode === "file") {
         const file = document.getElementById("aiNoteFileInput").files?.[0];
@@ -3699,5 +4703,1018 @@
       showAuthMsg("Supabase init error: " + (err?.message || err), "error");
     }
   </script>
+
+  <script>
+    // ==================== GIZMO UI LOGIC ====================
+    let gzSelectedMode = "memorise";
+    let gzSelectedItem = null; // { kind: 'deck'|'note', id }
+
+    window.openGizmoAddModal = () => openModal("gizmoAddModal");
+
+    window.gizmoChooseCreate = (choice) => {
+      closeModal("gizmoAddModal");
+      if (choice === "cards" || choice === "ai-cards") {
+        switchView("flashcards");
+        document.getElementById("openAiGenModalBtn")?.click();
+      } else if (choice === "notes") {
+        switchView("notes");
+        document.getElementById("addNoteBtn")?.click();
+      } else if (choice === "ai-note") {
+        switchView("notes");
+        document.getElementById("openAiNoteModalBtn")?.click();
+      }
+    };
+
+    window.openGizmoSource = (mode) => {
+      switchView("flashcards");
+      document.getElementById("openAiGenModalBtn")?.click();
+      setTimeout(() => {
+        const sel = document.getElementById("aiSourceMode");
+        if (sel) {
+          sel.value = mode;
+          sel.dispatchEvent(new Event("change"));
+        }
+      }, 60);
+    };
+
+    window.copyGizmoInvite = () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).catch(() => {});
+      showToast("🔗 Link invite disalin! Ajak teman belajar bareng.");
+    };
+
+    window.openGizmoStudyModal = () => {
+      const sel = document.getElementById("gzStudySubjectSelect");
+      if (sel) {
+        sel.innerHTML = `<option value="all">Semua Mapel</option>` +
+          state.subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join("");
+      }
+      gzSelectedItem = null;
+      selectGizmoMode(gzSelectedMode);
+      openModal("gizmoStudyModal");
+    };
+
+    window.selectGizmoMode = (mode) => {
+      gzSelectedMode = mode;
+      document.querySelectorAll("[data-gz-mode]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.gzMode === mode);
+      });
+      renderGizmoStudyPicker();
+    };
+
+    window.renderGizmoStudyPicker = () => {
+      const subjId = document.getElementById("gzStudySubjectSelect")?.value || "all";
+      const listEl = document.getElementById("gzStudyPickerList");
+      const labelEl = document.getElementById("gzStudyPickerLabel");
+      if (!listEl) return;
+
+      const decks = state.decks.filter(d => subjId === "all" || d.subject_id === subjId);
+      const notes = state.notes.filter(n => subjId === "all" || n.subject_id === subjId);
+
+      let items = [];
+      if (gzSelectedMode === "notes") {
+        labelEl.textContent = "Pilih Catatan yang mau dipelajari:";
+        items = notes.map(n => ({ kind: "note", id: n.id, title: n.title || "Catatan", sub: getSubject(n.subject_id).name, color: getSubject(n.subject_id).color, meta: `${(n.content || "").length} kar` }));
+      } else if (gzSelectedMode === "focus") {
+        labelEl.textContent = "Pilih Catatan atau Flashcards (opsional untuk Timer Fokus):";
+        items = [
+          ...decks.map(d => ({ kind: "deck", id: d.id, title: d.title || "Deck", sub: getSubject(d.subject_id).name, color: getSubject(d.subject_id).color, meta: `${(d.flashcards || []).length} kartu` })),
+          ...notes.map(n => ({ kind: "note", id: n.id, title: n.title || "Catatan", sub: getSubject(n.subject_id).name, color: getSubject(n.subject_id).color, meta: "Catatan" }))
+        ];
+      } else {
+        labelEl.textContent = "Pilih Deck Flashcards yang mau dipelajari:";
+        items = decks.map(d => ({ kind: "deck", id: d.id, title: d.title || "Deck", sub: getSubject(d.subject_id).name, color: getSubject(d.subject_id).color, meta: `${(d.flashcards || []).length} kartu` }));
+      }
+
+      if (!items.length) {
+        listEl.innerHTML = `<div class="empty" style="padding:16px;">Belum ada ${gzSelectedMode === "notes" ? "catatan" : "deck"} untuk mapel ini. Klik <strong>+ Add</strong> untuk membuat!</div>`;
+        gzSelectedItem = null;
+        return;
+      }
+
+      if (!gzSelectedItem || !items.some(it => it.kind === gzSelectedItem.kind && it.id === gzSelectedItem.id)) {
+        gzSelectedItem = { kind: items[0].kind, id: items[0].id };
+      }
+
+      listEl.innerHTML = items.map(it => {
+        const active = gzSelectedItem && gzSelectedItem.kind === it.kind && gzSelectedItem.id === it.id;
+        return `
+          <button type="button" class="gz-pick-item ${active ? "selected" : ""}" onclick="pickGizmoStudyItem('${it.kind}', '${escapeHtml(it.id)}')">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <span class="gz-deck-color-sq" style="background:${escapeHtml(it.color)};"></span>
+              <div style="min-width:0;">
+                <div style="font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(it.title)}</div>
+                <div class="hint-text">${escapeHtml(it.sub)} · ${it.kind === "deck" ? "Flashcards" : "Catatan"}</div>
+              </div>
+            </div>
+            <span class="badge">${escapeHtml(it.meta)}</span>
+          </button>
+        `;
+      }).join("");
+    };
+
+    window.pickGizmoStudyItem = (kind, id) => {
+      gzSelectedItem = { kind, id };
+      renderGizmoStudyPicker();
+    };
+
+    window.startGizmoLearning = () => {
+      closeModal("gizmoStudyModal");
+      if (gzSelectedMode === "focus") {
+        switchView("focus");
+        showToast("⏱️ Mode Fokus siap dimulai!");
+        return;
+      }
+      if (!gzSelectedItem) {
+        openGizmoAddModal();
+        return;
+      }
+      if (gzSelectedItem.kind === "note") {
+        switchView("notes");
+        openNoteEditor(gzSelectedItem.id);
+      } else {
+        switchView("flashcards");
+        startReviewDeck(gzSelectedItem.id);
+      }
+    };
+
+    function renderGizmoUI() {
+      // Sidebar My decks
+      const sList = document.getElementById("gzSidebarDeckList");
+      if (sList) {
+        if (!state.decks.length && !state.notes.length) {
+          sList.innerHTML = `<div class="hint-text" style="padding:4px 6px;">Belum ada deck.</div>`;
+        } else {
+          const rows = [
+            ...state.decks.slice(0, 6).map(d => {
+              const sub = getSubject(d.subject_id);
+              return `<button type="button" class="gz-sidebar-deck-item" onclick="switchView('flashcards'); startReviewDeck('${escapeHtml(d.id)}')"><span class="gz-deck-color-sq" style="background:${escapeHtml(sub.color)}"></span><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(d.title || "Deck")}</span></button>`;
+            }),
+            ...state.notes.slice(0, 4).map(n => {
+              const sub = getSubject(n.subject_id);
+              return `<button type="button" class="gz-sidebar-deck-item" onclick="switchView('notes'); openNoteEditor('${escapeHtml(n.id)}')"><span class="gz-deck-color-sq" style="background:${escapeHtml(sub.color)}; border-radius:999px;"></span><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(n.title || "Catatan")}</span></button>`;
+            })
+          ];
+          sList.innerHTML = rows.join("");
+        }
+      }
+
+      // Jump back in cards on Home
+      const jGrid = document.getElementById("gzJumpBackGrid");
+      if (jGrid) {
+        const items = [
+          ...state.decks.slice(0, 2).map((d, i) => ({
+            kind: "deck", id: d.id, title: d.title || "Flashcards",
+            sub: `Quiz · ${getSubject(d.subject_id).name}`,
+            pct: i === 0 ? "55%" : "15%",
+            bg: i === 0 ? "rgba(34,197,94,0.18)" : "rgba(56,189,248,0.18)",
+            color: i === 0 ? "#22c55e" : "#38bdf8"
+          })),
+          ...state.notes.slice(0, 2).map(n => ({
+            kind: "note", id: n.id, title: n.title || "Catatan",
+            sub: `Note · ${getSubject(n.subject_id).name}`,
+            pct: "📝",
+            bg: "rgba(249,115,22,0.18)",
+            color: "#f97316"
+          }))
+        ].slice(0, 3);
+
+        if (!items.length) {
+          jGrid.innerHTML = `<div class="empty" style="grid-column:1/-1; padding:18px;">Belum ada materi. Klik <strong>+ Add</strong> untuk membuat Flashcards atau Catatan pertama!</div>`;
+        } else {
+          jGrid.innerHTML = items.map(it => `
+            <div class="gz-jump-card" onclick="${it.kind === 'deck' ? `switchView('flashcards'); startReviewDeck('${escapeHtml(it.id)}')` : `switchView('notes'); openNoteEditor('${escapeHtml(it.id)}')`}">
+              <div class="gz-ring" style="background:${it.bg}; color:${it.color}; border:2px solid ${it.color};">${it.pct}</div>
+              <div style="min-width:0;">
+                <div style="font-size:12.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(it.title)}</div>
+                <div class="hint-text" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(it.sub)}</div>
+              </div>
+            </div>
+          `).join("");
+        }
+      }
+
+      // Stats counters
+      const stTasks = document.getElementById("gzStatTasks");
+      const stNotes = document.getElementById("gzStatNotes");
+      const stDecks = document.getElementById("gzStatDecks");
+      const stSubj = document.getElementById("gzStatSubj");
+      if (stTasks) stTasks.textContent = state.tasks.length;
+      if (stNotes) stNotes.textContent = state.notes.length;
+      if (stDecks) stDecks.textContent = state.decks.length;
+      if (stSubj) stSubj.textContent = state.subjects.length;
+    }
+
+    document.getElementById("gzStudyBtn")?.addEventListener("click", openGizmoStudyModal);
+    document.getElementById("gzAddBtn")?.addEventListener("click", openGizmoAddModal);
+    document.getElementById("gzHomeStudyGoBtn")?.addEventListener("click", () => {
+      const q = (document.getElementById("gzHomeStudyInput")?.value || "").trim();
+      if (q) {
+        switchView("flashcards");
+        document.getElementById("openAiGenModalBtn")?.click();
+        setTimeout(() => {
+          const inp = document.getElementById("aiTextInput");
+          if (inp) inp.value = q;
+        }, 60);
+      } else {
+        openGizmoStudyModal();
+      }
+    });
+    document.getElementById("gzHomeStudyInput")?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("gzHomeStudyGoBtn")?.click();
+    });
+
+    // Hook into existing renderAll without breaking any existing logic
+    const __origRenderAll = window.renderAll || renderAll;
+    window.renderAll = function () {
+      __origRenderAll();
+      renderGizmoUI();
+    };
+    renderAll = window.renderAll;
+    renderGizmoUI();
+  </script>
+
+  <div class="modal-backdrop" id="inviteModal">
+    <div class="modal glass" style="max-width:580px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>👤+ Invite Friends ke StudyGlass</h3>
+        <button type="button" class="btn btn-sm" onclick="closeModal('inviteModal')">✕</button>
+      </div>
+      <p class="hint-text">Klik Copy Template untuk menyalin pesan undangan StudyGlass.</p>
+      <textarea id="inviteTemplateTextarea" class="invite-template-box" readonly></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeModal('inviteModal')">Tutup</button>
+        <button type="button" class="btn btn-primary" onclick="copyInviteTemplateText()">📋 Copy Template</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sg-loading-backdrop" id="sgLoadingOverlay" aria-live="polite">
+    <div class="sg-loading-card glass">
+      <div class="sg-spinner"></div>
+      <div id="sgLoadingTitle" style="font-size:16px; font-weight:800;">Processing your request...</div>
+      <div id="sgLoadingSub" class="hint-text">Please wait a moment.</div>
+      <div class="sg-loading-bar"><div></div></div>
+    </div>
+  </div>
+
+  <script>
+    const INVITE_TEMPLATE_TEXT = `Hello! Sorry for the sudden message—I’d like to introduce *StudyGlass* (https://studyglass.pages.dev), a web-based study workspace that’s gaining popularity for making exam preparation much more sensible.
+
+Let’s be honest: many of us fall into the same traps—messy notes, endless re-reading only to go blank when the actual exam arrives, or wasting time just copying out material. *StudyGlass* was designed to bridge the gap between *reading*, *actually remembering*, and *consistent execution*.
+
+With it, you can:
+
+- *Organize & break down material:* Turn long chapters, slides, or rough notes into easy-to-scan points.
+- *Practice active recall:* Test your understanding and uncover "blind spots" before the real exam begins.
+- *Study calendar:* View your exam roadmap, deadlines, and review days in one place—so you aren’t caught off guard at the last minute.
+- *Daily task scheduling:* Break down big goals into small, manageable daily tasks—just check them off so you don’t forget or feel too unmotivated to start.
+- *Focus timer:* Set a rhythm of study sessions and short breaks to stay "locked in" without burning out.
+- *Focused, simplified learning:* A single, distraction-free workflow—no need to juggle a dozen open tabs. You can start for free, or upgrade to *Pro* (for 30 days) using a redeem code.
+
+In short: one place to *take notes → test your memory → plan your schedule → get focused.*
+
+For those who want to jump straight in with *30 days of Pro access*, there’s currently a 50% discount—available for ~25K~ (down from 50K). Feel free to check out the website first at (https://studyglass.pages.dev. If you’re currently preparing for a specific exam and have any questions about the vouchers, just reply with *PRO*.
+
+If you have any further questions about Study Glass, feel free to ask by reaching out to this number yaa!!`;
+
+    window.setLoadingOverlay = (show, title, sub) => {
+      const el = document.getElementById("sgLoadingOverlay");
+      if (!el) return;
+      if (show) {
+        const isId = (window.state?.lang || "id") === "id";
+        document.getElementById("sgLoadingTitle").textContent = title || (isId ? "Sedang memproses..." : "Processing...");
+        document.getElementById("sgLoadingSub").textContent = sub || (isId ? "Mohon tunggu sebentar." : "Please wait a moment.");
+        el.classList.add("open");
+      } else {
+        el.classList.remove("open");
+      }
+    };
+
+    window.openInviteModal = () => {
+      const ta = document.getElementById("inviteTemplateTextarea");
+      if (ta) ta.value = INVITE_TEMPLATE_TEXT;
+      if (typeof openModal === "function") openModal("inviteModal");
+    };
+    window.copyGizmoInvite = window.openInviteModal;
+
+    window.copyInviteTemplateText = async () => {
+      try {
+        if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(INVITE_TEMPLATE_TEXT);
+        else {
+          const ta = document.getElementById("inviteTemplateTextarea");
+          ta.focus(); ta.select(); document.execCommand("copy");
+        }
+        if (typeof showToast === "function") showToast("✅ Template invite berhasil disalin!");
+      } catch {}
+    };
+
+    // Streak tracker (no points)
+    function getStreakKey() { return "sg_streak_" + (window.state?.user?.id || "guest"); }
+    function getDayKey(d = new Date()) {
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+    window.recordStudyStreak = () => {
+      const today = getDayKey();
+      let st = { count: 0, lastDate: null, studiedToday: false };
+      try { st = JSON.parse(localStorage.getItem(getStreakKey()) || "null") || st; } catch {}
+      let next = st.count || 0;
+      if (!st.lastDate) next = 1;
+      else if (st.lastDate === today) { if (!st.studiedToday) next = Math.max(1, next + 1); }
+      else {
+        const diff = Math.round((new Date(today + "T00:00:00") - new Date(st.lastDate + "T00:00:00")) / 86400000);
+        next = diff === 1 ? next + 1 : 1;
+      }
+      localStorage.setItem(getStreakKey(), JSON.stringify({ count: next, lastDate: today, studiedToday: true }));
+      const disp = document.getElementById("gzStreakDisplay") || document.getElementById("gzCoinDisplay");
+      if (disp) disp.textContent = next + " hari streak";
+    };
+
+    // Managed loading overlay helper (prevents stuck/premature overlay)
+    window.__sgLoadingDepth = 0;
+    window.__sgLoadingSafetyTimer = null;
+    const __origSetLoadingOverlay = window.setLoadingOverlay;
+    window.setLoadingOverlay = function (show, title, sub) {
+      clearTimeout(window.__sgLoadingSafetyTimer);
+      if (show) {
+        window.__sgLoadingDepth += 1;
+        __origSetLoadingOverlay(true, title, sub);
+        window.__sgLoadingSafetyTimer = setTimeout(() => {
+          window.__sgLoadingDepth = 0;
+          __origSetLoadingOverlay(false);
+        }, 45000);
+      } else {
+        window.__sgLoadingDepth = Math.max(0, window.__sgLoadingDepth - 1);
+        if (window.__sgLoadingDepth === 0) {
+          __origSetLoadingOverlay(false);
+        }
+      }
+    };
+    window.forceHideLoadingOverlay = function () {
+      clearTimeout(window.__sgLoadingSafetyTimer);
+      window.__sgLoadingDepth = 0;
+      __origSetLoadingOverlay(false);
+    };
+
+    function watchButtonLoading(btnId, msgId, titleId, subId) {
+      const btn = document.getElementById(btnId);
+      if (!btn || btn.__sgOverlayWatched) return;
+      btn.__sgOverlayWatched = true;
+      btn.addEventListener("click", () => {
+        const isId = (window.state?.lang || "id") === "id";
+        window.setLoadingOverlay(
+          true,
+          titleId || (isId ? "Sedang membuat catatan & flashcards..." : "Generating notes & flashcards..."),
+          subId || (isId ? "Menyimpan hasil ke Supabase & memuat UI..." : "Saving results & syncing UI...")
+        );
+        let ticks = 0;
+        const poll = setInterval(() => {
+          ticks += 1;
+          const msgEl = document.getElementById(msgId);
+          const hasError = msgEl && msgEl.classList.contains("error");
+          const stillBusy = btn.disabled || btn.classList.contains("btn-shimmer");
+          if (hasError) {
+            clearInterval(poll);
+            window.forceHideLoadingOverlay();
+            return;
+          }
+          if (!stillBusy && ticks >= 2) {
+            clearInterval(poll);
+            setTimeout(() => {
+              window.forceHideLoadingOverlay();
+            }, 350);
+          }
+          if (ticks > 90) {
+            clearInterval(poll);
+            window.forceHideLoadingOverlay();
+          }
+        }, 300);
+      });
+    }
+
+    watchButtonLoading(
+      "runAiGenBtn",
+      "aiGenMsg",
+      (window.state?.lang || "id") === "id" ? "Generating Catatan & Flashcards..." : "Generating Notes & Flashcards...",
+      (window.state?.lang || "id") === "id" ? "Menyusun ringkasan dan kartu AI..." : "Building AI summary & cards..."
+    );
+    watchButtonLoading(
+      "runAiNoteBtn",
+      "aiNoteMsg",
+      (window.state?.lang || "id") === "id" ? "Generating Catatan AI..." : "Generating AI Note...",
+      (window.state?.lang || "id") === "id" ? "Menyimpan catatan ke workspace..." : "Saving note to workspace..."
+    );
+
+    // Replace coin counter text with streak counter
+    const coinDisp = document.getElementById("gzCoinDisplay");
+    if (coinDisp) {
+      coinDisp.id = "gzStreakDisplay";
+      coinDisp.textContent = "0 hari streak";
+    }
+  </script>
+
+
+<script id="sg-deck-study-v2-js">
+  let dmCurrentDeckId = null;
+  let dmCardsDraft = [];
+  let dmDeletedCardIds = [];
+
+  let fcSessionResults = []; // { cardId, front, expected, userAnswer, score, isCorrect, skipped }
+  let fcCurrentEvaluated = false;
+
+  function normalizeForSimilarity(str) {
+    return String(str || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9\s]/g, " ")
+      .replace(/\b(adalah|yaitu|ialah|merupakan|suatu|sebuah|yang|di|ke|dari|dan|atau|untuk|dengan|pada|dalam|oleh|ini|itu|nya)\b/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function levenshteinRatio(a, b) {
+    if (!a || !b) return 0;
+    if (a === b) return 1;
+    const m = a.length, n = b.length;
+    if (Math.max(m, n) > 260) return 0;
+    const dp = Array.from({ length: m + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= n; j++) dp[0][j] = j;
+    for (let i = 1; i <= m; i++) {
+      for (let j = 1; j <= n; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+      }
+    }
+    return 1 - dp[m][n] / Math.max(m, n);
+  }
+
+  function evaluateAnswerSimilarity(userAns, expectedAns) {
+    const rawU = String(userAns || "").trim();
+    const rawE = String(expectedAns || "").trim();
+    if (!rawU) return { score: 0, isCorrect: false };
+
+    const normU = normalizeForSimilarity(rawU);
+    const normE = normalizeForSimilarity(rawE);
+    if (!normU || !normE) {
+      const exact = rawU.toLowerCase() === rawE.toLowerCase();
+      return { score: exact ? 1 : 0, isCorrect: exact };
+    }
+
+    if (normU === normE || normE.includes(normU) && normU.length >= Math.min(6, normE.length * 0.55)) {
+      return { score: 0.96, isCorrect: true };
+    }
+
+    const tokU = new Set(normU.split(" ").filter(Boolean));
+    const tokE = new Set(normE.split(" ").filter(Boolean));
+    let overlap = 0;
+    tokU.forEach(w => {
+      if (tokE.has(w)) overlap += 1;
+      else {
+        // partial stem match for Indonesian/English prefixes/suffixes
+        for (const ew of tokE) {
+          if (ew.length >= 4 && w.length >= 4 && (ew.startsWith(w) || w.startsWith(ew))) {
+            overlap += 0.75;
+            break;
+          }
+        }
+      }
+    });
+
+    const recall = tokE.size ? overlap / tokE.size : 0;
+    const precision = tokU.size ? overlap / tokU.size : 0;
+    const f1 = (recall + precision) > 0 ? (2 * recall * precision) / (recall + precision) : 0;
+    const editSim = levenshteinRatio(normU, normE);
+
+    const score = Math.max(f1 * 0.85 + editSim * 0.15, editSim, recall * 0.82);
+    const isCorrect = score >= 0.52 || (recall >= 0.65 && tokU.size >= 1);
+    return { score: Math.min(1, score), isCorrect };
+  }
+
+  window.openDeckManager = function (deckId) {
+    const deck = state.decks.find(d => d.id === deckId);
+    if (!deck) return;
+    dmCurrentDeckId = deck.id;
+    dmDeletedCardIds = [];
+    dmCardsDraft = (deck.flashcards || []).map(c => ({ ...c, _isNew: false }));
+
+    switchView("flashcards");
+    document.getElementById("deckListPanel").style.display = "none";
+    document.getElementById("reviewPanel").style.display = "none";
+    const mgr = document.getElementById("deckManagerPanel");
+    mgr.classList.add("active");
+
+    populateSubjectSelects();
+    const sel = document.getElementById("dmSubjectSelect");
+    sel.innerHTML = `<option value="">-- Umum --</option>` + state.subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join("");
+    sel.value = deck.subject_id || "";
+
+    const sub = getSubject(deck.subject_id);
+    document.getElementById("dmSubjectDot").style.background = sub.color || "var(--accent)";
+    document.getElementById("dmDeckTitleInput").value = deck.title || "Deck";
+    document.getElementById("dmSummaryInput").value = deck.summary || "";
+    document.getElementById("dmCardSearchInput").value = "";
+
+    renderDeckManagerCards();
+  };
+
+  window.closeDeckManager = function () {
+    dmCurrentDeckId = null;
+    document.getElementById("deckManagerPanel").classList.remove("active");
+    document.getElementById("deckListPanel").style.display = "block";
+    renderDecks();
+  };
+
+  window.dmAddCardRow = function () {
+    const lim = PLAN_LIMITS[getActivePlan()];
+    const newCount = dmCardsDraft.filter(c => c._isNew).length;
+    if (getTotalFlashcardCount() + newCount >= lim.maxFlashcards) {
+      return openUpgradeModal(t("limit_cards_msg"));
+    }
+    dmCardsDraft.unshift({ id: crypto.randomUUID(), front: "", back: "", mastery: 0, _isNew: true });
+    renderDeckManagerCards();
+  };
+
+  window.dmRemoveCardRow = function (idx) {
+    const item = dmCardsDraft[idx];
+    if (!item) return;
+    if (item.id && !item._isNew) dmDeletedCardIds.push(item.id);
+    dmCardsDraft.splice(idx, 1);
+    renderDeckManagerCards();
+  };
+
+  window.dmFocusSearch = function () {
+    const inp = document.getElementById("dmCardSearchInput");
+    if (inp) { inp.focus(); inp.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  };
+
+  window.dmTriggerImport = function () {
+    document.getElementById("openAiGenModalBtn")?.click();
+  };
+
+  window.dmOpenNote = function () {
+    const deck = state.decks.find(d => d.id === dmCurrentDeckId);
+    switchView("notes");
+    if (deck?.source_note_id && state.notes.some(n => n.id === deck.source_note_id)) {
+      openNoteEditor(deck.source_note_id);
+    } else {
+      document.getElementById("addNoteBtn")?.click();
+    }
+  };
+
+  window.renderDeckManagerCards = function () {
+    const q = (document.getElementById("dmCardSearchInput")?.value || "").trim().toLowerCase();
+    const listEl = document.getElementById("dmCardsList");
+    const countEl = document.getElementById("dmCardsCountLabel");
+    if (!listEl) return;
+
+    const filtered = dmCardsDraft
+      .map((c, idx) => ({ c, idx }))
+      .filter(({ c }) => !q || (c.front || "").toLowerCase().includes(q) || (c.back || "").toLowerCase().includes(q));
+
+    if (countEl) countEl.textContent = `Cards (${dmCardsDraft.length})`;
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="empty">Tidak ada kartu yang cocok. Klik <strong>+ Tambah Kartu</strong> untuk menambahkan.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(({ c, idx }) => `
+      <div class="fc-card-editor-row">
+        <div class="fc-card-row-head">
+          <span class="badge">Kartu #${idx + 1}</span>
+          <button type="button" class="btn btn-sm btn-danger" onclick="dmRemoveCardRow(${idx})">Hapus</button>
+        </div>
+        <div class="fc-card-qa-grid">
+          <div class="form-group" style="margin:0;">
+            <label>Pertanyaan / Front</label>
+            <input type="text" class="input" value="${escapeHtml(c.front || "")}" placeholder="Tulis pertanyaan..." oninput="dmCardsDraft[${idx}].front = this.value" />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label>Jawaban / Definisi Asli (Back)</label>
+            <textarea class="textarea" rows="2" placeholder="Tulis jawaban..." oninput="dmCardsDraft[${idx}].back = this.value">${escapeHtml(c.back || "")}</textarea>
+          </div>
+        </div>
+      </div>
+    `).join("");
+  };
+
+  async function saveDeckManagerChanges() {
+    if (!sb || !state.user || !dmCurrentDeckId) return false;
+    const uid = state.user.id;
+    const title = (document.getElementById("dmDeckTitleInput").value || "").trim() || "Deck";
+    const subject_id = document.getElementById("dmSubjectSelect").value || null;
+    const summary = (document.getElementById("dmSummaryInput").value || "").trim();
+
+    const { error: deckErr } = await sb
+      .from("flashcard_decks")
+      .update({ title, subject_id, summary })
+      .eq("id", dmCurrentDeckId)
+      .eq("user_id", uid);
+    if (deckErr) { showToast("⚠️ Gagal menyimpan deck"); return false; }
+
+    if (dmDeletedCardIds.length) {
+      await sb.from("flashcards").delete().in("id", dmDeletedCardIds).eq("user_id", uid);
+      dmDeletedCardIds = [];
+    }
+
+    const valid = dmCardsDraft.filter(c => (c.front || "").trim() && (c.back || "").trim());
+    await Promise.all(
+      valid.filter(c => !c._isNew).map(c =>
+        sb.from("flashcards").update({ front: c.front.trim(), back: c.back.trim() }).eq("id", c.id).eq("user_id", uid)
+      )
+    );
+    const newInserts = valid.filter(c => c._isNew).map(c => ({
+      deck_id: dmCurrentDeckId,
+      user_id: uid,
+      front: c.front.trim(),
+      back: c.back.trim(),
+      mastery: 0
+    }));
+    if (newInserts.length) await sb.from("flashcards").insert(newInserts);
+
+    await loadFlashcardDecks();
+    showToast("✅ Deck & kartu tersimpan!");
+    return true;
+  }
+
+  document.getElementById("dmSaveDeckBtn")?.addEventListener("click", saveDeckManagerChanges);
+  document.getElementById("dmDeleteDeckBtn")?.addEventListener("click", () => {
+    if (dmCurrentDeckId) deleteDeck(dmCurrentDeckId);
+  });
+  document.getElementById("dmStudyDeckBtn")?.addEventListener("click", async () => {
+    const id = dmCurrentDeckId;
+    if (!id) return;
+    await saveDeckManagerChanges();
+    startReviewDeck(id);
+  });
+
+  // Override startReviewDeck to launch the interactive answer + similarity study flow
+  const __origStartReviewDeck = window.startReviewDeck;
+  window.startReviewDeck = function (deckId) {
+    const deck = state.decks.find(d => d.id === deckId);
+    if (!deck) return;
+    state.activeDeckId = deckId;
+    state.reviewCards = [...(deck.flashcards || [])];
+    state.reviewIndex = 0;
+    state.cardFlipped = false;
+    fcSessionResults = [];
+    fcCurrentEvaluated = false;
+
+    document.getElementById("deckListPanel").style.display = "none";
+    document.getElementById("deckManagerPanel").classList.remove("active");
+    document.getElementById("reviewPanel").style.display = "block";
+    document.getElementById("reviewDeckTitle").textContent = deck.title || "Deck";
+    document.getElementById("fcSummaryCard").classList.remove("show");
+    document.getElementById("fcStudyActiveStage").style.display = "block";
+
+    renderReviewCard();
+  };
+
+  function renderReviewCard() {
+    const cards = state.reviewCards;
+    fcCurrentEvaluated = false;
+
+    const box = document.getElementById("fcPromptBox");
+    box.classList.remove("state-correct", "state-partial", "state-wrong");
+    document.getElementById("fcFeedbackBanner").classList.remove("show", "correct", "wrong");
+    document.getElementById("fcHintBox").style.display = "none";
+    document.getElementById("cardBackContent").style.display = "none";
+    document.getElementById("fcSimilarityPill").textContent = "";
+    document.getElementById("fcUserAnswerInput").value = "";
+    document.getElementById("fcUserAnswerInput").disabled = false;
+    document.getElementById("fcCheckAnswerBtn").disabled = false;
+
+    if (!cards.length) {
+      document.getElementById("reviewProgressText").textContent = "0 / 0";
+      document.getElementById("cardFrontContent").textContent = "Deck ini belum ada kartu.";
+      document.getElementById("fcProgressFill").style.width = "0%";
+      document.getElementById("fcScoreBadge").textContent = "Benar: 0";
+      return;
+    }
+
+    const idx = Math.min(state.reviewIndex, cards.length - 1);
+    const card = cards[idx];
+    const correctCount = fcSessionResults.filter(r => r.isCorrect).length;
+
+    document.getElementById("reviewProgressText").textContent = `Kartu ${idx + 1} dari ${cards.length}`;
+    document.getElementById("fcProgressFill").style.width = `${Math.round(((idx + (fcSessionResults.length > idx ? 1 : 0)) / cards.length) * 100)}%`;
+    document.getElementById("fcScoreBadge").textContent = `Benar: ${correctCount}/${cards.length}`;
+    document.getElementById("cardFrontContent").textContent = card.front || "-";
+    document.getElementById("cardBackContent").innerHTML = `<strong>Jawaban Asli:</strong><br/>${escapeHtml(card.back || "-")}`;
+    document.getElementById("fcStatusTag").textContent = state.cardFlipped ? "📖 Jawaban Terbuka" : "🎯 Jawab dengan definisi sendiri";
+    if (state.cardFlipped) document.getElementById("cardBackContent").style.display = "block";
+    document.getElementById("fcUserAnswerInput").focus();
+  }
+
+  window.flipActiveCard = function () {
+    state.cardFlipped = !state.cardFlipped;
+    const back = document.getElementById("cardBackContent");
+    if (back) back.style.display = state.cardFlipped ? "block" : "none";
+    document.getElementById("fcStatusTag").textContent = state.cardFlipped ? "📖 Jawaban Terbuka" : "🎯 Jawab dengan definisi sendiri";
+  };
+
+  window.showCardHint = function () {
+    const card = state.reviewCards[state.reviewIndex];
+    if (!card) return;
+    const words = String(card.back || "").split(/\s+/).filter(Boolean);
+    const hint = words.length ? words.slice(0, Math.min(3, words.length)).join(" ") + "..." : "Tidak ada hint.";
+    const el = document.getElementById("fcHintBox");
+    el.textContent = `💡 Hint awal definisi: ${hint}`;
+    el.style.display = "block";
+  };
+
+  window.revealCardAnswer = function () {
+    state.cardFlipped = true;
+    const back = document.getElementById("cardBackContent");
+    if (back) back.style.display = "block";
+  };
+
+  window.explainCardAnswer = function () {
+    const card = state.reviewCards[state.reviewIndex];
+    if (!card) return;
+    revealCardAnswer();
+    showToast("💡 Fokus pada kata kunci utama di jawaban asli.");
+  };
+
+  window.submitFlashcardAnswer = function () {
+    const cards = state.reviewCards;
+    if (!cards.length || fcCurrentEvaluated) return;
+    const card = cards[state.reviewIndex];
+    const userAns = (document.getElementById("fcUserAnswerInput").value || "").trim();
+    if (!userAns) {
+      showToast("✍️ Tulis jawabanmu dulu sebelum cek.");
+      return;
+    }
+
+    const evalRes = evaluateAnswerSimilarity(userAns, card.back);
+    const pct = Math.round(evalRes.score * 100);
+    fcCurrentEvaluated = true;
+
+    const box = document.getElementById("fcPromptBox");
+    const banner = document.getElementById("fcFeedbackBanner");
+    const title = document.getElementById("fcFeedbackTitle");
+    const scoreBadge = document.getElementById("fcFeedbackScore");
+    const desc = document.getElementById("fcFeedbackDesc");
+    const overrideBtn = document.getElementById("fcMarkCorrectOverrideBtn");
+
+    box.classList.remove("state-correct", "state-partial", "state-wrong");
+    banner.classList.remove("correct", "wrong");
+
+    if (evalRes.isCorrect) {
+      box.classList.add("state-correct");
+      banner.classList.add("correct");
+      title.textContent = pct >= 85 ? "🎉 Mantap! Definisi sangat tepat!" : "✅ Benar! Makna jawabanmu sesuai.";
+      scoreBadge.textContent = `Kemiripan ${pct}%`;
+      desc.innerHTML = `<strong>Jawaban Asli:</strong> ${escapeHtml(card.back)}`;
+      overrideBtn.style.display = "none";
+      showToast(`✅ Benar! (${pct}% mirip)`);
+    } else {
+      box.classList.add("state-wrong");
+      banner.classList.add("wrong");
+      title.textContent = "❌ Belum pas dengan definisi aslinya.";
+      scoreBadge.textContent = `Kemiripan ${pct}%`;
+      desc.innerHTML = `<strong>Jawaban Asli:</strong> ${escapeHtml(card.back)}`;
+      overrideBtn.style.display = "inline-flex";
+      showToast("Belum sesuai — cek definisi aslinya ya.");
+    }
+
+    banner.classList.add("show");
+    document.getElementById("cardBackContent").style.display = "block";
+    document.getElementById("fcSimilarityPill").textContent = `Skor: ${pct}%`;
+    document.getElementById("fcUserAnswerInput").disabled = true;
+    document.getElementById("fcCheckAnswerBtn").disabled = true;
+
+    const existingIdx = fcSessionResults.findIndex(r => r.cardId === card.id);
+    const entry = {
+      cardId: card.id,
+      front: card.front,
+      expected: card.back,
+      userAnswer: userAns,
+      score: pct,
+      isCorrect: evalRes.isCorrect,
+      skipped: false
+    };
+    if (existingIdx >= 0) fcSessionResults[existingIdx] = entry;
+    else fcSessionResults.push(entry);
+
+    if (typeof window.recordStudyStreak === "function") window.recordStudyStreak();
+  };
+
+  window.overrideCurrentAsCorrect = function () {
+    const card = state.reviewCards[state.reviewIndex];
+    if (!card) return;
+    const item = fcSessionResults.find(r => r.cardId === card.id);
+    if (item) item.isCorrect = true;
+    const box = document.getElementById("fcPromptBox");
+    const banner = document.getElementById("fcFeedbackBanner");
+    box.classList.remove("state-wrong");
+    box.classList.add("state-correct");
+    banner.classList.remove("wrong");
+    banner.classList.add("correct");
+    document.getElementById("fcFeedbackTitle").textContent = "✅ Ditandai Benar olehmu!";
+    document.getElementById("fcMarkCorrectOverrideBtn").style.display = "none";
+    showToast("✅ Jawaban ditandai benar.");
+  };
+
+  window.skipCurrentCard = function () {
+    const cards = state.reviewCards;
+    if (!cards.length) return;
+    const card = cards[state.reviewIndex];
+    const existingIdx = fcSessionResults.findIndex(r => r.cardId === card.id);
+    const entry = {
+      cardId: card.id,
+      front: card.front,
+      expected: card.back,
+      userAnswer: "(Dilewati)",
+      score: 0,
+      isCorrect: false,
+      skipped: true
+    };
+    if (existingIdx >= 0) fcSessionResults[existingIdx] = entry;
+    else fcSessionResults.push(entry);
+    advanceFlashcardSession();
+  };
+
+  window.advanceFlashcardSession = function () {
+    const cards = state.reviewCards;
+    if (state.reviewIndex + 1 < cards.length) {
+      state.reviewIndex += 1;
+      state.cardFlipped = false;
+      renderReviewCard();
+    } else {
+      showFlashcardSummary();
+    }
+  };
+
+  function showFlashcardSummary() {
+    const total = state.reviewCards.length;
+    const correct = fcSessionResults.filter(r => r.isCorrect).length;
+    const pct = total ? Math.round((correct / total) * 100) : 0;
+
+    document.getElementById("fcProgressFill").style.width = "100%";
+    document.getElementById("fcScoreBadge").textContent = `Benar: ${correct}/${total}`;
+    document.getElementById("fcStudyActiveStage").style.display = "none";
+
+    const sumCard = document.getElementById("fcSummaryCard");
+    sumCard.classList.add("show");
+    document.getElementById("fcSummaryRing").textContent = `${correct}/${total}`;
+    document.getElementById("fcSummaryHeading").textContent =
+      pct >= 80 ? "🏆 Luar Biasa!" : pct >= 50 ? "👍 Bagus! Terus Pertahankan" : "💪 Latihan Lagi Pasti Bisa";
+    document.getElementById("fcSummarySubtitle").textContent =
+      `Kamu menjawab ${correct}/${total} flashcards dengan benar (${pct}%).`;
+
+    const breakdown = document.getElementById("fcSummaryBreakdown");
+    breakdown.innerHTML = fcSessionResults.map((r, i) => `
+      <div class="item-card" style="flex-direction:column; gap:4px; border-color:${r.isCorrect ? "rgba(34,197,94,0.45)" : "rgba(251,113,133,0.45)"};">
+        <div style="display:flex; justify-content:space-between; width:100%; gap:8px;">
+          <strong style="font-size:13px;">#${i + 1} ${escapeHtml(r.front)}</strong>
+          <span class="badge">${r.isCorrect ? "✅ Benar" : r.skipped ? "⏭️ Dilewati" : "❌ Kurang tepat"}</span>
+        </div>
+        <div class="hint-text">Jawabanmu: ${escapeHtml(r.userAnswer)}</div>
+        <div class="hint-text" style="color:var(--text-main);">Asli: ${escapeHtml(r.expected)}</div>
+      </div>
+    `).join("");
+  }
+
+  window.restartFlashcardSession = function () {
+    if (!state.activeDeckId) return;
+    startReviewDeck(state.activeDeckId);
+  };
+
+  window.finishFlashcardSession = function () {
+    document.getElementById("reviewPanel").style.display = "none";
+    document.getElementById("deckManagerPanel").classList.remove("active");
+    document.getElementById("deckListPanel").style.display = "block";
+    renderDecks();
+  };
+
+  document.getElementById("fcUserAnswerInput")?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      if (!fcCurrentEvaluated) submitFlashcardAnswer();
+      else advanceFlashcardSession();
+    }
+  });
+</script>
+
+
+<script id="sg-study-deck-loading-v1-js">
+  (function () {
+    function studyDeckLabels() {
+      const isId = (window.state?.lang || "id") === "id";
+      return {
+        title: isId ? "Menyiapkan Study Deck..." : "Preparing Study Deck...",
+        sub: isId ? "Memuat kartu & mode active recall kamu." : "Loading your flashcards & active recall session."
+      };
+    }
+
+    function showStudyDeckLoading(deckTitle) {
+      const lbl = studyDeckLabels();
+      const sub = deckTitle
+        ? ((window.state?.lang || "id") === "id"
+            ? `Membuka deck "${deckTitle}"...`
+            : `Opening deck "${deckTitle}"...`)
+        : lbl.sub;
+      if (typeof window.setLoadingOverlay === "function") {
+        window.setLoadingOverlay(true, lbl.title, sub);
+      }
+    }
+
+    function hideStudyDeckLoading() {
+      setTimeout(() => {
+        if (typeof window.forceHideLoadingOverlay === "function") {
+          window.forceHideLoadingOverlay();
+        } else if (typeof window.setLoadingOverlay === "function") {
+          window.setLoadingOverlay(false);
+        }
+      }, 280);
+    }
+
+    document.getElementById("dmStudyDeckBtn")?.addEventListener("click", () => {
+      const title = document.getElementById("dmDeckTitleInput")?.value?.trim() || "";
+      showStudyDeckLoading(title);
+      setTimeout(hideStudyDeckLoading, 750);
+    }, true);
+
+    const origStartReviewDeck = window.startReviewDeck;
+    if (typeof origStartReviewDeck === "function") {
+      window.startReviewDeck = function (deckId) {
+        const deck = (window.state?.decks || []).find((d) => d.id === deckId);
+        showStudyDeckLoading(deck?.title || "");
+        try {
+          return origStartReviewDeck.apply(this, arguments);
+        } finally {
+          hideStudyDeckLoading();
+        }
+      };
+    }
+  })();
+</script>
+
+<script id="sg-auto-refresh-v1-js">
+(function () {
+  let isReloading = false;
+  window.triggerAutoRefresh = function (delayMs = 450) {
+    if (isReloading) return;
+    isReloading = true;
+    try {
+      if (typeof window.setLoadingOverlay === "function") {
+        const isId = (window.state?.lang || "id") === "id";
+        window.setLoadingOverlay(
+          true,
+          isId ? "Memperbarui halaman..." : "Refreshing page...",
+          isId ? "Menyimpan perubahan & memuat data terbaru." : "Saving changes & loading latest data."
+        );
+      }
+    } catch {}
+    setTimeout(() => {
+      try {
+        window.location.reload();
+      } catch {
+        window.location.href = window.location.href;
+      }
+    }, delayMs);
+  };
+
+  function wrapAsyncFunc(name, delayMs = 500) {
+    const fn = window[name];
+    if (typeof fn !== "function" || fn.__sgRefreshWrapped) return;
+    const wrapped = async function (...args) {
+      const res = await fn.apply(this, args);
+      if (res !== false) {
+        window.triggerAutoRefresh(delayMs);
+      }
+      return res;
+    };
+    wrapped.__sgRefreshWrapped = true;
+    window[name] = wrapped;
+  }
+
+  function attachButtonRefresh(id, delayMs = 700) {
+    const el = document.getElementById(id);
+    if (!el || el.__sgRefreshAttached) return;
+    el.__sgRefreshAttached = true;
+    el.addEventListener("click", () => {
+      setTimeout(() => {
+        const msgEl = document.getElementById("profileMsg") || document.getElementById("aiGenMsg") || document.getElementById("aiNoteMsg");
+        const hasErr = msgEl && msgEl.classList.contains("error");
+        if (!hasErr) window.triggerAutoRefresh(delayMs);
+      }, 900);
+    });
+  }
+
+  function wireAll() {
+    ["deleteDeck", "deleteTask", "deleteNote", "deleteSubject", "deleteScheduleSlot", "deleteCalendarEvent", "toggleTask"].forEach((fnName) => {
+      wrapAsyncFunc(fnName, 450);
+    });
+    ["saveTaskBtn", "createNoteBtn", "saveSubjectBtn", "saveScheduleBtn", "saveEventBtn", "saveDeckEditsBtn", "dmSaveDeckBtn", "saveProfileBtn"].forEach((id) => {
+      attachButtonRefresh(id, 650);
+    });
+  }
+
+  window.addEventListener("DOMContentLoaded", wireAll);
+  wireAll();
+})();
+</script>
 </body>
 </html>
