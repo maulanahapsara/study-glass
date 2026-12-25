@@ -1743,6 +1743,67 @@
     }
     [data-theme-pack="christmas"] #christmasGarlandBadge { display: inline-flex; align-items: center; gap: 6px; }
 
+  
+    /* ==================== MOBILE-SAFE 2-ROW CONTROLS ==================== */
+    .sg-controls-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      width: auto;
+    }
+    .sg-controls-row-1 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .sg-theme-pack-toggle {
+      display: flex;
+      width: 100%;
+      min-width: 0;
+    }
+    .sg-theme-pack-toggle .pill-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      justify-content: center;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 7px 8px;
+      font-size: 11px;
+      min-height: 34px;
+    }
+    @media (max-width: 900px) {
+      .auth-top {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .sg-controls-stack {
+        width: 100%;
+        align-items: stretch;
+      }
+      .sg-controls-row-1 {
+        justify-content: space-between;
+      }
+      .sg-controls-row-1 .pill-toggle .pill-btn {
+        min-height: 34px;
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+      .sg-theme-pack-toggle .pill-btn {
+        padding: 7px 6px;
+        font-size: 10.5px;
+        letter-spacing: -0.01em;
+      }
+    }
+
   </style>
 
 <style id="sg-deck-study-v2-css">
@@ -2841,16 +2902,18 @@
             <span data-i18n="tagline" style="font-size:12.5px;">Hub Pelajar Liquid Glass</span>
           </div>
         </div>
-        <div class="auth-controls">
-          <div class="pill-toggle">
-            <button type="button" class="pill-btn active" data-theme-btn="dark" title="Dark Mode">🌙</button>
-            <button type="button" class="pill-btn" data-theme-btn="light" title="Light Mode">☀️</button>
+        <div class="auth-controls sg-controls-stack">
+          <div class="sg-controls-row-1">
+            <div class="pill-toggle">
+              <button type="button" class="pill-btn active" data-theme-btn="dark" title="Dark Mode">🌙</button>
+              <button type="button" class="pill-btn" data-theme-btn="light" title="Light Mode">☀️</button>
+            </div>
+            <div class="pill-toggle">
+              <button type="button" class="pill-btn active" data-lang="id">ID</button>
+              <button type="button" class="pill-btn" data-lang="en">EN</button>
+            </div>
           </div>
-          <div class="pill-toggle">
-            <button type="button" class="pill-btn active" data-lang="id">ID</button>
-            <button type="button" class="pill-btn" data-lang="en">EN</button>
-          </div>
-          <div class="pill-toggle" title="Seasonal UI Preview">
+          <div class="pill-toggle sg-theme-pack-toggle" title="Seasonal UI Preview">
             <button type="button" class="pill-btn active" data-theme-pack="default">Glass</button>
             <button type="button" class="pill-btn" data-theme-pack="doomsday">Doomsday</button>
             <button type="button" class="pill-btn" data-theme-pack="christmas">Christmas</button>
@@ -3009,21 +3072,23 @@
           </div>
           <p id="pageSubtitle">Ringkasan tugas, ulangan, catatan, jadwal, dan fokus hari ini</p>
         </div>
-        <div class="topbar-right">
-          <div class="pill-toggle">
-            <button type="button" class="pill-btn active" data-theme-btn="dark">🌙</button>
-            <button type="button" class="pill-btn" data-theme-btn="light">☀️</button>
+        <div class="topbar-right sg-controls-stack">
+          <div class="sg-controls-row-1">
+            <div class="pill-toggle">
+              <button type="button" class="pill-btn active" data-theme-btn="dark">🌙</button>
+              <button type="button" class="pill-btn" data-theme-btn="light">☀️</button>
+            </div>
+            <div class="pill-toggle">
+              <button type="button" class="pill-btn active" data-lang="id">ID</button>
+              <button type="button" class="pill-btn" data-lang="en">EN</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="quickAddTaskBtn">+ <span data-i18n="btn_add_task">Tambah Tugas</span></button>
           </div>
-          <div class="pill-toggle" title="Seasonal UI (Pro only after login)">
+          <div class="pill-toggle sg-theme-pack-toggle" title="Seasonal UI (Pro only after login)">
             <button type="button" class="pill-btn active" data-theme-pack="default">Glass</button>
             <button type="button" class="pill-btn" data-theme-pack="doomsday" id="appDoomsdayBtn">Doomsday 🔒</button>
             <button type="button" class="pill-btn" data-theme-pack="christmas" id="appChristmasBtn">Christmas 🔒</button>
           </div>
-          <div class="pill-toggle">
-            <button type="button" class="pill-btn active" data-lang="id">ID</button>
-            <button type="button" class="pill-btn" data-lang="en">EN</button>
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" id="quickAddTaskBtn">+ <span data-i18n="btn_add_task">Tambah Tugas</span></button>
         </div>
       </header>
 
@@ -7867,5 +7932,6 @@ If you have any further questions about Study Glass, feel free to ask by reachin
   } catch (e) {}
 })();
 </script>
+
 </body>
 </html>
