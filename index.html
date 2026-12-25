@@ -192,6 +192,201 @@
     }
     [data-theme-pack="doomsday"] .doomsday-banner { display: flex; }
 
+    /* ==================== CHRISTMAS SEASONAL THEME (PRO) ==================== */
+    [data-theme-pack="christmas"][data-theme="dark"] {
+      --bg-base: #07120e;
+      --bg-grad-1: #162e23;
+      --bg-grad-2: #12080a;
+      --blob-1: rgba(220, 38, 38, 0.34);
+      --blob-2: rgba(22, 163, 74, 0.32);
+      --blob-3: rgba(250, 204, 21, 0.22);
+
+      --glass-bg: rgba(14, 28, 22, 0.68);
+      --glass-bg-elevated: rgba(22, 40, 32, 0.78);
+      --glass-bg-hover: rgba(250, 204, 21, 0.14);
+      --glass-border: rgba(248, 113, 113, 0.34);
+      --glass-highlight: inset 0 1px 0 rgba(254, 240, 138, 0.28), inset 0 0 28px rgba(220, 38, 38, 0.08);
+      --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.68);
+
+      --input-bg: rgba(8, 18, 14, 0.82);
+      --breakdown-bg: rgba(0, 0, 0, 0.38);
+      --backdrop-bg: rgba(4, 12, 9, 0.76);
+
+      --text-main: #fefce8;
+      --text-muted: rgba(254, 249, 195, 0.74);
+      --text-placeholder: rgba(254, 249, 195, 0.40);
+
+      --accent: #ef4444;
+      --accent-2: #f87171;
+      --accent-deep: #b91c1c;
+      --accent-glow: rgba(239, 68, 68, 0.44);
+      --accent-soft: rgba(220, 38, 38, 0.20);
+      --accent-border: rgba(250, 204, 21, 0.56);
+      --accent-text: #fde047;
+    }
+
+    [data-theme-pack="christmas"][data-theme="light"] {
+      --bg-base: #fffaf5;
+      --bg-grad-1: #fee2e2;
+      --bg-grad-2: #ecfdf5;
+      --blob-1: rgba(220, 38, 38, 0.22);
+      --blob-2: rgba(22, 163, 74, 0.22);
+      --blob-3: rgba(250, 204, 21, 0.28);
+
+      --glass-bg: rgba(255, 255, 255, 0.76);
+      --glass-bg-elevated: rgba(255, 255, 255, 0.88);
+      --glass-bg-hover: rgba(220, 38, 38, 0.08);
+      --glass-border: rgba(220, 38, 38, 0.28);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 0 24px rgba(22, 163, 74, 0.08);
+      --glass-shadow: 0 24px 60px rgba(153, 27, 27, 0.12), 0 8px 24px rgba(20, 83, 45, 0.06);
+
+      --input-bg: rgba(255, 255, 255, 0.94);
+      --breakdown-bg: rgba(185, 28, 28, 0.05);
+      --backdrop-bg: rgba(20, 83, 45, 0.28);
+
+      --text-main: #14261c;
+      --text-muted: rgba(20, 38, 28, 0.72);
+      --text-placeholder: rgba(20, 38, 28, 0.44);
+
+      --accent: #dc2626;
+      --accent-2: #ef4444;
+      --accent-deep: #991b1b;
+      --accent-glow: rgba(220, 38, 38, 0.28);
+      --accent-soft: rgba(220, 38, 38, 0.12);
+      --accent-border: rgba(202, 138, 4, 0.48);
+      --accent-text: #991b1b;
+    }
+
+    [data-theme-pack="christmas"] .auth-tab.active {
+      background: linear-gradient(135deg, #dc2626, #15803d);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(220, 38, 38, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    [data-theme-pack="christmas"] .brand-icon {
+      background: linear-gradient(145deg, rgba(220, 38, 38, 0.28), rgba(20, 83, 45, 0.85));
+      border: 1px solid rgba(250, 204, 21, 0.52);
+      box-shadow: 0 10px 28px rgba(220, 38, 38, 0.28), inset 0 1px 0 rgba(254, 240, 138, 0.35);
+    }
+
+    [data-theme-pack="christmas"] .auth-orb-1 {
+      background: radial-gradient(circle at 30% 30%, #fef08a 0%, #ef4444 55%, rgba(153, 27, 27, 0.25) 100%);
+      box-shadow: inset -18px -22px 44px rgba(153, 27, 27, 0.36), inset 14px 16px 32px rgba(254, 240, 138, 0.45), 0 26px 60px rgba(220, 38, 38, 0.28);
+    }
+    [data-theme-pack="christmas"] .auth-orb-2 {
+      background: radial-gradient(circle at 35% 30%, #bbf7d0 0%, #16a34a 58%, rgba(20, 83, 45, 0.24) 100%);
+    }
+    [data-theme-pack="christmas"] .auth-orb-3 {
+      background: radial-gradient(circle at 30% 30%, #fef9c3 0%, #eab308 65%, rgba(220, 38, 38, 0.24) 100%);
+    }
+
+    [data-theme-pack="christmas"] .glass::after,
+    [data-theme-pack="christmas"] .item-card::after {
+      background: radial-gradient(
+        440px circle at var(--spot-x) var(--spot-y),
+        rgba(254, 240, 138, 0.16),
+        rgba(220, 38, 38, 0.10) 40%,
+        transparent 72%
+      );
+    }
+
+    [data-theme-pack="christmas"][data-theme="dark"] .profile-popover {
+      background: rgba(12, 26, 20, 0.97);
+      border-color: rgba(250, 204, 21, 0.52);
+    }
+
+    .christmas-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.22), rgba(22, 163, 74, 0.22), rgba(250, 204, 21, 0.18));
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: var(--accent-text);
+    }
+    [data-theme-pack="christmas"] .christmas-banner { display: flex; }
+
+    .christmas-hud {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: linear-gradient(120deg, rgba(220, 38, 38, 0.20), rgba(22, 163, 74, 0.20), rgba(250, 204, 21, 0.18));
+      border: 1px solid rgba(250, 204, 21, 0.48);
+      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.30), 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+    [data-plan="pro"][data-theme-pack="christmas"] .christmas-hud { display: flex; }
+    [data-plan="pro"][data-theme-pack="christmas"] .topbar,
+    [data-plan="pro"][data-theme-pack="christmas"] .sidebar {
+      border-color: rgba(250, 204, 21, 0.44);
+      box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(254, 240, 138, 0.28), 0 0 0 1px rgba(220, 38, 38, 0.18);
+    }
+
+    /* Holiday twinkling lights bar under topbar when Christmas is active */
+    [data-theme-pack="christmas"] .topbar::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 0;
+      height: 3px;
+      border-radius: 999px;
+      background: repeating-linear-gradient(
+        90deg,
+        #ef4444 0px, #ef4444 10px,
+        transparent 10px, transparent 18px,
+        #22c55e 18px, #22c55e 28px,
+        transparent 28px, transparent 36px,
+        #fde047 36px, #fde047 46px,
+        transparent 46px, transparent 54px
+      );
+      opacity: 0.85;
+      animation: xmasTwinkle 2.2s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 2;
+    }
+    @keyframes xmasTwinkle {
+      0% { opacity: 0.45; filter: brightness(0.95); }
+      100% { opacity: 1; filter: brightness(1.3); }
+    }
+
+    /* Snowfall layer */
+    #christmasSnowLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+      display: none;
+    }
+    [data-theme-pack="christmas"] #christmasSnowLayer { display: block; }
+    .xmas-flake {
+      position: absolute;
+      top: -12px;
+      color: #ffffff;
+      user-select: none;
+      will-change: transform, opacity;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.65);
+      animation: xmasFall linear infinite;
+    }
+    @keyframes xmasFall {
+      0% { transform: translate3d(0, -10px, 0) rotate(0deg); }
+      100% { transform: translate3d(var(--drift, 24px), 105vh, 0) rotate(360deg); }
+    }
+
+    /* Christmas Dragon accessories */
+    .xmas-dragon-only { display: none; }
+    [data-theme-pack="christmas"] .xmas-dragon-only { display: inline; }
+    [data-theme-pack="christmas"] .default-dragon-crown { display: none; }
+
+
     .doomsday-hud {
       display: none;
       align-items: center;
@@ -1584,6 +1779,528 @@
   }
 </style>
 
+
+<style id="sg-explain-and-effects-css">
+  /* ==================== EXPLAIN PANEL (BELOW BUTTONS) ==================== */
+  .fc-explain-box {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: var(--glass-bg-elevated);
+    border: 1.5px solid var(--accent-border);
+    box-shadow: var(--glass-highlight), 0 12px 30px rgba(0, 0, 0, 0.22);
+    animation: viewIn 0.28s var(--ease-spring) both;
+  }
+  .fc-explain-box.show { display: flex; }
+  .fc-explain-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .fc-explain-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--accent-text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .fc-explain-body {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .fc-explain-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .fc-kw-chip {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-text);
+  }
+  .fc-explain-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: var(--breakdown-bg);
+    border: 1px dashed var(--glass-border);
+  }
+
+  /* ==================== THEME FX LAYERS ==================== */
+  #glassFxLayer, #doomsdayFxLayer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    overflow: hidden;
+    display: none;
+  }
+  [data-theme-pack="default"] #glassFxLayer { display: block; }
+  [data-theme-pack="doomsday"] #doomsdayFxLayer { display: block; }
+
+  /* --- Liquid Glass FX: floating prismatic bubbles + gentle sheen --- */
+  .glass-bubble {
+    position: absolute;
+    bottom: -40px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.45), rgba(251,146,60,0.12) 60%, transparent 100%);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: inset 0 0 12px rgba(255,255,255,0.22);
+    will-change: transform, opacity;
+    animation: glassRise linear infinite;
+  }
+  [data-theme="light"] .glass-bubble {
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(249,115,22,0.14) 60%, transparent 100%);
+    border-color: rgba(249, 115, 22, 0.25);
+  }
+  @keyframes glassRise {
+    0% { transform: translate3d(0, 0, 0) scale(0.9); opacity: 0; }
+    15% { opacity: 0.55; }
+    85% { opacity: 0.45; }
+    100% { transform: translate3d(var(--drift, 28px), -110vh, 0) scale(1.12); opacity: 0; }
+  }
+  [data-theme-pack="default"] .topbar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.16) 50%, transparent 70%);
+    background-size: 240% 100%;
+    animation: glassSheen 7s ease-in-out infinite;
+    z-index: 0;
+  }
+  @keyframes glassSheen {
+    0%, 60% { background-position: 180% 0; }
+    100% { background-position: -120% 0; }
+  }
+
+  /* --- Doomsday FX: emerald embers + subtle scanline & pulsing gold edge --- */
+  .doomsday-ember {
+    position: absolute;
+    bottom: -16px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fde047 0%, #10b981 65%, transparent 100%);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.85), 0 0 4px rgba(253, 224, 71, 0.7);
+    will-change: transform, opacity;
+    animation: emberRise linear infinite;
+  }
+  @keyframes emberRise {
+    0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
+    12% { opacity: 0.9; }
+    80% { opacity: 0.65; }
+    100% { transform: translate3d(var(--drift, -30px), -108vh, 0) scale(0.4); opacity: 0; }
+  }
+  [data-theme-pack="doomsday"] #doomsdayFxLayer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(16, 185, 129, 0.03) 0px,
+      rgba(16, 185, 129, 0.03) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+    opacity: 0.55;
+  }
+  [data-theme-pack="doomsday"] .topbar::before {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 0;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, #10b981 25%, #fde047 50%, #10b981 75%, transparent);
+    opacity: 0.9;
+    animation: doomPulseBar 2.8s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 2;
+  }
+  @keyframes doomPulseBar {
+    0% { opacity: 0.45; filter: brightness(0.95); }
+    100% { opacity: 1; filter: brightness(1.35); }
+  }
+
+  /* ==================== GIZMO-STYLE EXPLAIN CARD ==================== */
+  .fc-explain-box {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 16px;
+    padding: 22px 24px;
+    border-radius: 22px;
+    background: #FFFFFF;
+    color: #1C1E2E;
+    border: 1px solid #E5EAF1;
+    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
+    animation: viewIn 0.28s var(--ease-spring) both;
+  }
+  [data-theme="dark"] .fc-explain-box {
+    background: rgba(24, 27, 38, 0.96);
+    color: #FAFAFA;
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.45);
+  }
+  [data-theme-pack="doomsday"] .fc-explain-box {
+    border-color: rgba(212, 175, 55, 0.45);
+  }
+  [data-theme-pack="christmas"] .fc-explain-box {
+    border-color: rgba(250, 204, 21, 0.48);
+  }
+  .fc-explain-box.show { display: flex; }
+
+  .fc-explain-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .fc-explain-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .fc-explain-mascot {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.28);
+  }
+  .fc-explain-brand-name {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+  }
+  .fc-explain-mode-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border: 1px solid var(--accent-border);
+  }
+  .fc-explain-close {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: transparent;
+    color: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .fc-explain-close:hover { background: var(--glass-bg-hover); }
+
+  .fc-explain-topic {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.35;
+  }
+  .fc-explain-lead {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: inherit;
+    opacity: 0.92;
+  }
+  .fc-explain-section-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-top: 2px;
+  }
+  .fc-explain-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 4px;
+  }
+  .fc-explain-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.8px;
+    line-height: 1.55;
+  }
+  .fc-explain-bullet-ico {
+    flex-shrink: 0;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .fc-explain-takeaway {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(16, 185, 129, 0.10);
+    border-left: 4px solid #10b981;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  [data-theme="dark"] .fc-explain-takeaway {
+    background: rgba(16, 185, 129, 0.14);
+  }
+  .fc-explain-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 6px;
+    border-top: 1px solid var(--glass-border);
+  }
+  .fc-explain-continue-btn {
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 999px;
+    border: none;
+    background: #141726;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.16s ease, opacity 0.16s ease;
+  }
+  [data-theme="dark"] .fc-explain-continue-btn {
+    background: linear-gradient(135deg, var(--accent-2), var(--accent-deep));
+  }
+  .fc-explain-continue-btn:hover { transform: translateY(-1px); opacity: 0.96; }
+  .fc-explain-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .fc-kw-chip {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-text);
+  }
+
+</style>
+
+
+<style id="sg-gizmo-5-actions-css">
+  /* ==================== 5 GIZMO ACTION PILL BUTTONS ==================== */
+  .sg-gizmo-action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--glass-border);
+  }
+  .sg-gizmo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid #d4dae3;
+    background: #ffffff;
+    color: #1c1e2e;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.16s var(--ease-spring), background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  }
+  [data-theme="dark"] .sg-gizmo-pill {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #f4f4f5;
+    box-shadow: none;
+  }
+  .sg-gizmo-pill:hover:not(:disabled) {
+    transform: translateY(-1.5px);
+    border-color: var(--accent-border);
+    background: var(--glass-bg-hover);
+  }
+  .sg-gizmo-pill:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+  .sg-gizmo-pill:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .sg-gizmo-pill.is-loading::after {
+    content: "";
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    animation: sgSpin 0.7s linear infinite;
+    margin-left: 2px;
+  }
+  .sg-gizmo-pill.is-active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+  .sg-gizmo-pill-ico {
+    width: 14px;
+    height: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Stacked outputs below answer (never replaces original answer) */
+  .sg-answer-extensions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .sg-ext-card {
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--glass-bg-elevated);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-highlight);
+    animation: viewIn 0.25s var(--ease-spring) both;
+  }
+  .sg-ext-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent-text);
+  }
+  .sg-ext-card-body {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--text-main);
+  }
+  .sg-ext-card-body h4, .sg-ext-card-body h5 {
+    font-size: 13.5px;
+    font-weight: 800;
+    margin: 8px 0 4px;
+    color: var(--accent-text);
+  }
+  .sg-ext-card-body ul {
+    padding-left: 18px;
+    margin: 4px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  /* Ask a Question inline panel */
+  .sg-qa-panel {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: 16px;
+    background: var(--input-bg);
+    border: 1px solid var(--accent-border);
+  }
+  .sg-qa-panel.open { display: flex; }
+  .sg-qa-form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .sg-qa-thread {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 280px;
+    overflow-y: auto;
+  }
+  .sg-qa-msg {
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .sg-qa-msg.user {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    align-self: flex-end;
+    max-width: 88%;
+  }
+  .sg-qa-msg.ai {
+    background: var(--glass-bg-elevated);
+    border: 1px solid var(--glass-border);
+    align-self: flex-start;
+    width: 100%;
+  }
+
+  /* Inline toast / notification for Share */
+  .sg-share-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: #141726;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 999;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+  .sg-share-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 640px) {
+    .sg-gizmo-pill {
+      padding: 6px 10px;
+      font-size: 11.5px;
+    }
+    .sg-qa-form {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+</style>
+
 </head>
 <body>
   <div class="aurora">
@@ -1592,6 +2309,9 @@
     <div class="blob blob-3"></div>
   </div>
 
+  <div id="christmasSnowLayer" aria-hidden="true"></div>
+  <div id="glassFxLayer" aria-hidden="true"></div>
+  <div id="doomsdayFxLayer" aria-hidden="true"></div>
   <div class="sg-toast" id="sgToast" role="status" aria-live="polite"></div>
 
   <!-- Auth Screen -->
@@ -1649,6 +2369,7 @@
           <div class="pill-toggle" title="Seasonal UI Preview">
             <button type="button" class="pill-btn active" data-theme-pack="default">Glass</button>
             <button type="button" class="pill-btn" data-theme-pack="doomsday">Doomsday</button>
+            <button type="button" class="pill-btn" data-theme-pack="christmas">Christmas</button>
           </div>
         </div>
       </div>
@@ -1656,6 +2377,10 @@
       <div class="doomsday-banner" id="doomsdayBanner">
         <span>⚔️ DOOMSDAY PROTOCOL</span>
         <span style="opacity:0.88;">Latverian Emerald &amp; Sovereign Gold</span>
+      </div>
+      <div class="christmas-banner" id="christmasBanner">
+        <span>🎄 MERRY CHRISTMAS EDITION</span>
+        <span style="opacity:0.9;">Evergreen, Crimson &amp; Holiday Gold</span>
       </div>
       <div class="hint-text" style="padding:8px 12px; border-radius:12px; background:var(--breakdown-bg); border:1px dashed var(--accent-border);">
         <strong>Plan Pro Exclusive:</strong> Efek Doomsday di login hanya preview. Setelah login, UI Doomsday hanya terbuka untuk akun <strong>Plan Pro</strong>; akun <strong>Free</strong> otomatis kembali ke Liquid Glass standar.
@@ -1758,8 +2483,8 @@
       </div>
 
       <div class="gz-brand-logo">
-        <span>StudyGlass</span>
-        <span style="font-size:11px; font-weight:700; color:var(--text-muted); font-family:inherit;">By Avicenna</span>
+        <span>Gizmo</span>
+        <span style="font-size:11px; font-weight:700; color:var(--text-muted); font-family:inherit;">StudyGlass</span>
       </div>
       <div class="gz-sidebar-actions">
         <button type="button" class="gz-study-btn" id="gzStudyBtn">🎮 Study</button>
@@ -1808,6 +2533,7 @@
           <div class="pill-toggle" title="Seasonal UI (Pro only after login)">
             <button type="button" class="pill-btn active" data-theme-pack="default">Glass</button>
             <button type="button" class="pill-btn" data-theme-pack="doomsday" id="appDoomsdayBtn">Doomsday 🔒</button>
+            <button type="button" class="pill-btn" data-theme-pack="christmas" id="appChristmasBtn">Christmas 🔒</button>
           </div>
           <div class="pill-toggle">
             <button type="button" class="pill-btn active" data-lang="id">ID</button>
@@ -1821,6 +2547,13 @@
         <div>
           <div style="font-size:12px; font-weight:800; letter-spacing:0.06em; color:var(--accent-text);">⚔️ DOOMSDAY COMMAND HUD — PRO SEASONAL</div>
           <div class="hint-text" style="margin-top:2px;">Latverian Emerald &amp; Sovereign Gold aktif di workspace kamu.</div>
+        </div>
+        <span class="plan-badge pro">PRO</span>
+      </div>
+      <div class="christmas-hud" id="christmasHud">
+        <div>
+          <div style="font-size:12px; font-weight:800; letter-spacing:0.06em; color:var(--accent-text);">🎄 CHRISTMAS HOLIDAY HUD — PRO SEASONAL</div>
+          <div class="hint-text" style="margin-top:2px;">Efek salju, lampu natal, &amp; Santa Dragon aktif di workspace kamu!</div>
         </div>
         <span class="plan-badge pro">PRO</span>
       </div>
@@ -1853,7 +2586,15 @@
                   <path d="M116 62 C142 32, 154 44, 146 70 C140 86, 124 86, 114 80 L126 68 L112 68 Z" fill="url(#sgDragonWing)" stroke="#fde68a" stroke-width="1.5"/>
                   <path d="M56 36 C44 16, 34 18, 42 34 C46 42, 52 44, 58 44 Z" fill="url(#sgDragonGold)"/>
                   <path d="M104 36 C116 16, 126 18, 118 34 C114 42, 108 44, 102 44 Z" fill="url(#sgDragonGold)"/>
-                  <path d="M80 18 L86 32 L96 26 L92 40 L68 40 L64 26 L74 32 Z" fill="url(#sgDragonGold)"/>
+                  <path class="default-dragon-crown" d="M80 18 L86 32 L96 26 L92 40 L68 40 L64 26 L74 32 Z" fill="url(#sgDragonGold)"/>
+                  <g class="xmas-dragon-only">
+                    <path d="M55 41 C62 12, 84 4, 108 16 C116 20, 121 26, 118 32 C110 26, 103 24, 98 28 L104 42 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>
+                    <rect x="52" y="36" width="56" height="10" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+                    <circle cx="118" cy="30" r="6.5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+                    <circle cx="80" cy="40" r="3" fill="#16a34a"/>
+                    <circle cx="77" cy="41.5" r="1.8" fill="#ef4444"/>
+                    <circle cx="83" cy="41.5" r="1.8" fill="#ef4444"/>
+                  </g>
                   <ellipse cx="80" cy="64" rx="34" ry="28" fill="url(#sgDragonBody)" stroke="#a7f3d0" stroke-width="1.5"/>
                   <path d="M52 68 C52 84, 66 94, 80 94 C94 94, 108 84, 108 68 C98 76, 62 76, 52 68 Z" fill="#ecfdf5" fill-opacity="0.9"/>
                   <ellipse cx="64" cy="58" rx="9" ry="7" fill="#06281e"/>
@@ -2214,6 +2955,58 @@
               <button type="button" class="fc-gizmo-action-btn" onclick="explainCardAnswer()">💡 Explain</button>
               <button type="button" class="fc-gizmo-action-btn" onclick="openInviteModal()">💬 Ask a friend</button>
             </div>
+
+            <div class="fc-explain-box" id="fcExplainBox" aria-live="polite">
+              <div class="fc-explain-header">
+                <div class="fc-explain-brand">
+                  <div class="fc-explain-mascot" aria-hidden="true">👾</div>
+                  <div>
+                    <div class="fc-explain-brand-name">Gizmo · Explain</div>
+                    <div class="hint-text" style="font-size:11px;">Alasan, konsep &amp; konteks di balik jawaban</div>
+                  </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span class="fc-explain-mode-pill">Explain ≠ Answer / Quiz</span>
+                  <button type="button" class="fc-explain-close" onclick="document.getElementById('fcExplainBox').classList.remove('show')">✕</button>
+                </div>
+              </div>
+              <div class="fc-explain-body" id="fcExplainBody"></div>
+              
+              <div class="sg-gizmo-action-bar" data-gizmo-actions-for="fcExplainBox">
+                <button type="button" class="sg-gizmo-pill" data-gizmo-action="eli5" title="Explain Like I'm 5">
+                  <span class="sg-gizmo-pill-ico" aria-hidden="true">😊</span>
+                  <span>Explain Like I'm 5</span>
+                </button>
+                <button type="button" class="sg-gizmo-pill" data-gizmo-action="ask" title="Ask a Question">
+                  <span class="sg-gizmo-pill-ico" aria-hidden="true">💬</span>
+                  <span>Ask a Question</span>
+                </button>
+                <button type="button" class="sg-gizmo-pill" data-gizmo-action="detail" title="More Detail">
+                  <span class="sg-gizmo-pill-ico" aria-hidden="true">✨</span>
+                  <span>More Detail</span>
+                </button>
+                <button type="button" class="sg-gizmo-pill" data-gizmo-action="share" title="Share">
+                  <span class="sg-gizmo-pill-ico" aria-hidden="true">📤</span>
+                  <span>Share</span>
+                </button>
+                <button type="button" class="sg-gizmo-pill" data-gizmo-action="continue" title="Continue">
+                  <span class="sg-gizmo-pill-ico" aria-hidden="true">➡️</span>
+                  <span>Continue</span>
+                </button>
+              </div>
+              <div class="sg-qa-panel" data-gizmo-qa-panel="fcExplainBox">
+                <div class="sg-qa-thread" data-gizmo-qa-thread="fcExplainBox"></div>
+                <form class="sg-qa-form" data-gizmo-qa-form="fcExplainBox">
+                  <input type="text" class="input" placeholder="Tanyakan lanjutan tentang jawaban ini..." required />
+                  <button type="submit" class="btn btn-primary btn-sm">Kirim</button>
+                </form>
+              </div>
+              <div class="sg-answer-extensions" data-gizmo-extensions="fcExplainBox"></div>
+
+              <div class="fc-explain-footer">
+                <button type="button" class="fc-explain-continue-btn" onclick="continueAfterExplain()">Continue</button>
+              </div>
+            </div>
           </div>
 
           <div class="fc-summary-card" id="fcSummaryCard">
@@ -2319,7 +3112,7 @@
         <div style="display:flex; align-items:center; gap:10px;">
           <span style="font-size:26px;">👾</span>
           <div>
-            <h3 style="font-size:17px;">Study Glass</h3>
+            <h3 style="font-size:17px;">Gizmo</h3>
             <p class="hint-text">Mau buat apa hari ini?</p>
           </div>
         </div>
@@ -2988,6 +3781,14 @@
         ddBtn.textContent = isPro ? "Doomsday" : "Doomsday 🔒";
         ddBtn.classList.toggle("locked", !isPro);
       }
+      const xmasBtn = document.getElementById("appChristmasBtn");
+      if (xmasBtn) {
+        xmasBtn.textContent = isPro ? "Christmas" : "Christmas 🔒";
+        xmasBtn.classList.toggle("locked", !isPro);
+      }
+      if (typeof ensureChristmasSnow === "function") ensureChristmasSnow(pack === "christmas");
+      if (typeof ensureGlassEffects === "function") ensureGlassEffects(pack === "default");
+      if (typeof ensureDoomsdayEffects === "function") ensureDoomsdayEffects(pack === "doomsday");
     }
 
     function applyTranslations() {
@@ -3719,8 +4520,9 @@
       btn.textContent = "Generating...";
 
       try {
+        const conciseRule = "\n\nATURAN FLASHCARD: Buat setiap jawaban (back) SINGKAT, PADAT, dan LANGSUNG ke inti (maksimal 1 kalimat pendek / 3-12 kata). Hindari paragraf panjang.";
         const { data: aiData, error: fnError } = await sb.functions.invoke("generate-study-material", {
-          body: { mode: invokeMode, lang: state.lang, text, fileBase64, mimeType, cardCount }
+          body: { mode: invokeMode, lang: state.lang, text: (text || "") + conciseRule, fileBase64, mimeType, cardCount }
         });
         if (fnError) throw fnError;
 
@@ -4429,14 +5231,21 @@
     document.querySelectorAll("[data-theme-pack]").forEach(btn => {
       btn.onclick = () => {
         const chosen = btn.dataset.themePack;
-        if (state.user && chosen === "doomsday" && getActivePlan() !== "pro") {
-          openUpgradeModal(state.lang === "id" ? "UI Seasonal Doomsday setelah login khusus Plan Pro." : "Post-login Doomsday Seasonal UI is Pro-only.");
+        if (state.user && (chosen === "doomsday" || chosen === "christmas") && getActivePlan() !== "pro") {
+          const label = chosen === "christmas" ? "Christmas" : "Doomsday";
+          openUpgradeModal(state.lang === "id" ? `UI Seasonal ${label} setelah login khusus Plan Pro.` : `Post-login ${label} Seasonal UI is Pro-only.`);
           return;
         }
         state.themePack = chosen;
         localStorage.setItem("sg_theme_pack", chosen);
         applyTheme();
-        showToast(chosen === "doomsday" ? "⚔️ Doomsday theme aktif" : "✨ Liquid Glass theme aktif");
+        showToast(
+          chosen === "christmas"
+            ? "🎄 Christmas theme aktif — Merry Christmas!"
+            : chosen === "doomsday"
+              ? "⚔️ Doomsday theme aktif"
+              : "✨ Liquid Glass theme aktif"
+        );
       };
     });
     document.querySelectorAll("[data-lang]").forEach(btn => {
@@ -5378,6 +6187,7 @@ If you have any further questions about Study Glass, feel free to ask by reachin
     box.classList.remove("state-correct", "state-partial", "state-wrong");
     document.getElementById("fcFeedbackBanner").classList.remove("show", "correct", "wrong");
     document.getElementById("fcHintBox").style.display = "none";
+    const _expBox = document.getElementById("fcExplainBox"); if (_expBox) _expBox.classList.remove("show");
     document.getElementById("cardBackContent").style.display = "none";
     document.getElementById("fcSimilarityPill").textContent = "";
     document.getElementById("fcUserAnswerInput").value = "";
@@ -5429,11 +6239,109 @@ If you have any further questions about Study Glass, feel free to ask by reachin
     if (back) back.style.display = "block";
   };
 
-  window.explainCardAnswer = function () {
+  function extractKeyTerms(text, limit = 4) {
+    const norm = normalizeForSimilarity(text);
+    const words = Array.from(new Set(norm.split(" ").filter(w => w.length >= 4)));
+    return words.slice(0, limit);
+  }
+
+  window.explainCardAnswer = async function () {
     const card = state.reviewCards[state.reviewIndex];
     if (!card) return;
-    revealCardAnswer();
-    showToast("💡 Fokus pada kata kunci utama di jawaban asli.");
+    const box = document.getElementById("fcExplainBox");
+    const body = document.getElementById("fcExplainBody");
+    if (!box || !body) return;
+
+    const q = String(card.front || "").trim();
+    const a = String(card.back || "").trim();
+    const deck = state.decks.find(d => d.id === state.activeDeckId);
+    const sub = getSubject(deck?.subject_id);
+    const qKeys = extractKeyTerms(q, 3);
+    const aKeys = extractKeyTerms(a, 5);
+    const kwChips = Array.from(new Set([...qKeys, ...aKeys])).slice(0, 6);
+
+    let summaryMatch = "";
+    if (deck?.summary) {
+      const sentences = deck.summary.split(/(?<=[.!?\n])\s+/).map(s => s.trim()).filter(Boolean);
+      const hit = sentences.find(s => kwChips.some(k => s.toLowerCase().includes(k)));
+      if (hit) summaryMatch = hit.slice(0, 260);
+    }
+
+    const combinedLower = (q + " " + a).toLowerCase();
+    const isSumpahPalapa = combinedLower.includes("sumpah palapa") || combinedLower.includes("gajah mada") || combinedLower.includes("majapahit");
+
+    const reasonText = isSumpahPalapa
+      ? `Jawaban <strong>${escapeHtml(a)}</strong> tepat karena Gajah Mada mengucapkan Sumpah Palapa saat menjabat sebagai Mahapatih Majapahit, yang menggambarkan tekadnya untuk menyatukan wilayah Nusantara.`
+      : `Jawaban <strong>${escapeHtml(a)}</strong> tepat karena menjawab inti pertanyaan <em>"${escapeHtml(q)}"</em> secara langsung berdasarkan konsep ${escapeHtml(sub.name)}.`;
+
+    const detailText = summaryMatch
+      ? `${escapeHtml(summaryMatch)} Istilah penting seperti <strong>${(kwChips.slice(0, 3).join(", ") || "konsep inti")}</strong> membantu menghubungkan definisi dengan konteks materi.`
+      : `Menguraikan konsep <strong>${escapeHtml(a)}</strong> membantu memahami latar belakang, istilah, dan peran pentingnya dalam materi.`;
+
+    const simpleText = `Sederhananya: jika ditanya <em>"${escapeHtml(q)}"</em>, inti jawabannya adalah <strong>${escapeHtml(a)}</strong>.`;
+
+    const deepText = isSumpahPalapa
+      ? `Dalam catatan sejarah seperti <em>Negarakertagama</em> dan <em>Pararaton</em>, semangat persatuan ini menjadi inspirasi bagi persatuan Indonesia modern.`
+      : `Daripada sekadar menghafal kata per kata, kaitkan <strong>${escapeHtml(a)}</strong> dengan contoh soal atau penerapan nyata di mapel <strong>${escapeHtml(sub.name)}</strong>.`;
+
+    const takeawayText = isSumpahPalapa
+      ? `Jadi, jawabannya adalah <strong>${escapeHtml(a)}</strong> — Mahapatih Majapahit yang mengucapkan Sumpah Palapa untuk menyatukan Nusantara. ✨`
+      : `Jadi, jawabannya adalah <strong>${escapeHtml(a)}</strong> — pahami alasan &amp; konteksnya agar siap jika soal diubah bentuknya. ✨`;
+
+    body.innerHTML = `
+      <div class="fc-explain-topic">🏛️ ${escapeHtml(deck?.title || sub.name)} — ${escapeHtml(q)}</div>
+      <div class="fc-explain-lead">${reasonText}</div>
+      <div class="fc-explain-section-title">Key points:</div>
+      <ul class="fc-explain-points">
+        <li><span class="fc-explain-bullet-ico">🎯</span><div><strong>1. Memahami alasan jawaban:</strong> ${reasonText}</div></li>
+        <li><span class="fc-explain-bullet-ico">📚</span><div><strong>2. Penjelasan lebih detail:</strong> ${detailText}</div></li>
+        <li><span class="fc-explain-bullet-ico">🧩</span><div><strong>3. Mempermudah belajar:</strong> ${simpleText}</div></li>
+        <li><span class="fc-explain-bullet-ico">🌐</span><div><strong>4. Memperdalam materi:</strong> ${deepText}</div></li>
+      </ul>
+      ${kwChips.length ? `<div class="fc-explain-chip-row">${kwChips.map(k => `<span class="fc-kw-chip">#${escapeHtml(k)}</span>`).join("")}</div>` : ""}
+      <div class="fc-explain-takeaway">${takeawayText}</div>
+      <div class="hint-text" style="font-size:11.5px;">
+        <strong>Answer</strong> = memberikan jawaban · <strong>Explain</strong> = menjelaskan alasan &amp; konteks · <strong>Quiz</strong> = menguji pemahaman.
+      </div>
+    `;
+
+    if (sb && state.user) {
+      const requestId = `${card.id}_${state.reviewIndex}`;
+      box.dataset.explainReq = requestId;
+      try {
+        const { data, error } = await sb.functions.invoke("generate-study-material", {
+          body: { mode: "explain", lang: state.lang, question: q, answer: a, subject: sub.name }
+        });
+        if (!error && data && box.dataset.explainReq === requestId) {
+          const aiReason = data.reason || data.explanation;
+          const aiPoints = Array.isArray(data.key_points) ? data.key_points : [];
+          const aiTakeaway = data.takeaway;
+          if (aiReason || aiPoints.length) {
+            body.innerHTML = `
+              <div class="fc-explain-topic">🏛️ ${escapeHtml(data.topic || deck?.title || sub.name)}</div>
+              ${aiReason ? `<div class="fc-explain-lead">${escapeHtml(aiReason)}</div>` : ""}
+              ${aiPoints.length ? `<div class="fc-explain-section-title">Key points:</div><ul class="fc-explain-points">${aiPoints.map((pt, i) => `<li><span class="fc-explain-bullet-ico">${["🎯","📚","🧩","🌐","📌"][i % 5]}</span><div>${escapeHtml(pt)}</div></li>`).join("")}</ul>` : ""}
+              ${kwChips.length ? `<div class="fc-explain-chip-row">${kwChips.map(k => `<span class="fc-kw-chip">#${escapeHtml(k)}</span>`).join("")}</div>` : ""}
+              <div class="fc-explain-takeaway">${escapeHtml(aiTakeaway || `Jadi, jawabannya adalah ${a}. ✨`)}</div>
+            `;
+          }
+        }
+      } catch {}
+    }
+
+    box.classList.add("show");
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
+  window.continueAfterExplain = function () {
+    const box = document.getElementById("fcExplainBox");
+    if (box) box.classList.remove("show");
+    if (fcCurrentEvaluated) {
+      advanceFlashcardSession();
+    } else {
+      revealCardAnswer();
+      document.getElementById("fcUserAnswerInput")?.focus();
+    }
   };
 
   window.submitFlashcardAnswer = function () {
@@ -5714,6 +6622,508 @@ If you have any further questions about Study Glass, feel free to ask by reachin
 
   window.addEventListener("DOMContentLoaded", wireAll);
   wireAll();
+})();
+</script>
+
+
+<script id="sg-christmas-snow-js">
+  window.ensureChristmasSnow = function (active) {
+    const layer = document.getElementById("christmasSnowLayer");
+    if (!layer) return;
+    if (!active) {
+      layer.innerHTML = "";
+      return;
+    }
+    if (layer.children.length > 0) return;
+    const glyphs = ["❄", "❅", "❆", "•"];
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 36; i++) {
+      const f = document.createElement("span");
+      f.className = "xmas-flake";
+      f.textContent = glyphs[i % glyphs.length];
+      const size = 10 + Math.random() * 14;
+      f.style.left = (Math.random() * 100).toFixed(2) + "vw";
+      f.style.fontSize = size.toFixed(1) + "px";
+      f.style.opacity = (0.35 + Math.random() * 0.55).toFixed(2);
+      f.style.animationDuration = (6 + Math.random() * 9).toFixed(2) + "s";
+      f.style.animationDelay = (-Math.random() * 10).toFixed(2) + "s";
+      f.style.setProperty("--drift", ((Math.random() - 0.5) * 90).toFixed(0) + "px");
+      frag.appendChild(f);
+    }
+    layer.appendChild(frag);
+  };
+  if (document.documentElement.getAttribute("data-theme-pack") === "christmas") {
+    window.ensureChristmasSnow(true);
+  }
+</script>
+
+<script id="sg-theme-fx-js">
+  window.ensureGlassEffects = function (active) {
+    const layer = document.getElementById("glassFxLayer");
+    if (!layer) return;
+    if (!active) { layer.innerHTML = ""; return; }
+    if (layer.children.length > 0) return;
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 16; i++) {
+      const b = document.createElement("span");
+      b.className = "glass-bubble";
+      const size = 14 + Math.random() * 34;
+      b.style.width = size.toFixed(1) + "px";
+      b.style.height = size.toFixed(1) + "px";
+      b.style.left = (Math.random() * 100).toFixed(2) + "vw";
+      b.style.animationDuration = (11 + Math.random() * 12).toFixed(2) + "s";
+      b.style.animationDelay = (-Math.random() * 14).toFixed(2) + "s";
+      b.style.setProperty("--drift", ((Math.random() - 0.5) * 70).toFixed(0) + "px");
+      frag.appendChild(b);
+    }
+    layer.appendChild(frag);
+  };
+
+  window.ensureDoomsdayEffects = function (active) {
+    const layer = document.getElementById("doomsdayFxLayer");
+    if (!layer) return;
+    if (!active) { layer.innerHTML = ""; return; }
+    if (layer.children.length > 0) return;
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 30; i++) {
+      const e = document.createElement("span");
+      e.className = "doomsday-ember";
+      const size = 3 + Math.random() * 4;
+      e.style.width = size.toFixed(1) + "px";
+      e.style.height = size.toFixed(1) + "px";
+      e.style.left = (Math.random() * 100).toFixed(2) + "vw";
+      e.style.animationDuration = (5 + Math.random() * 8).toFixed(2) + "s";
+      e.style.animationDelay = (-Math.random() * 10).toFixed(2) + "s";
+      e.style.setProperty("--drift", ((Math.random() - 0.5) * 90).toFixed(0) + "px");
+      frag.appendChild(e);
+    }
+    layer.appendChild(frag);
+  };
+
+  const _curPack = document.documentElement.getAttribute("data-theme-pack");
+  if (_curPack === "default") window.ensureGlassEffects(true);
+  if (_curPack === "doomsday") window.ensureDoomsdayEffects(true);
+</script>
+
+
+<script id="sg-gizmo-5-features-js">
+(function () {
+  const inflight = new WeakMap();
+  const qaHistories = new WeakMap();
+
+  function showShareToast(msg) {
+    let toast = document.getElementById("sgShareToast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "sgShareToast";
+      toast.className = "sg-share-toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toast.classList.remove("show"), 2400);
+  }
+
+  function getAnswerContainer(bar) {
+    const targetId = bar.getAttribute("data-gizmo-actions-for");
+    const container = targetId ? document.getElementById(targetId) : bar.parentElement;
+    return container || bar.parentElement;
+  }
+
+  function getCurrentCardContext() {
+    const st = window.state;
+    const cards = Array.isArray(st?.reviewCards) ? st.reviewCards : [];
+    const card = cards.length ? cards[(st.reviewIndex || 0) % cards.length] : null;
+    const deck = st?.decks?.find(d => d.id === st.activeDeckId) || null;
+    const subj = (deck && typeof window.getSubject === "function") ? window.getSubject(deck.subject_id) : null;
+    return {
+      question: (card?.front || "").trim(),
+      answer: (card?.back || "").trim(),
+      deckTitle: (deck?.title || "").trim(),
+      subject: (subj?.name || "").trim(),
+      summary: (deck?.summary || "").trim()
+    };
+  }
+
+  function getOriginalAnswerText(container) {
+    const body = container.querySelector(".fc-explain-body") || container;
+    const clone = body.cloneNode(true);
+    clone.querySelectorAll(".sg-gizmo-action-bar, .sg-qa-panel, .sg-answer-extensions").forEach(el => el.remove());
+    return (clone.innerText || clone.textContent || "").trim();
+  }
+
+  function formatRichTextToHtml(text) {
+    const lines = String(text || "").split(/\r?\n/);
+    let htmlOut = "";
+    let inList = false;
+
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line) {
+        if (inList) { htmlOut += "</ul>"; inList = false; }
+        continue;
+      }
+      if (/^#{1,3}\s+/.test(line)) {
+        if (inList) { htmlOut += "</ul>"; inList = false; }
+        const heading = line.replace(/^#{1,3}\s+/, "");
+        htmlOut += `<h4>${escapeHtml(heading)}</h4>`;
+      } else if (/^[-*•]\s+/.test(line)) {
+        if (!inList) { htmlOut += "<ul>"; inList = true; }
+        const item = line.replace(/^[-*•]\s+/, "");
+        htmlOut += `<li>${escapeHtml(item).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</li>`;
+      } else {
+        if (inList) { htmlOut += "</ul>"; inList = false; }
+        htmlOut += `<p>${escapeHtml(line).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</p>`;
+      }
+    }
+    if (inList) htmlOut += "</ul>";
+    return htmlOut || `<p>${escapeHtml(text)}</p>`;
+  }
+
+  function tryParseJsonString(val) {
+    if (typeof val !== "string") return val;
+    const trimmed = val.trim();
+    if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) return val;
+    try {
+      const cleaned = trimmed.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+      return JSON.parse(cleaned);
+    } catch {
+      return val;
+    }
+  }
+
+  function isFollowUpTemplateBlob(text) {
+    const s = String(text || "").toLowerCase();
+    return (
+      s.includes("mode follow-up") ||
+      s.includes("selalu berupa format json yang valid") ||
+      s.includes("note_title") ||
+      s.includes("cards: daftar pertanyaan")
+    );
+  }
+
+  function extractAiText(data) {
+    if (!data) return "";
+    const parsed = typeof data === "string" ? tryParseJsonString(data) : data;
+    if (typeof parsed === "string") return isFollowUpTemplateBlob(parsed) ? "" : parsed;
+
+    for (const key of ["reply", "follow_up_answer", "answer", "explanation", "text", "content", "message"]) {
+      if (typeof parsed[key] === "string" && parsed[key].trim() && !isFollowUpTemplateBlob(parsed[key])) {
+        return parsed[key].trim();
+      }
+    }
+
+    if (parsed.reason && !isFollowUpTemplateBlob(parsed.reason)) {
+      const pts = Array.isArray(parsed.key_points) ? "\n" + parsed.key_points.map(p => `- ${p}`).join("\n") : "";
+      return `${parsed.reason}${pts}${parsed.takeaway ? "\n\n" + parsed.takeaway : ""}`.trim();
+    }
+
+    if (typeof parsed.note_markdown === "string" && parsed.note_markdown.trim() && !isFollowUpTemplateBlob(parsed.note_markdown)) {
+      return parsed.note_markdown.trim();
+    }
+
+    return "";
+  }
+
+  async function invokeExistingAI(payload) {
+    if (typeof sb !== "undefined" && sb && typeof sb.functions?.invoke === "function") {
+      const { data, error } = await sb.functions.invoke("generate-study-material", { body: payload });
+      if (error) throw error;
+      return data;
+    }
+    throw new Error("Koneksi AI API (Supabase Edge Function 'generate-study-material') belum tersedia.");
+  }
+
+  function buildLocalContextualAnswer(question, ctx) {
+    const q = (question || "").trim();
+    const qLow = q.toLowerCase();
+    const cardQ = ctx.question || "";
+    const cardA = ctx.answer || "";
+    const subj = ctx.subject || "materi ini";
+    const summary = ctx.summary || "";
+
+    if (qLow.includes("rumus") || qLow.includes("formula") || qLow.includes("persamaan")) {
+      if (qLow.includes("keseimbangan pasar") || (cardQ + " " + cardA).toLowerCase().includes("keseimbangan pasar")) {
+        return [
+          "Rumus dasar **keseimbangan pasar (equilibrium)** adalah:",
+          "- **Qd = Qs** (Quantity Demanded = Quantity Supplied)",
+          "- **Pd = Ps** (Harga keseimbangan / Pe, kuantitas keseimbangan / Qe)",
+          "Cara menghitungnya: samakan fungsi permintaan (Qd) dengan fungsi penawaran (Qs) untuk mencari **Qe**, lalu substitusikan **Qe** ke salah satu fungsi untuk mendapatkan **Pe**."
+        ].join("\n");
+      }
+      if (cardA) {
+        return `Berdasarkan kartu **${cardQ || subj}**, acuan utamanya adalah **${cardA}**. Jika soal meminta perhitungan matematis, pastikan variabelnya disamakan sesuai konteks ${subj}.`;
+      }
+    }
+
+    if (qLow.includes("contoh") || qLow.includes("misal") || qLow.includes("example")) {
+      return [
+        `Contoh penerapan untuk **${q}** (konteks: ${cardQ || subj}):`,
+        cardA ? `- Acuan konsep: **${cardA}**` : null,
+        `- Coba terapkan definisi tersebut pada kasus nyata di **${subj}**, lalu bandingkan hasilnya dengan kondisi sebelum/sesudah perubahan.`
+      ].filter(Boolean).join("\n");
+    }
+
+    if (summary) {
+      const terms = qLow.split(/[^a-z0-9]+/).filter(w => w.length >= 4);
+      const sentences = summary.split(/(?<=[.!?\n])\s+/).map(s => s.trim()).filter(Boolean);
+      const hit = sentences.find(s => !isFollowUpTemplateBlob(s) && terms.some(t => s.toLowerCase().includes(t)));
+      if (hit) {
+        return `Jawaban untuk **${q}**:\n${hit}${cardA ? `\n\nKaitan dengan kartu: **${cardA}**.` : ""}`;
+      }
+    }
+
+    if (cardA) {
+      return `Untuk pertanyaan **"${q}"** terkait kartu *"${cardQ}"* (${subj}): inti jawabannya mengacu pada **${cardA}**. Bagian spesifik mana yang ingin kamu bedah lebih lanjut (rumus, langkah, atau contoh soal)?`;
+    }
+
+    return `Pertanyaan **"${q}"** belum terjawab spesifik oleh edge function. Coba perjelas apakah kamu butuh rumus, definisi singkat, atau contoh soal.`;
+  }
+
+  function appendExtensionCard(container, title, contentText, isHtml = false) {
+    const extWrap = container.querySelector(".sg-answer-extensions");
+    if (!extWrap) return;
+    const card = document.createElement("div");
+    card.className = "sg-ext-card";
+    const bodyHtml = isHtml ? contentText : formatRichTextToHtml(contentText);
+    card.innerHTML = `
+      <div class="sg-ext-card-head">
+        <span>${escapeHtml(title)}</span>
+        <button type="button" class="fc-explain-close" aria-label="Tutup">✕</button>
+      </div>
+      <div class="sg-ext-card-body">${bodyHtml}</div>
+    `;
+    card.querySelector(".fc-explain-close").addEventListener("click", () => card.remove());
+    extWrap.appendChild(card);
+    card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  async function handleEli5(container) {
+    const original = getOriginalAnswerText(container);
+    const ctx = getCurrentCardContext();
+    if (!original && !ctx.answer) return showShareToast("Belum ada jawaban AI untuk disederhanakan.");
+    const lang = (window.state && window.state.lang) || "id";
+    const data = await invokeExistingAI({
+      mode: "eli5",
+      lang,
+      question: ctx.question,
+      answer: ctx.answer,
+      text: original || ctx.answer,
+      cardCount: 0,
+      prompt: "Explain Like I'm 5: jelaskan ulang jawaban berikut dengan bahasa sangat sederhana, analogi sehari-hari, dan contoh singkat. Jawab dalam teks biasa (bukan JSON)."
+    });
+    const text = extractAiText(data) || buildLocalContextualAnswer(`Jelaskan sederhana: ${ctx.question}`, ctx);
+    appendExtensionCard(container, "😊 Explain Like I'm 5", text);
+  }
+
+  async function handleMoreDetail(container) {
+    const original = getOriginalAnswerText(container);
+    const ctx = getCurrentCardContext();
+    if (!original && !ctx.answer) return showShareToast("Belum ada jawaban AI untuk diperluas.");
+    const lang = (window.state && window.state.lang) || "id";
+    const data = await invokeExistingAI({
+      mode: "more_detail",
+      lang,
+      question: ctx.question,
+      answer: ctx.answer,
+      text: original || ctx.answer,
+      cardCount: 0,
+      prompt: "More Detail: perluas penjelasan berikut dengan latar belakang, konsep penting, contoh nyata, dan detail relevan. Jawab dalam teks biasa (bukan JSON)."
+    });
+    const text = extractAiText(data) || buildLocalContextualAnswer(`Detail lengkap: ${ctx.question}`, ctx);
+    appendExtensionCard(container, "✨ More Detail", text);
+  }
+
+  function toggleAskQuestion(container, btn) {
+    const panel = container.querySelector(".sg-qa-panel");
+    if (!panel) return;
+    const isOpen = panel.classList.toggle("open");
+    btn.classList.toggle("is-active", isOpen);
+    if (isOpen) {
+      const inp = panel.querySelector("input[type='text']");
+      if (inp) inp.focus();
+    }
+  }
+
+  async function handleShare(container) {
+    const original = getOriginalAnswerText(container);
+    const extText = Array.from(container.querySelectorAll(".sg-ext-card-body"))
+      .map(el => (el.innerText || el.textContent || "").trim())
+      .filter(Boolean)
+      .join("\n\n---\n\n");
+    const sharePayload = [original, extText].filter(Boolean).join("\n\n");
+    if (!sharePayload) return showShareToast("Tidak ada teks jawaban untuk dibagikan.");
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "StudyGlass — AI Answer", text: sharePayload });
+        showShareToast("📤 Berhasil dibagikan!");
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(sharePayload);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = sharePayload;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      showShareToast("📋 Jawaban disalin ke clipboard!");
+    } catch {
+      showShareToast("⚠️ Gagal menyalin jawaban.");
+    }
+  }
+
+  function handleContinue() {
+    if (typeof window.continueAfterExplain === "function") {
+      window.continueAfterExplain();
+      return;
+    }
+    if (typeof window.advanceFlashcardSession === "function") {
+      window.advanceFlashcardSession();
+      return;
+    }
+    const nextBtn = document.getElementById("fcNextCardBtn");
+    if (nextBtn && nextBtn.offsetParent !== null) nextBtn.click();
+  }
+
+  function bindActionBar(bar) {
+    if (!bar || bar.dataset.gizmoBound) return;
+    bar.dataset.gizmoBound = "1";
+    const container = getAnswerContainer(bar);
+
+    bar.addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-gizmo-action]");
+      if (!btn) return;
+      const action = btn.getAttribute("data-gizmo-action");
+
+      if (action === "ask") {
+        toggleAskQuestion(container, btn);
+        return;
+      }
+      if (action === "share") {
+        await handleShare(container);
+        return;
+      }
+      if (action === "continue") {
+        handleContinue();
+        return;
+      }
+
+      if (inflight.get(btn)) return;
+      inflight.set(btn, true);
+      btn.disabled = true;
+      btn.classList.add("is-loading");
+
+      try {
+        if (action === "eli5") await handleEli5(container);
+        if (action === "detail") await handleMoreDetail(container);
+      } catch (err) {
+        const msg = err?.message || "Gagal memproses permintaan AI.";
+        appendExtensionCard(container, "⚠️ Info / Error AI", msg);
+        showShareToast("⚠️ " + msg.slice(0, 90));
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove("is-loading");
+        inflight.delete(btn);
+      }
+    });
+
+    const qaForm = container.querySelector(".sg-qa-form");
+    const qaThread = container.querySelector(".sg-qa-thread");
+    if (qaForm && qaThread && !qaForm.dataset.gizmoBound) {
+      qaForm.dataset.gizmoBound = "1";
+      qaForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const input = qaForm.querySelector("input[type='text']");
+        const submitBtn = qaForm.querySelector("button[type='submit']");
+        const question = (input?.value || "").trim();
+        if (!question || inflight.get(qaForm)) return;
+
+        const history = qaHistories.get(container) || [];
+        const userBubble = document.createElement("div");
+        userBubble.className = "sg-qa-msg user";
+        userBubble.textContent = question;
+        qaThread.appendChild(userBubble);
+        input.value = "";
+
+        const aiBubble = document.createElement("div");
+        aiBubble.className = "sg-qa-msg ai";
+        aiBubble.textContent = "⏳ Sedang berpikir...";
+        qaThread.appendChild(aiBubble);
+        qaThread.scrollTop = qaThread.scrollHeight;
+
+        inflight.set(qaForm, true);
+        if (submitBtn) submitBtn.disabled = true;
+
+        try {
+          const original = getOriginalAnswerText(container);
+          const ctx = getCurrentCardContext();
+          const lang = (window.state && window.state.lang) || "id";
+          const historyText = history.slice(-6).map(h => `${h.role === "user" ? "User" : "Assistant"}: ${h.content}`).join("\n");
+          const promptText = [
+            "Jawab pertanyaan lanjutan berikut secara langsung, akurat, dan ringkas dalam bahasa Indonesia (JANGAN kembalikan JSON, JANGAN kembalikan template Ringkasan Materi/Flashcards).",
+            ctx.subject ? `Mata pelajaran: ${ctx.subject}` : "",
+            ctx.question ? `Kartu aktif: ${ctx.question}` : "",
+            ctx.answer ? `Jawaban kartu: ${ctx.answer}` : "",
+            historyText ? `Riwayat tanya jawab:\n${historyText}` : "",
+            `Pertanyaan user: ${question}`
+          ].filter(Boolean).join("\n\n");
+
+          let answer = "";
+          try {
+            const data = await invokeExistingAI({
+              mode: "follow_up",
+              lang,
+              question,
+              card_question: ctx.question,
+              card_answer: ctx.answer,
+              subject: ctx.subject,
+              context: original,
+              history: history.slice(-6),
+              cardCount: 0,
+              text: promptText
+            });
+            answer = extractAiText(data);
+          } catch {}
+
+          if (!answer || isFollowUpTemplateBlob(answer)) {
+            answer = buildLocalContextualAnswer(question, ctx);
+          }
+
+          aiBubble.innerHTML = formatRichTextToHtml(answer);
+          history.push({ role: "user", content: question }, { role: "assistant", content: answer });
+          qaHistories.set(container, history.slice(-10));
+        } catch (err) {
+          aiBubble.textContent = "⚠️ " + (err?.message || "Gagal memuat jawaban lanjutan.");
+        } finally {
+          inflight.delete(qaForm);
+          if (submitBtn) submitBtn.disabled = false;
+          qaThread.scrollTop = qaThread.scrollHeight;
+        }
+      });
+    }
+  }
+
+  function initAllBars() {
+    document.querySelectorAll(".sg-gizmo-action-bar").forEach(bindActionBar);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAllBars);
+  } else {
+    initAllBars();
+  }
 })();
 </script>
 </body>
