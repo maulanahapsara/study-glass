@@ -322,9 +322,9 @@
       border: 1px solid rgba(250, 204, 21, 0.48);
       box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.30), 0 12px 32px rgba(0, 0, 0, 0.22);
     }
-    [data-plan="pro"][data-theme-pack="christmas"] .christmas-hud { display: flex; }
-    [data-plan="pro"][data-theme-pack="christmas"] .topbar,
-    [data-plan="pro"][data-theme-pack="christmas"] .sidebar {
+    [data-theme-pack="christmas"] .christmas-hud { display: flex; }
+    [data-theme-pack="christmas"] .topbar,
+    [data-theme-pack="christmas"] .sidebar {
       border-color: rgba(250, 204, 21, 0.44);
       box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(254, 240, 138, 0.28), 0 0 0 1px rgba(220, 38, 38, 0.18);
     }
@@ -398,7 +398,7 @@
       border: 1px solid rgba(212, 175, 55, 0.46);
       box-shadow: inset 0 1px 0 rgba(253, 224, 71, 0.25), 0 12px 32px rgba(0, 0, 0, 0.22);
     }
-    [data-plan="pro"][data-theme-pack="doomsday"] .doomsday-hud { display: flex; }
+    [data-theme-pack="doomsday"] .doomsday-hud { display: flex; }
     [data-plan="pro"][data-theme-pack="doomsday"] .topbar,
     [data-plan="pro"][data-theme-pack="doomsday"] .sidebar {
       border-color: rgba(212, 175, 55, 0.44);
@@ -1804,6 +1804,130 @@
       }
     }
 
+  
+    /* ==================== AVENGERS DOOMSDAY UI EFFECTS & BACKDROP ==================== */
+    #doomsdayBackdropLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+      display: none;
+    }
+    [data-theme-pack="doomsday"] #doomsdayBackdropLayer { display: block; }
+
+    .doomsday-rift-svg {
+      position: absolute;
+      inset: -8%;
+      width: 116%;
+      height: 116%;
+      opacity: 0.42;
+      filter: drop-shadow(0 0 26px rgba(16, 185, 129, 0.25));
+      animation: doomsdayDrift 26s ease-in-out infinite alternate;
+    }
+    [data-theme-pack="doomsday"][data-theme="light"] .doomsday-rift-svg { opacity: 0.22; }
+
+    .doomsday-ring-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: doomsdaySpinSlow 52s linear infinite;
+    }
+    .doomsday-ring-spin-rev {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: doomsdaySpinRev 38s linear infinite;
+    }
+    @keyframes doomsdaySpinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes doomsdaySpinRev {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes doomsdayDrift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-24px, 16px, 0) scale(1.04); }
+    }
+
+    .doomsday-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 35%, transparent 44%, rgba(2, 10, 7, 0.62) 100%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(16, 185, 129, 0.035) 0px,
+          rgba(16, 185, 129, 0.035) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+    }
+    [data-theme-pack="doomsday"][data-theme="light"] .doomsday-vignette {
+      background: radial-gradient(circle at 50% 35%, transparent 50%, rgba(4, 120, 87, 0.14) 100%);
+    }
+
+    #doomsdayParticlesCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    [data-theme-pack="doomsday"] .topbar::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, #10b981 22%, #fde047 50%, #10b981 78%, transparent);
+      box-shadow: 0 0 14px rgba(253, 224, 71, 0.65);
+      animation: doomsdayPulseBar 3s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 2;
+    }
+    @keyframes doomsdayPulseBar {
+      0% { opacity: 0.45; transform: scaleX(0.92); }
+      100% { opacity: 1; transform: scaleX(1); }
+    }
+
+    [data-theme-pack="doomsday"] .glass,
+    [data-theme-pack="doomsday"] .item-card {
+      box-shadow:
+        var(--glass-shadow),
+        var(--glass-highlight),
+        0 0 0 1px rgba(16, 185, 129, 0.12);
+    }
+    [data-theme-pack="doomsday"] .auth-card {
+      border-color: rgba(212, 175, 55, 0.48);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.72),
+        0 0 42px rgba(16, 185, 129, 0.18),
+        inset 0 1px 0 rgba(253, 224, 71, 0.34);
+    }
+    [data-theme-pack="doomsday"] .doomsday-hud {
+      display: flex;
+      position: relative;
+      overflow: hidden;
+    }
+    [data-theme-pack="doomsday"] .doomsday-hud::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.16), transparent);
+      animation: doomsdayScan 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes doomsdayScan {
+      0% { left: -120%; }
+      55%, 100% { left: 180%; }
+    }
+
   </style>
 
 <style id="sg-deck-study-v2-css">
@@ -2779,6 +2903,36 @@
   <div id="christmasSnowDrifts" aria-hidden="true"></div>
   <div id="christmasGarlandBadge">❄️ Blue Frost Christmas Edition 🎄</div>
   <div id="christmasSnowLayer" aria-hidden="true"></div>
+  <div id="doomsdayBackdropLayer" aria-hidden="true">
+    <svg class="doomsday-rift-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="doomCoreGlow" cx="50%" cy="45%" r="50%">
+          <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+          <stop offset="55%" stop-color="#d4af37" stop-opacity="0.10"/>
+          <stop offset="100%" stop-color="#040907" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="doomArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fde047" stop-opacity="0.75"/>
+          <stop offset="50%" stop-color="#10b981" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#34d399" stop-opacity="0.15"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#doomCoreGlow)"/>
+      <g class="doomsday-ring-spin" style="transform-origin: 720px 420px;">
+        <circle cx="720" cy="420" r="340" fill="none" stroke="url(#doomArcGrad)" stroke-width="1.4" stroke-dasharray="18 10 4 10"/>
+        <polygon points="720,80 1014,250 1014,590 720,760 426,590 426,250" fill="none" stroke="rgba(212,175,55,0.28)" stroke-width="1.2"/>
+      </g>
+      <g class="doomsday-ring-spin-rev" style="transform-origin: 720px 420px;">
+        <circle cx="720" cy="420" r="245" fill="none" stroke="rgba(52,211,153,0.34)" stroke-width="1.1" stroke-dasharray="8 14"/>
+        <polygon points="720,175 932,542 508,542" fill="none" stroke="rgba(253,224,71,0.22)" stroke-width="1"/>
+      </g>
+      <path d="M 120 760 Q 480 560 720 420 T 1340 160" fill="none" stroke="url(#doomArcGrad)" stroke-width="1.5" stroke-dasharray="10 12" opacity="0.55"/>
+      <path d="M 180 140 Q 520 340 720 420 T 1260 740" fill="none" stroke="rgba(16,185,129,0.28)" stroke-width="1.2" opacity="0.5"/>
+    </svg>
+    <canvas id="doomsdayParticlesCanvas"></canvas>
+    <div class="doomsday-vignette"></div>
+  </div>
+
 
   <div id="christmasSceneLayer" aria-hidden="true">
     <div class="xmas-ref-bg"></div>
@@ -3087,7 +3241,7 @@
           <div class="pill-toggle sg-theme-pack-toggle" title="Seasonal UI (Pro only after login)">
             <button type="button" class="pill-btn active" data-theme-pack="default">Glass</button>
             <button type="button" class="pill-btn" data-theme-pack="doomsday" id="appDoomsdayBtn">Doomsday 🔒</button>
-            <button type="button" class="pill-btn" data-theme-pack="christmas" id="appChristmasBtn">Christmas 🔒</button>
+            <button type="button" class="pill-btn" data-theme-pack="christmas" id="appChristmasBtn">Christmas</button>
           </div>
         </div>
       </header>
@@ -3101,10 +3255,10 @@
       </div>
       <div class="christmas-hud" id="christmasHud">
         <div>
-          <div style="font-size:12px; font-weight:800; letter-spacing:0.06em; color:var(--accent-text);">🎄 CHRISTMAS HOLIDAY HUD — PRO SEASONAL</div>
+          <div style="font-size:12px; font-weight:800; letter-spacing:0.06em; color:var(--accent-text);">🎄 CHRISTMAS HOLIDAY HUD — SEASONAL</div>
           <div class="hint-text" style="margin-top:2px;">Efek salju, lampu natal, &amp; Santa Dragon aktif di workspace kamu!</div>
         </div>
-        <span class="plan-badge pro">PRO</span>
+        <span class="plan-badge free">FREE</span>
       </div>
 
       <!-- Dashboard -->
@@ -4314,6 +4468,7 @@
 
     function effectiveThemePack() {
       if (!state.user) return state.themePack;
+      if (state.themePack === "christmas") return "christmas";
       return getActivePlan() === "pro" ? state.themePack : "default";
     }
 
@@ -4332,8 +4487,8 @@
       }
       const xmasBtn = document.getElementById("appChristmasBtn");
       if (xmasBtn) {
-        xmasBtn.textContent = isPro ? "Christmas" : "Christmas 🔒";
-        xmasBtn.classList.toggle("locked", !isPro);
+        xmasBtn.textContent = "Christmas";
+        xmasBtn.classList.remove("locked");
       }
       if (typeof ensureChristmasSnow === "function") ensureChristmasSnow(pack === "christmas");
       if (typeof ensureGlassEffects === "function") ensureGlassEffects(pack === "default");
@@ -5780,9 +5935,8 @@
     document.querySelectorAll("[data-theme-pack]").forEach(btn => {
       btn.onclick = () => {
         const chosen = btn.dataset.themePack;
-        if (state.user && (chosen === "doomsday" || chosen === "christmas") && getActivePlan() !== "pro") {
-          const label = chosen === "christmas" ? "Christmas" : "Doomsday";
-          openUpgradeModal(state.lang === "id" ? `UI Seasonal ${label} setelah login khusus Plan Pro.` : `Post-login ${label} Seasonal UI is Pro-only.`);
+        if (state.user && chosen === "doomsday" && getActivePlan() !== "pro") {
+          openUpgradeModal(state.lang === "id" ? `UI Seasonal Doomsday setelah login khusus Plan Pro.` : `Post-login Doomsday Seasonal UI is Pro-only.`);
           return;
         }
         state.themePack = chosen;
@@ -7933,5 +8087,68 @@ If you have any further questions about Study Glass, feel free to ask by reachin
 })();
 </script>
 
+<script>
+
+(function initAvengersDoomsdayFx() {
+  try {
+    const canvas = document.getElementById('doomsdayParticlesCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let width = 0, height = 0;
+    const particles = [];
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const count = prefersReduced ? 12 : 46;
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * (width || 1280),
+        y: Math.random() * (height || 800),
+        r: 1 + Math.random() * 2.4,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: -(0.25 + Math.random() * 0.75),
+        gold: Math.random() > 0.58,
+        alpha: 0.25 + Math.random() * 0.65,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+
+    function tick() {
+      const pack = document.documentElement.getAttribute('data-theme-pack');
+      if (pack === 'doomsday') {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.phase += 0.03;
+          p.x += p.vx + Math.sin(p.phase) * 0.22;
+          p.y += p.vy;
+          if (p.y < -12) { p.y = height + 12; p.x = Math.random() * width; }
+          if (p.x < -12) p.x = width + 12;
+          if (p.x > width + 12) p.x = -12;
+
+          const glow = 0.65 + 0.35 * Math.sin(p.phase);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.gold
+            ? `rgba(253, 224, 71, ${(p.alpha * glow).toFixed(3)})`
+            : `rgba(52, 211, 153, ${(p.alpha * glow).toFixed(3)})`;
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
