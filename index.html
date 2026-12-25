@@ -2301,6 +2301,167 @@
   }
 </style>
 
+
+<style id="sg-dragon-loading-v1-css">
+  .sg-loading-card {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 440px;
+    padding: 28px 26px;
+    border-radius: 26px;
+    background: rgba(18, 18, 24, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  [data-theme="light"] .sg-loading-card {
+    background: rgba(255, 255, 255, 0.92);
+    color: #09090b;
+    border-color: rgba(249, 115, 22, 0.28);
+  }
+  [data-theme-pack="doomsday"] .sg-loading-card {
+    background: linear-gradient(160deg, rgba(6, 26, 20, 0.94), rgba(3, 12, 9, 0.96));
+    border-color: rgba(212, 175, 55, 0.55);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75), 0 0 36px rgba(16, 185, 129, 0.26);
+  }
+  [data-theme-pack="christmas"] .sg-loading-card {
+    background: linear-gradient(160deg, rgba(16, 36, 26, 0.94), rgba(28, 10, 14, 0.95));
+    border-color: rgba(250, 204, 21, 0.55);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 36px rgba(239, 68, 68, 0.24);
+  }
+
+  .sg-loading-card .sg-spinner { display: none; }
+
+  .sg-dragon-stage {
+    position: relative;
+    width: 196px;
+    height: 142px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 2px;
+  }
+  .sg-dragon-aura {
+    position: absolute;
+    width: 136px;
+    height: 136px;
+    border-radius: 50%;
+    filter: blur(22px);
+    opacity: 0.75;
+    animation: sgDragonAuraPulse 2.1s ease-in-out infinite alternate;
+    background: radial-gradient(circle, rgba(251, 146, 60, 0.65), rgba(234, 88, 12, 0.1) 70%, transparent);
+  }
+  [data-theme-pack="doomsday"] .sg-dragon-aura {
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.72), rgba(253, 224, 71, 0.22) 65%, transparent);
+  }
+  [data-theme-pack="christmas"] .sg-dragon-aura {
+    background: radial-gradient(circle, rgba(239, 68, 68, 0.65), rgba(34, 197, 94, 0.32) 62%, transparent);
+  }
+  @keyframes sgDragonAuraPulse {
+    0% { transform: scale(0.9); opacity: 0.55; }
+    100% { transform: scale(1.14); opacity: 0.92; }
+  }
+
+  .sg-dragon-orbit {
+    position: absolute;
+    width: 158px;
+    height: 158px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(251, 146, 60, 0.38);
+    animation: sgDragonOrbitSpin 7.5s linear infinite;
+    pointer-events: none;
+  }
+  [data-theme-pack="doomsday"] .sg-dragon-orbit { border-color: rgba(212, 175, 55, 0.45); }
+  [data-theme-pack="christmas"] .sg-dragon-orbit { border-color: rgba(254, 240, 138, 0.48); }
+  @keyframes sgDragonOrbitSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .sg-dragon-svg {
+    position: relative;
+    z-index: 2;
+    width: 176px;
+    height: 132px;
+    overflow: visible;
+    animation: sgDragonFly 2.2s ease-in-out infinite;
+    filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.42));
+  }
+  @keyframes sgDragonFly {
+    0%, 100% { transform: translate3d(0, 5px, 0) rotate(-2deg); }
+    50% { transform: translate3d(0, -8px, 0) rotate(2.5deg); }
+  }
+
+  .sg-dragon-wing-l {
+    transform-origin: 72px 66px;
+    animation: sgWingFlapL 0.65s ease-in-out infinite alternate;
+  }
+  .sg-dragon-wing-r {
+    transform-origin: 108px 66px;
+    animation: sgWingFlapR 0.65s ease-in-out infinite alternate;
+  }
+  @keyframes sgWingFlapL {
+    0% { transform: rotate(14deg) scaleY(0.88); }
+    100% { transform: rotate(-22deg) scaleY(1.08); }
+  }
+  @keyframes sgWingFlapR {
+    0% { transform: rotate(-14deg) scaleY(0.88); }
+    100% { transform: rotate(22deg) scaleY(1.08); }
+  }
+
+  .sg-dragon-flame {
+    transform-origin: 134px 72px;
+    animation: sgFlameBreath 0.72s ease-in-out infinite alternate;
+  }
+  @keyframes sgFlameBreath {
+    0% { transform: scaleX(0.75) scaleY(0.85); opacity: 0.65; }
+    100% { transform: scaleX(1.22) scaleY(1.14); opacity: 1; }
+  }
+
+  /* Palette overrides per theme pack */
+  .sg-dragon-body-fill { fill: url(#sgLoaderBodyGlass); }
+  .sg-dragon-accent-fill { fill: #fde047; }
+  .sg-dragon-flame-fill { fill: url(#sgLoaderFlameGlass); }
+  .sg-dragon-xmas-hat { display: none; }
+  .sg-dragon-crown { display: inline; }
+
+  [data-theme-pack="doomsday"] .sg-dragon-body-fill { fill: url(#sgLoaderBodyDoomsday); }
+  [data-theme-pack="doomsday"] .sg-dragon-accent-fill { fill: #fde68a; }
+  [data-theme-pack="doomsday"] .sg-dragon-flame-fill { fill: url(#sgLoaderFlameDoomsday); }
+
+  [data-theme-pack="christmas"] .sg-dragon-body-fill { fill: url(#sgLoaderBodyChristmas); }
+  [data-theme-pack="christmas"] .sg-dragon-accent-fill { fill: #fef08a; }
+  [data-theme-pack="christmas"] .sg-dragon-flame-fill { fill: url(#sgLoaderFlameChristmas); }
+  [data-theme-pack="christmas"] .sg-dragon-xmas-hat { display: inline; }
+  [data-theme-pack="christmas"] .sg-dragon-crown { display: none; }
+
+  .sg-loading-theme-pill {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft, rgba(249, 115, 22, 0.18));
+    border: 1px solid var(--accent-border, rgba(251, 146, 60, 0.42));
+    color: var(--accent-text, #fdba74);
+  }
+  .sg-loading-step {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted, rgba(250, 250, 250, 0.72));
+    padding: 5px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    max-width: 100%;
+  }
+</style>
+
 </head>
 <body>
   <div class="aurora">
@@ -2483,8 +2644,8 @@
       </div>
 
       <div class="gz-brand-logo">
-        <span>Gizmo</span>
-        <span style="font-size:11px; font-weight:700; color:var(--text-muted); font-family:inherit;">StudyGlass</span>
+        <span>Study Glass</span>
+        <span style="font-size:11px; font-weight:700; color:var(--text-muted); font-family:inherit;">By Avicenna</span>
       </div>
       <div class="gz-sidebar-actions">
         <button type="button" class="gz-study-btn" id="gzStudyBtn">🎮 Study</button>
@@ -5760,8 +5921,88 @@
   <div class="sg-loading-backdrop" id="sgLoadingOverlay" aria-live="polite">
     <div class="sg-loading-card glass">
       <div class="sg-spinner"></div>
+      <div class="sg-loading-theme-pill" id="sgLoadingThemeBadge">DRAGON LOADER · GLASS</div>
+      
+      <div class="sg-dragon-stage" aria-hidden="true">
+        <div class="sg-dragon-aura"></div>
+        <div class="sg-dragon-orbit"></div>
+        <svg class="sg-dragon-svg" viewBox="0 0 180 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sgLoaderBodyGlass" x1="25" y1="20" x2="135" y2="115" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fdba74"/>
+              <stop offset="52%" stop-color="#f97316"/>
+              <stop offset="100%" stop-color="#c2410c"/>
+            </linearGradient>
+            <linearGradient id="sgLoaderFlameGlass" x1="132" y1="72" x2="178" y2="72" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="55%" stop-color="#f97316"/>
+              <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+            </linearGradient>
+
+            <linearGradient id="sgLoaderBodyDoomsday" x1="25" y1="20" x2="135" y2="115" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#34d399"/>
+              <stop offset="55%" stop-color="#059669"/>
+              <stop offset="100%" stop-color="#064e3b"/>
+            </linearGradient>
+            <linearGradient id="sgLoaderFlameDoomsday" x1="132" y1="72" x2="178" y2="72" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="50%" stop-color="#10b981"/>
+              <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+            </linearGradient>
+
+            <linearGradient id="sgLoaderBodyChristmas" x1="25" y1="20" x2="135" y2="115" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f87171"/>
+              <stop offset="52%" stop-color="#dc2626"/>
+              <stop offset="100%" stop-color="#15803d"/>
+            </linearGradient>
+            <linearGradient id="sgLoaderFlameChristmas" x1="132" y1="72" x2="178" y2="72" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fef9c3"/>
+              <stop offset="48%" stop-color="#fde047"/>
+              <stop offset="80%" stop-color="#22c55e"/>
+              <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Tail -->
+          <path d="M52 80 C28 90, 14 78, 18 62 C21 50, 32 54, 26 64" stroke="currentColor" stroke-opacity="0.35" stroke-width="7" stroke-linecap="round"/>
+          <path class="sg-dragon-body-fill" d="M56 78 C32 92, 12 80, 16 60 C18 52, 27 54, 24 63 C22 70, 36 77, 52 68 Z"/>
+
+          <!-- Left & Right Flapping Wings -->
+          <g class="sg-dragon-wing-l">
+            <path d="M72 64 C44 26, 22 36, 30 68 C35 84, 56 84, 72 76 Z" class="sg-dragon-body-fill" fill-opacity="0.88" stroke="#fde68a" stroke-width="1.4"/>
+          </g>
+          <g class="sg-dragon-wing-r">
+            <path d="M108 64 C134 28, 152 40, 142 70 C137 84, 120 84, 108 76 Z" class="sg-dragon-body-fill" fill-opacity="0.88" stroke="#fde68a" stroke-width="1.4"/>
+          </g>
+
+          <!-- Body -->
+          <ellipse cx="90" cy="70" rx="34" ry="24" class="sg-dragon-body-fill" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.4"/>
+          <ellipse cx="94" cy="77" rx="20" ry="12" fill="#fffbeb" fill-opacity="0.82"/>
+
+          <!-- Head -->
+          <ellipse cx="116" cy="63" rx="21" ry="16" class="sg-dragon-body-fill" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.4"/>
+          <!-- Horns / Crown / Christmas Hat -->
+          <path class="sg-dragon-crown" d="M108 46 L114 31 L122 44 L129 33 L131 48 Z" class="sg-dragon-accent-fill"/>
+          <g class="sg-dragon-xmas-hat">
+            <path d="M102 49 C110 24, 130 20, 146 34 C150 38, 146 43, 141 40 C134 35, 127 36, 124 49 Z" fill="#dc2626"/>
+            <rect x="100" y="45" width="32" height="8" rx="4" fill="#ffffff"/>
+            <circle cx="147" cy="37" r="5" fill="#ffffff"/>
+          </g>
+
+          <!-- Eye -->
+          <circle cx="123" cy="60" r="4.6" fill="#09090b"/>
+          <circle cx="124.5" cy="58.5" r="1.6" fill="#ffffff"/>
+
+          <!-- Breath / Magic Flame -->
+          <g class="sg-dragon-flame">
+            <path class="sg-dragon-flame-fill" d="M135 68 C150 62, 166 64, 178 72 C164 78, 150 78, 135 74 Z"/>
+          </g>
+        </svg>
+      </div>
+
       <div id="sgLoadingTitle" style="font-size:16px; font-weight:800;">Processing your request...</div>
       <div id="sgLoadingSub" class="hint-text">Please wait a moment.</div>
+      <div class="sg-loading-step" id="sgLoadingStep">Menyiapkan proses...</div>
       <div class="sg-loading-bar"><div></div></div>
     </div>
   </div>
@@ -7124,6 +7365,149 @@ If you have any further questions about Study Glass, feel free to ask by reachin
   } else {
     initAllBars();
   }
+})();
+</script>
+
+<script id="sg-dragon-loading-v1-js">
+(function () {
+  const STEP_MAP = {
+    auth: ["Memeriksa sesi & kredensial akun...", "Menghubungkan ke Supabase Auth...", "Menyiapkan workspace pelajar..."],
+    account: ["Memuat profil & status Plan Free/Pro...", "Mengambil catatan, tugas, jadwal & deck...", "Menyinkronkan tampilan dashboard..."],
+    explain: ["Menganalisis pertanyaan & jawaban kartu...", "Menyusun alasan konsep & poin penting...", "Menyiapkan penjelasan kontekstual..."],
+    delete: ["Memverifikasi izin penghapusan...", "Menghapus data dari Supabase...", "Memperbarui daftar tampilan..."],
+    generate: ["Membaca materi / file yang diunggah...", "Menyusun ringkasan & flashcards AI...", "Menyimpan hasil ke workspace..."],
+    add_note: ["Menyiapkan editor catatan...", "Menyimpan catatan baru ke Supabase...", "Membuka lembar catatan..."],
+    save: ["Memvalidasi input data...", "Menyimpan perubahan ke Supabase...", "Memperbarui tampilan..."],
+    refresh: ["Menyimpan status terakhir...", "Memuat ulang data terbaru...", "Menyelesaikan sinkronisasi..."]
+  };
+
+  let stepTimer = null;
+
+  function currentPackLabel() {
+    const pack = document.documentElement.getAttribute("data-theme-pack") || "default";
+    if (pack === "christmas") return "🎄 CHRISTMAS DRAGON";
+    if (pack === "doomsday") return "⚔️ DOOMSDAY DRAGON";
+    return "✨ GLASS DRAGON";
+  }
+
+  function detectCategory(title, sub) {
+    const txt = `${title || ""} ${sub || ""}`.toLowerCase();
+    if (txt.includes("akun") || txt.includes("login") || txt.includes("auth") || txt.includes("profil")) return "account";
+    if (txt.includes("explain") || txt.includes("penjelasan") || txt.includes("eli5") || txt.includes("detail")) return "explain";
+    if (txt.includes("hapus") || txt.includes("delete") || txt.includes("remove")) return "delete";
+    if (txt.includes("generate") || txt.includes("ai ") || txt.includes("flashcard")) return "generate";
+    if (txt.includes("catatan") || txt.includes("note")) return "add_note";
+    if (txt.includes("refresh") || txt.includes("memperbarui")) return "refresh";
+    return "save";
+  }
+
+  const prevSetLoading = window.setLoadingOverlay;
+  window.setLoadingOverlay = function (show, title, sub) {
+    const badge = document.getElementById("sgLoadingThemeBadge");
+    const stepEl = document.getElementById("sgLoadingStep");
+    if (badge) badge.textContent = currentPackLabel();
+
+    clearInterval(stepTimer);
+    if (show) {
+      const cat = detectCategory(title, sub);
+      const steps = STEP_MAP[cat] || STEP_MAP.save;
+      let i = 0;
+      if (stepEl) stepEl.textContent = steps[0];
+      stepTimer = setInterval(() => {
+        i = (i + 1) % steps.length;
+        if (stepEl) stepEl.textContent = steps[i];
+      }, 1150);
+    } else if (stepEl) {
+      stepEl.textContent = "Selesai.";
+    }
+
+    if (typeof prevSetLoading === "function") {
+      return prevSetLoading.apply(this, arguments);
+    }
+    const el = document.getElementById("sgLoadingOverlay");
+    if (el) {
+      if (title) document.getElementById("sgLoadingTitle").textContent = title;
+      if (sub) document.getElementById("sgLoadingSub").textContent = sub;
+      el.classList.toggle("open", Boolean(show));
+    }
+  };
+
+  async function runWithDragonLoading(title, sub, fn) {
+    window.setLoadingOverlay(true, title, sub);
+    try {
+      return await fn();
+    } finally {
+      setTimeout(() => {
+        if (typeof window.forceHideLoadingOverlay === "function") window.forceHideLoadingOverlay();
+        else window.setLoadingOverlay(false);
+      }, 240);
+    }
+  }
+
+  // 1. Account / initial user load
+  if (typeof window.loadUserData === "function" && !window.loadUserData.__dragonWrapped) {
+    const origLoadUser = window.loadUserData;
+    window.loadUserData = async function () {
+      const isId = (window.state?.lang || "id") === "id";
+      return runWithDragonLoading(
+        isId ? "Memuat akun & workspace..." : "Loading account & workspace...",
+        isId ? "Sedang mengambil profil, catatan, tugas, jadwal, dan flashcards kamu." : "Fetching your profile, notes, tasks, schedule, and flashcards.",
+        () => origLoadUser.apply(this, arguments)
+      );
+    };
+    window.loadUserData.__dragonWrapped = true;
+  }
+
+  // 2. Explain feature
+  if (typeof window.explainCardAnswer === "function" && !window.explainCardAnswer.__dragonWrapped) {
+    const origExplain = window.explainCardAnswer;
+    window.explainCardAnswer = async function () {
+      const isId = (window.state?.lang || "id") === "id";
+      return runWithDragonLoading(
+        isId ? "Menyiapkan Explain..." : "Preparing Explain...",
+        isId ? "Sedang menyusun alasan konsep, poin penting, dan konteks jawaban." : "Building concept reasoning, key points, and answer context.",
+        () => origExplain.apply(this, arguments)
+      );
+    };
+    window.explainCardAnswer.__dragonWrapped = true;
+  }
+
+  // 3. Delete actions
+  ["deleteDeck", "deleteTask", "deleteNote", "deleteSubject", "deleteScheduleSlot", "deleteCalendarEvent"].forEach((name) => {
+    const fn = window[name];
+    if (typeof fn === "function" && !fn.__dragonWrapped) {
+      window[name] = async function () {
+        const isId = (window.state?.lang || "id") === "id";
+        return runWithDragonLoading(
+          isId ? "Menghapus data..." : "Deleting item...",
+          isId ? "Sedang menghapus item terpilih & menyinkronkan workspace." : "Removing selected item & syncing workspace.",
+          () => fn.apply(this, arguments)
+        );
+      };
+      window[name].__dragonWrapped = true;
+    }
+  });
+
+  // 4. Generate & Add Note button hooks
+  const hookBtn = (id, title, sub) => {
+    const btn = document.getElementById(id);
+    if (!btn || btn.__dragonHooked) return;
+    btn.__dragonHooked = true;
+    btn.addEventListener("click", () => {
+      window.setLoadingOverlay(true, title, sub);
+    }, true);
+  };
+
+  hookBtn("runAiGenBtn", "Generating Catatan & Flashcards...", "Sedang memproses materi AI & menyimpan deck baru.");
+  hookBtn("runAiNoteBtn", "Generating Catatan AI...", "Sedang menyusun catatan terstruktur & menyimpannya.");
+  hookBtn("createNoteBtn", "Menambah catatan baru...", "Sedang membuat lembar catatan di Supabase.");
+  hookBtn("saveTaskBtn", "Menyimpan tugas / ulangan...", "Sedang memperbarui daftar tugas & auto-cicil.");
+  hookBtn("saveSubjectBtn", "Menyimpan mata pelajaran...", "Sedang memperbarui label mata pelajaran.");
+  hookBtn("saveScheduleBtn", "Menyimpan jadwal pelajaran...", "Sedang memperbarui jadwal Senin–Jumat.");
+  hookBtn("saveEventBtn", "Menyimpan event kalender...", "Sedang menambahkan agenda ke kalender.");
+  hookBtn("saveProfileBtn", "Menyimpan profil akun...", "Sedang memperbarui data & foto profil.");
+  hookBtn("saveDeckEditsBtn", "Menyimpan perubahan deck...", "Sedang memperbarui kartu flashcard.");
+  hookBtn("dmSaveDeckBtn", "Menyimpan deck...", "Sedang menyimpan perubahan kartu & ringkasan.");
 })();
 </script>
 </body>
